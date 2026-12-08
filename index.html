@@ -534,10 +534,10 @@
       </div>
 
       <div class="field">
-        <label>Contraseña de la Sala</label>
+        <label>Contraseña</label>
         <input id="inp-pass" type="text" class="input" placeholder="Ingresa la contraseña" />
         <div class="pass-helper" id="pass-helper">
-          <span>Clave requerida para <strong>GRUPO-A</strong> (Estudiante):</span>
+          <span>Clave para <strong>GRUPO-A</strong> (Estudiante):</span>
           <code id="pass-code-text">A101</code>
         </div>
       </div>
@@ -655,7 +655,8 @@
       'GRUPO-B': 'B202',
       'GRUPO-C': 'C303'
     };
-    const TEACHER_PASS = 'PROFE123';
+    // Clave privada del profesor (nunca se muestra en pantalla)
+    const TEACHER_PASS = 'LR-ADMIN-889';
 
     let me = {
       id: 'u_' + Math.random().toString(36).slice(2, 8),
@@ -669,14 +670,14 @@
       studentsAllowed: true,
       splitTwoSides: false,
       strokes: [],
-      texts: [], // { id, x, y, text, color, fontSize, fontFamily, author }
-      nodes: []  // { id, x, y, label, color, parentId, author }
+      texts: [],
+      nodes: []
     };
 
     let currentTool = 'draw';
     let currentColor = '#0f172a';
     let isDrawing = false;
-    let draggingItem = null; // { type: 'node' | 'text', item }
+    let draggingItem = null;
     let pendingTextPos = null;
     let selectedParentNodeId = null;
 
@@ -690,10 +691,14 @@
     function updatePasswordHint() {
       const group = document.getElementById('sel-group').value;
       const helper = document.getElementById('pass-helper');
+      const passInput = document.getElementById('inp-pass');
+
       if (me.role === 'teacher') {
-        helper.innerHTML = `<span>Contraseña de <strong>PROFESOR</strong>:</span><code id="pass-code-text">${TEACHER_PASS}</code>`;
+        passInput.type = 'password';
+        helper.innerHTML = `<span>Acceso restringido: ingresa tu clave privada de <strong>PROFESOR</strong>.</span>`;
       } else {
-        helper.innerHTML = `<span>Contraseña para <strong>${group}</strong> (Estudiante):</span><code id="pass-code-text">${PASSWORDS[group]}</code>`;
+        passInput.type = 'text';
+        helper.innerHTML = `<span>Clave para <strong>${group}</strong> (Estudiante):</span><code id="pass-code-text">${PASSWORDS[group]}</code>`;
       }
     }
 
@@ -742,7 +747,7 @@
 
       if (me.role === 'teacher') {
         if (pass !== TEACHER_PASS) {
-          err.textContent = `Contraseña incorrecta. La contraseña de profesor es ${TEACHER_PASS}.`;
+          err.textContent = 'Contraseña de profesor incorrecta. Acceso denegado.';
           err.style.display = 'block';
           return;
         }
@@ -959,11 +964,9 @@
     }
 
     function findMovableAt(pos) {
-      // Buscar nodo más cercano
       const hitNode = [...roomState.nodes].reverse().find((n) => Math.hypot(n.x - pos.x, n.y - pos.y) < 0.085);
       if (hitNode) return { type: 'node', item: hitNode };
 
-      // Buscar texto más cercano
       const hitText = [...roomState.texts].reverse().find((t) => Math.hypot(t.x - pos.x, t.y - pos.y) < 0.085);
       if (hitText) return { type: 'text', item: hitText };
 
