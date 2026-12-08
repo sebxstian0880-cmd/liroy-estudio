@@ -130,6 +130,29 @@
       font-size: 14px;
     }
 
+    .pass-helper {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.12);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      font-size: 12px;
+      color: #bfdbfe;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pass-helper code {
+      background: rgba(15, 23, 42, 0.85);
+      color: #34d399;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
     .btn-main {
       width: 100%;
       padding: 12px;
@@ -155,16 +178,6 @@
       border-radius: 8px;
       font-size: 12px;
       margin-bottom: 12px;
-    }
-
-    .login-tip {
-      margin-top: 14px;
-      background: var(--bg);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
     }
 
     /* CLASSROOM */
@@ -418,6 +431,14 @@
       cursor: crosshair;
     }
 
+    #board-canvas.grab-mode {
+      cursor: grab;
+    }
+
+    #board-canvas.grab-mode:active {
+      cursor: grabbing;
+    }
+
     /* FLOATING TEXT INPUT */
     #floating-text-box {
       position: absolute;
@@ -505,7 +526,7 @@
 
       <div class="field">
         <label>Grupo / Sala</label>
-        <select id="sel-group" class="input">
+        <select id="sel-group" class="input" onchange="updatePasswordHint()">
           <option value="GRUPO-A">Grupo A — Sala Privada A</option>
           <option value="GRUPO-B">Grupo B — Sala Privada B</option>
           <option value="GRUPO-C">Grupo C — Sala Privada C</option>
@@ -514,16 +535,14 @@
 
       <div class="field">
         <label>Contraseña de la Sala</label>
-        <input id="inp-pass" type="password" class="input" placeholder="Ingresa la contraseña" />
+        <input id="inp-pass" type="text" class="input" placeholder="Ingresa la contraseña" />
+        <div class="pass-helper" id="pass-helper">
+          <span>Clave requerida para <strong>GRUPO-A</strong> (Estudiante):</span>
+          <code id="pass-code-text">A101</code>
+        </div>
       </div>
 
       <button class="btn-main" onclick="joinGroup()">Entrar a la Sala</button>
-
-      <div class="login-tip">
-        <strong>Claves de prueba:</strong> Grupo A: <code>A101</code> • Grupo B: <code>B202</code> • Grupo C: <code>C303</code><br />
-        <strong>Profesor (cualquier grupo):</strong> <code>PROFE123</code><br />
-        <em>Abre otra pestaña en el mismo grupo para ver cómo se refleja todo en tiempo real y queda guardado en esa sala.</em>
-      </div>
     </div>
   </section>
 
@@ -556,12 +575,12 @@
         </div>
 
         <div class="card">
-          <div class="card-title"><span>Cómo usar</span></div>
+          <div class="card-title"><span>Controles Rápidos</span></div>
           <p style="font-size:11px; color:var(--muted); line-height:1.45;">
-            • <strong>Dibujar:</strong> mouse o dedo táctil.<br />
-            • <strong>Teclado:</strong> elige <em>⌨️ Texto</em> y toca el pizarrón.<br />
-            • <strong>Ramas (estilo Miro):</strong> elige <em>🌿 Rama</em> y toca para crear nodos conectados.<br />
-            • <strong>Dividir 2 lados:</strong> separa el pizarrón en Grupo 1 y Grupo 2.
+            • <strong>✋ Mover:</strong> arrastra textos o nodos con mouse o dedo hacia cualquier lado.<br />
+            • <strong>✏️ Dibujar:</strong> trazo libre en el lienzo.<br />
+            • <strong>⌨️ Texto:</strong> escribe con tu teclado.<br />
+            • <strong>🌿 Rama:</strong> crea y conecta nodos tipo mapa mental.
           </p>
         </div>
       </aside>
@@ -575,8 +594,9 @@
           <span style="font-size:12px; color:#cbd5e1;" id="lbl-activity-count">Objetos en sala: 0</span>
         </div>
 
-        <!-- BARRA DE HERRAMIENTAS DE PIZARRA (DIBUJO, TECLADO, RAMAS, ESTILO) -->
+        <!-- BARRA DE HERRAMIENTAS DE PIZARRA -->
         <div class="toolbar">
+          <button class="tool-btn" id="tool-move" onclick="setTool('move')">✋ Mover</button>
           <button class="tool-btn active" id="tool-draw" onclick="setTool('draw')">✏️ Dibujar</button>
           <button class="tool-btn" id="tool-text" onclick="setTool('text')">⌨️ Texto (Teclado)</button>
           <button class="tool-btn purple" id="tool-branch" onclick="setTool('branch')">🌿 Rama / Mapa</button>
@@ -644,20 +664,19 @@
       group: 'GRUPO-A'
     };
 
-    // Estado persistente por sala en localStorage
     let roomState = {
       mission: 'Group 1 draw a cat (left) • Group 2 draw a dog (right)',
       studentsAllowed: true,
       splitTwoSides: false,
       strokes: [],
-      texts: [],
-      nodes: [] // { id, x, y, label, color, parentId }
+      texts: [], // { id, x, y, text, color, fontSize, fontFamily, author }
+      nodes: []  // { id, x, y, label, color, parentId, author }
     };
 
     let currentTool = 'draw';
     let currentColor = '#0f172a';
     let isDrawing = false;
-    let lastPt = null;
+    let draggingItem = null; // { type: 'node' | 'text', item }
     let pendingTextPos = null;
     let selectedParentNodeId = null;
 
@@ -667,6 +686,23 @@
 
     const canvas = document.getElementById('board-canvas');
     const ctx = canvas.getContext('2d');
+
+    function updatePasswordHint() {
+      const group = document.getElementById('sel-group').value;
+      const helper = document.getElementById('pass-helper');
+      if (me.role === 'teacher') {
+        helper.innerHTML = `<span>Contraseña de <strong>PROFESOR</strong>:</span><code id="pass-code-text">${TEACHER_PASS}</code>`;
+      } else {
+        helper.innerHTML = `<span>Contraseña para <strong>${group}</strong> (Estudiante):</span><code id="pass-code-text">${PASSWORDS[group]}</code>`;
+      }
+    }
+
+    function chooseRole(role) {
+      me.role = role;
+      document.getElementById('btn-role-student').classList.toggle('active', role === 'student');
+      document.getElementById('btn-role-teacher').classList.toggle('active', role === 'teacher');
+      updatePasswordHint();
+    }
 
     function storageKey() {
       return 'liroy_academy_room_' + me.group;
@@ -678,18 +714,18 @@
         try {
           const parsed = JSON.parse(raw);
           roomState = { ...roomState, ...parsed };
+          roomState.texts = (roomState.texts || []).map((t, idx) => ({
+            id: t.id || 't_' + idx + '_' + Math.random().toString(36).slice(2, 6),
+            ...t
+          }));
+          roomState.nodes = roomState.nodes || [];
+          roomState.strokes = roomState.strokes || [];
         } catch (_) {}
       }
     }
 
     function saveRoomStorage() {
       localStorage.setItem(storageKey(), JSON.stringify(roomState));
-    }
-
-    function chooseRole(role) {
-      me.role = role;
-      document.getElementById('btn-role-student').classList.toggle('active', role === 'student');
-      document.getElementById('btn-role-teacher').classList.toggle('active', role === 'teacher');
     }
 
     function joinGroup() {
@@ -706,13 +742,13 @@
 
       if (me.role === 'teacher') {
         if (pass !== TEACHER_PASS) {
-          err.textContent = 'Clave de profesor incorrecta (usa PROFE123).';
+          err.textContent = `Contraseña incorrecta. La contraseña de profesor es ${TEACHER_PASS}.`;
           err.style.display = 'block';
           return;
         }
       } else {
         if (pass !== PASSWORDS[group]) {
-          err.textContent = `Clave incorrecta para ${group}.`;
+          err.textContent = `Contraseña incorrecta para ${group}. La clave de estudiante es ${PASSWORDS[group]}.`;
           err.style.display = 'block';
           return;
         }
@@ -842,6 +878,7 @@
         splitBtn.textContent = roomState.splitTwoSides ? '⬜ Unir Pizarrón' : '🌗 Dividir 2 Lados (Grupo 1 / 2)';
       }
 
+      canvas.classList.toggle('grab-mode', currentTool === 'move');
       redrawAll();
     }
 
@@ -897,10 +934,12 @@
     // HERRAMIENTAS
     function setTool(tool) {
       currentTool = tool;
+      document.getElementById('tool-move').classList.toggle('active', tool === 'move');
       document.getElementById('tool-draw').classList.toggle('active', tool === 'draw');
       document.getElementById('tool-text').classList.toggle('active', tool === 'text');
       document.getElementById('tool-branch').classList.toggle('active', tool === 'branch');
       document.getElementById('floating-text-box').style.display = 'none';
+      canvas.classList.toggle('grab-mode', tool === 'move');
     }
 
     function pickColor(color, el) {
@@ -914,18 +953,39 @@
       const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
       const cy = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
       return {
-        x: Math.max(0, Math.min(1, (cx - rect.left) / rect.width)),
-        y: Math.max(0, Math.min(1, (cy - rect.top) / rect.height))
+        x: Math.max(0.03, Math.min(0.97, (cx - rect.left) / rect.width)),
+        y: Math.max(0.04, Math.min(0.96, (cy - rect.top) / rect.height))
       };
+    }
+
+    function findMovableAt(pos) {
+      // Buscar nodo más cercano
+      const hitNode = [...roomState.nodes].reverse().find((n) => Math.hypot(n.x - pos.x, n.y - pos.y) < 0.085);
+      if (hitNode) return { type: 'node', item: hitNode };
+
+      // Buscar texto más cercano
+      const hitText = [...roomState.texts].reverse().find((t) => Math.hypot(t.x - pos.x, t.y - pos.y) < 0.085);
+      if (hitText) return { type: 'text', item: hitText };
+
+      return null;
     }
 
     function handlePointerDown(e) {
       if (!canInteract()) return;
       const pos = getNormPos(e);
 
+      if (currentTool === 'move') {
+        const target = findMovableAt(pos);
+        if (target) {
+          e.preventDefault();
+          draggingItem = target;
+          if (target.type === 'node') selectedParentNodeId = target.item.id;
+        }
+        return;
+      }
+
       if (currentTool === 'draw') {
         isDrawing = true;
-        lastPt = pos;
         roomState.strokes.push({
           color: currentColor,
           width: 3.5,
@@ -942,7 +1002,6 @@
         input.value = '';
         input.focus();
       } else if (currentTool === 'branch') {
-        // Si toca cerca de un nodo existente, lo selecciona como padre para sacar una rama
         const hit = roomState.nodes.find((n) => Math.hypot(n.x - pos.x, n.y - pos.y) < 0.08);
         if (hit) {
           selectedParentNodeId = hit.id;
@@ -950,7 +1009,7 @@
           if (childText && childText.trim()) {
             roomState.nodes.push({
               id: 'n_' + Date.now(),
-              x: pos.x,
+              x: Math.min(0.92, pos.x + 0.08),
               y: Math.min(0.9, pos.y + 0.12),
               label: childText.trim(),
               color: currentColor,
@@ -980,7 +1039,18 @@
     }
 
     function handlePointerMove(e) {
-      if (!isDrawing || currentTool !== 'draw' || !canInteract()) return;
+      if (!canInteract()) return;
+
+      if (draggingItem && currentTool === 'move') {
+        e.preventDefault();
+        const pos = getNormPos(e);
+        draggingItem.item.x = pos.x;
+        draggingItem.item.y = pos.y;
+        redrawAll();
+        return;
+      }
+
+      if (!isDrawing || currentTool !== 'draw') return;
       e.preventDefault();
       const pos = getNormPos(e);
       const activeStroke = roomState.strokes[roomState.strokes.length - 1];
@@ -990,6 +1060,10 @@
     }
 
     function handlePointerUp() {
+      if (draggingItem) {
+        draggingItem = null;
+        syncState();
+      }
       if (isDrawing) {
         isDrawing = false;
         syncState();
@@ -1006,6 +1080,7 @@
       const fontFamily = document.getElementById('sel-font-family').value;
 
       roomState.texts.push({
+        id: 't_' + Date.now(),
         x: pendingTextPos.x,
         y: pendingTextPos.y,
         text: txt,
@@ -1039,7 +1114,6 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // División en 2 lados (Grupo 1 vs Grupo 2)
       if (roomState.splitTwoSides) {
         ctx.fillStyle = 'rgba(37, 99, 235, 0.04)';
         ctx.fillRect(0, 0, w / 2, h);
@@ -1062,7 +1136,6 @@
         ctx.fillText('GRUPO 2 (Lado Derecho)', w / 2 + 16, 26);
       }
 
-      // Trazos
       roomState.strokes.forEach((st) => {
         if (!st.points || st.points.length < 2) return;
         ctx.beginPath();
@@ -1077,14 +1150,12 @@
         ctx.stroke();
       });
 
-      // Textos con teclado
       roomState.texts.forEach((t) => {
         ctx.fillStyle = t.color;
         ctx.font = `bold ${t.fontSize}px ${t.fontFamily}`;
         ctx.fillText(t.text, t.x * w, t.y * h);
       });
 
-      // Conexiones de ramificaciones (tipo mapa mental)
       const byId = {};
       roomState.nodes.forEach((n) => (byId[n.id] = n));
 
@@ -1100,7 +1171,6 @@
         }
       });
 
-      // Nodos de ramificación
       roomState.nodes.forEach((n) => {
         const nx = n.x * w;
         const ny = n.y * h;
@@ -1132,6 +1202,8 @@
     canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
     canvas.addEventListener('touchmove', handlePointerMove, { passive: false });
     window.addEventListener('touchend', handlePointerUp);
+
+    updatePasswordHint();
   </script>
 </body>
 </html>
