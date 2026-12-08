@@ -1,404 +1,1137 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liroy Estudio de Idiomas — Portal Global de Inscripciones</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Liroy Academy | Aula Interactiva y Ramificaciones</title>
   <style>
     :root {
-      --primary: #0f172a;
-      --primary-light: #1e3a8a;
-      --accent: #d91e36;
-      --secondary: #f59e0b;
-      --dark: #071936;
-      --light: #f8fafc;
-      --radius: 14px;
-      --shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.3);
-      --bg-gradient: radial-gradient(circle at top right, #0e2d5c, #040d1c);
+      --bg: #0b1120;
+      --surface: #151e32;
+      --surface-2: #1e293b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --purple: #8b5cf6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #2c3a52;
     }
 
-    body.theme-en { --accent: #d91e36; --primary-light: #1e3a8a; --secondary: #f59e0b; }
-    body.theme-pt { --accent: #16a34a; --primary-light: #0284c7; --secondary: #eab308; }
-    body.theme-fr { --accent: #2563eb; --primary-light: #1e40af; --secondary: #ef4444; }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    body { background-color: var(--dark); background-image: var(--bg-gradient); color: #f8fafc; line-height: 1.6; min-height: 100vh; overflow-x: hidden; }
-
-    /* PANTALLA DE CARGA CON FRASES MOTIVADORAS */
-    #welcome-splash {
-      position: fixed; inset: 0; background: radial-gradient(circle at center, #0f2347 0%, #030712 100%);
-      z-index: 99999; display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; color: white; padding: 2rem; transition: opacity 0.8s ease;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     }
-    .splash-logo { font-size: 4rem; color: var(--secondary); margin-bottom: 1rem; }
-    .quote-box {
-      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 1.5rem 2rem; border-radius: 12px; max-width: 600px; font-size: 1.1rem; font-style: italic;
-      margin-bottom: 2rem; min-height: 100px; display: flex; align-items: center; justify-content: center;
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
-    .splash-loader { width: 250px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 10px; overflow: hidden; }
-    .splash-bar { width: 0%; height: 100%; background: var(--secondary); animation: loadSplash 3.5s linear forwards; }
-    @keyframes loadSplash { 0% { width: 0%; } 100% { width: 100%; } }
 
-    /* HEADER */
-    header {
-      background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(12px); padding: 1.2rem 2.5rem;
-      display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08);
-      position: sticky; top: 0; z-index: 1000;
+    /* LOGIN */
+    #login-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    .logo { font-size: 1.5rem; font-weight: 800; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .logo i { color: var(--secondary); }
-    .logo span { color: var(--accent); }
-    .nav-buttons { display: flex; gap: 10px; }
-    .nav-btn {
-      background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.1);
-      padding: 0.6rem 1.2rem; border-radius: 10px; cursor: pointer; font-weight: 600; transition: 0.3s;
+
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
     }
-    .nav-btn:hover, .nav-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
-    .nav-btn.vip-tab { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: #0284c7; color: white; }
 
-    /* MAIN CONTAINER */
-    .main-container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
-    .section-view { display: none; }
-    .section-view.active { display: block; animation: fadeIn 0.5s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    .section-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 12px; border-bottom: 2px solid #1e293b; padding-bottom: 0.5rem; }
-
-    /* GRILLA DE IDIOMAS */
-    .languages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
-    .lang-card {
-      background: #1e293b; border-radius: var(--radius); padding: 1.8rem; border: 1px solid #334155;
-      box-shadow: var(--shadow); position: relative; transition: transform 0.3s, border-color 0.3s;
+    .brand-top {
+      text-align: center;
+      margin-bottom: 20px;
     }
-    .lang-card:hover { transform: translateY(-5px); border-color: var(--accent); }
-    .lang-card.locked { opacity: 0.5; border-color: #334155; }
-    .lang-flag { font-size: 2.5rem; margin-bottom: 0.8rem; display: inline-block; }
-    
-    .pricing-table-mini { background: #0f172a; padding: 12px; border-radius: 8px; margin: 12px 0; font-size: 0.9rem; border: 1px solid #334155; }
-    .pricing-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
-    .pricing-row:last-child { border-bottom: none; }
 
-    .btn { display: block; width: 100%; padding: 0.8rem; border: none; border-radius: 10px; background: var(--accent); color: white; font-weight: 700; text-align: center; cursor: pointer; transition: 0.3s; margin-top: 1rem; }
-    .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+    .brand-pill {
+      display: inline-block;
+      background: rgba(37, 99, 235, 0.18);
+      color: #60a5fa;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
 
-    /* MODAL DE INSCRIPCIÓN IDIOMAS */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 6, 23, 0.85); z-index: 2000; justify-content: center; align-items: center; padding: 1.5rem; backdrop-filter: blur(5px); }
-    .modal-card { background: #1e293b; border-radius: 18px; padding: 2.5rem; max-width: 550px; width: 100%; border: 1px solid #334155; box-shadow: 0 25px 50px rgba(0,0,0,0.5); max-height: 90vh; overflow-y: auto; }
-    
-    .form-group { margin-bottom: 1rem; }
-    .form-group label { display: block; font-size: 0.88rem; font-weight: 600; color: #cbd5e1; margin-bottom: 5px; }
-    .input-field { width: 100%; padding: 0.75rem 1rem; border: 1px solid #334155; border-radius: 10px; background: #0f172a; color: white; font-size: 0.95rem; }
-    .input-field:focus { outline: none; border-color: var(--accent); }
+    .brand-top h1 {
+      font-size: 22px;
+      font-weight: 800;
+    }
 
-    /* CLASES PERSONALIZADAS VIP */
-    .vip-container { background: #1e293b; border-radius: var(--radius); padding: 2.5rem; border: 2px solid var(--secondary); max-width: 750px; margin: 0 auto; }
-    .price-output-box { background: #0f172a; padding: 1.5rem; border-radius: 12px; border: 1px solid var(--secondary); text-align: center; margin-top: 1.5rem; display: none; }
-    
-    /* ANIMACIÓN ROBOT CALCULANDO */
-    #robot-calculating-overlay { display: none; position: fixed; inset: 0; background: rgba(7, 25, 54, 0.92); z-index: 3000; justify-content: center; align-items: center; flex-direction: column; text-align: center; padding: 2rem; }
-    .robot-icon-anim { font-size: 4rem; color: var(--secondary); animation: robotBounce 1s infinite alternate ease-in-out; margin-bottom: 1rem; }
-    @keyframes robotBounce { 0% { transform: translateY(0); } 100% { transform: translateY(-15px); } }
+    .brand-top p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+
+    .role-btn {
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .role-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .btn-main {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-main:hover {
+      background: var(--primary-hover);
+    }
+
+    .error-box {
+      display: none;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .login-tip {
+      margin-top: 14px;
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* CLASSROOM */
+    #classroom-screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .perm-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .perm-open {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .perm-locked {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .btn-ghost {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .main-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .card-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .online-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .online-item {
+      background: var(--surface);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .tag-role {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 12px;
+      gap: 10px;
+      overflow: hidden;
+    }
+
+    .mission-bar {
+      background: linear-gradient(90deg, #172554, #1e293b);
+      border: 1px solid #3b82f6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* TOOLBARS */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-btn.active {
+      background: var(--primary);
+      border-color: #60a5fa;
+      color: #fff;
+    }
+
+    .tool-btn.danger {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fca5a5;
+    }
+
+    .tool-btn.accent {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .tool-btn.purple {
+      background: rgba(139, 92, 246, 0.22);
+      border-color: rgba(139, 92, 246, 0.55);
+      color: #c4b5fd;
+    }
+
+    .mini-select {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 12px;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      cursor: pointer;
+    }
+
+    .swatch.active {
+      transform: scale(1.2);
+      box-shadow: 0 0 0 2px #3b82f6;
+    }
+
+    /* CANVAS WRAPPER */
+    .canvas-wrap {
+      flex: 1;
+      position: relative;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      min-height: 340px;
+    }
+
+    #board-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* FLOATING TEXT INPUT */
+    #floating-text-box {
+      position: absolute;
+      display: none;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.95);
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #60a5fa;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    #floating-text-box input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      font-size: 14px;
+      min-width: 210px;
+    }
+
+    #floating-text-box button {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    .locked-banner {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.92);
+      color: #fca5a5;
+      border: 1px solid var(--danger);
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+      z-index: 15;
+    }
+
+    @media (max-width: 768px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      .sidebar {
+        max-height: 150px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
   </style>
 </head>
-<body class="theme-en">
+<body>
 
-  <!-- SPLASH DE CARGA CON FRASES MOTIVADORAS -->
-  <div id="welcome-splash">
-    <div class="splash-logo"><i class="fa-solid fa-graduation-cap"></i></div>
-    <h1 style="font-size: 2.2rem; margin-bottom: 1rem;">Liroy Estudio de Idiomas</h1>
-    <div class="quote-box" id="quote-display">"La educación es el arma más poderosa que puedes usar para cambiar el mundo." — Nelson Mandela</div>
-    <div class="splash-loader"><div class="splash-bar"></div></div>
-    <p style="color: #94a3b8; margin-top: 1rem; font-size: 0.9rem;">Cargando plataforma global...</p>
-  </div>
-
-  <!-- ROBOT CALCULANDO PRECIO (ANIMACIÓN) -->
-  <div id="robot-calculating-overlay">
-    <div class="robot-icon-anim"><i class="fa-solid fa-robot"></i></div>
-    <h2 style="color: var(--secondary); font-size: 1.6rem; margin-bottom: 10px;">¡Espera un momento!</h2>
-    <p style="color: #cbd5e1; font-size: 1.1rem; max-width: 450px;" id="robot-status-text">Analizando tu perfil y calculando tu precio estimado personalizado...</p>
-  </div>
-
-  <!-- HEADER -->
-  <header>
-    <div class="logo" onclick="cambiarVista('cursos')"><i class="fa-solid fa-graduation-cap"></i> Liroy <span>Estudio</span></div>
-    <div class="nav-buttons">
-      <button class="nav-btn active" onclick="cambiarVista('cursos', this)"><i class="fa-solid fa-globe"></i> Cursos e Idiomas</button>
-      <button class="nav-btn vip-tab" onclick="cambiarVista('personalizadas', this)"><i class="fa-solid fa-chalkboard-user"></i> Clases Personalizadas</button>
-    </div>
-  </header>
-
-  <div class="main-container">
-
-    <!-- VISTA CURSOS E IDIOMAS -->
-    <div id="view-cursos" class="section-view active">
-      <h2 class="section-title"><i class="fa-solid fa-graduation-cap" style="color:var(--secondary);"></i> Programas de Idiomas Disponibles</h2>
-      <p style="color: #cbd5e1; margin-bottom: 2rem;">Selecciona tu idioma de preferencia para conocer los precios por bloque/nivel e iniciar tu inscripción directa al WhatsApp del director.</p>
-      
-      <div class="languages-grid" id="languages-grid-container"></div>
-    </div>
-
-    <!-- VISTA CLASES PERSONALIZADAS -->
-    <div id="view-personalizadas" class="section-view">
-      <div class="vip-container">
-        <h2 style="color: var(--secondary); font-size: 1.6rem; margin-bottom: 10px;"><i class="fa-solid fa-crown"></i> Calculador de Clases Personalizadas VIP</h2>
-        <p style="color: #cbd5e1; font-size: 0.9rem; margin-bottom: 1.5rem;">Diseñado para atención exclusiva con tarifas justas y ajustadas a tus requerimientos.</p>
-        
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-          <div class="form-group"><label>Nombre:</label><input type="text" id="vip-nombre" class="input-field" placeholder="Tu nombre"></div>
-          <div class="form-group"><label>Apellido:</label><input type="text" id="vip-apellido" class="input-field" placeholder="Tu apellido"></div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-          <div class="form-group"><label>Edad:</label><input type="number" id="vip-edad" class="input-field" placeholder="Ej. 15"></div>
-          <div class="form-group"><label>País:</label><input type="text" id="vip-pais" class="input-field" placeholder="Ej. Venezuela"></div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-          <div class="form-group"><label>Idioma:</label>
-            <select id="vip-idioma" class="input-field">
-              <option value="Inglés">🇺🇸 Inglés</option>
-              <option value="Portugués">🇧🇷 Portugués</option>
-              <option value="Francés">🇫🇷 Francés</option>
-            </select>
-          </div>
-          <div class="form-group"><label>Nivel a Cursar:</label>
-            <select id="vip-nivel" class="input-field">
-              <option value="18" data-label="Kids">👶 Nivel Kids</option>
-              <option value="25" data-label="A1 - A2" selected>📖 Nivel A1 – A2</option>
-              <option value="35" data-label="B1 - B2">📘 Nivel B1 – B2</option>
-              <option value="45" data-label="C1 - C2">🏆 Nivel C1 – C2</option>
-            </select>
-          </div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-          <div class="form-group"><label>Duración del Plan (Meses):</label>
-            <select id="vip-meses" class="input-field">
-              <option value="1">1 mes</option>
-              <option value="3" selected>3 meses</option>
-              <option value="6">6 meses</option>
-              <option value="12">12 meses</option>
-            </select>
-          </div>
-          <div class="form-group"><label>Personas que Participarán:</label><input type="number" id="vip-personas" class="input-field" value="1" min="1"></div>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-          <div class="form-group"><label>Días que Desea Estudiar:</label>
-            <select id="vip-dias" class="input-field">
-              <option value="2">2 días por semana</option>
-              <option value="3">3 días por semana</option>
-              <option value="5">Intensivo (5 días)</option>
-            </select>
-          </div>
-          <div class="form-group"><label>Tiempo Disponible Diario:</label><input type="text" id="vip-tiempo" class="input-field" placeholder="Ej. 1 hora al día"></div>
-        </div>
-        <div class="form-group"><label>Experiencia Previa:</label><input type="text" id="vip-experiencia" class="input-field" placeholder="Ej. Desde cero / 6 meses practicando"></div>
-
-        <button class="btn" style="background: var(--secondary); color: #0f172a; font-size: 1.05rem; margin-top: 1rem;" onclick="calcularPrecioPersonalizado()">🤖 Calcular Precio Estimado</button>
-
-        <div id="vip-result-box" class="price-output-box">
-          <h3 id="vip-result-title" style="color: #f8fafc; font-size: 1.25rem; margin-bottom: 5px;">Estimado Personalizado VIP</h3>
-          <p id="vip-price-text" style="font-size: 2rem; font-weight: 800; color: var(--secondary); margin-bottom: 5px;">$0.00 USD</p>
-          <p id="vip-monthly-breakdown" style="font-size: 0.95rem; color: #cbd5e1; margin-bottom: 10px;"></p>
-          <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px;">Incluye material didáctico, profesor dedicado y pizarra interactiva.</p>
-          <button class="btn" style="background: #16a34a;" onclick="enviarCartaInscripcionVIP()"><i class="fa-brands fa-whatsapp"></i> Enviar mi Carta de Inscripción a WhatsApp</button>
-        </div>
+  <!-- ACCESO POR SALA PRIVADA -->
+  <section id="login-screen">
+    <div class="login-card">
+      <div class="brand-top">
+        <span class="brand-pill">LIROY ACADEMY • SALAS PRIVADAS EN VIVO</span>
+        <h1>Pizarra Interactiva & Ramas</h1>
+        <p>Entra a tu grupo asignado con contraseña</p>
       </div>
-    </div>
 
-  </div>
-
-  <!-- MODAL DE INSCRIPCIÓN PARA IDIOMAS -->
-  <div class="modal-overlay" id="modalInscripcionIdioma">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-        <h3 id="modal-idioma-titulo" style="color: var(--secondary);">Inscripción — Idioma</h3>
-        <button onclick="cerrarModalIdioma()" style="background:none; border:none; color:#94a3b8; font-size:1.5rem; cursor:pointer;">&times;</button>
+      <div class="role-switch">
+        <button class="role-btn active" id="btn-role-student" onclick="chooseRole('student')">Estudiante</button>
+        <button class="role-btn" id="btn-role-teacher" onclick="chooseRole('teacher')">Profesor</button>
       </div>
-      
-      <div class="form-group"><label>Nombre y Apellido:</label><input type="text" id="ins-nombre" class="input-field" placeholder="Tu nombre completo"></div>
-      <div class="form-group"><label>Edad:</label><input type="number" id="ins-edad" class="input-field" placeholder="Tu edad"></div>
-      <div class="form-group"><label>País:</label><input type="text" id="ins-pais" class="input-field" placeholder="Tu país de residencia"></div>
-      <div class="form-group"><label>Nivel de Interés:</label>
-        <select id="ins-nivel" class="input-field">
-          <option value="Kids ($18/mes)">👶 Kids ($18/mes)</option>
-          <option value="A1 - A2 ($25/mes)">📖 A1 – A2 ($25/mes)</option>
-          <option value="B1 - B2 ($35/mes)">📘 B1 – B2 ($35/mes)</option>
-          <option value="C1 - C2 ($45/mes)">🏆 C1 – C2 ($45/mes)</option>
+
+      <div id="login-error" class="error-box"></div>
+
+      <div class="field">
+        <label>Nombre</label>
+        <input id="inp-name" class="input" placeholder="Ej: Pedro, María o Liroy" />
+      </div>
+
+      <div class="field">
+        <label>Grupo / Sala</label>
+        <select id="sel-group" class="input">
+          <option value="GRUPO-A">Grupo A — Sala Privada A</option>
+          <option value="GRUPO-B">Grupo B — Sala Privada B</option>
+          <option value="GRUPO-C">Grupo C — Sala Privada C</option>
         </select>
       </div>
-      <div class="form-group"><label>Días Disponibles:</label><input type="text" id="ins-dias" class="input-field" placeholder="Ej. Lunes y Miércoles"></div>
-      <div class="form-group"><label>Tiempo de Experiencia (Práctica):</label><input type="text" id="ins-experiencia" class="input-field" placeholder="Ej. Desde cero / 3 meses"></div>
 
-      <button class="btn" style="background: #16a34a; margin-top: 1.5rem;" onclick="enviarInscripcionIdiomaWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Enviar Solicitud de Inscripción</button>
+      <div class="field">
+        <label>Contraseña de la Sala</label>
+        <input id="inp-pass" type="password" class="input" placeholder="Ingresa la contraseña" />
+      </div>
+
+      <button class="btn-main" onclick="joinGroup()">Entrar a la Sala</button>
+
+      <div class="login-tip">
+        <strong>Claves de prueba:</strong> Grupo A: <code>A101</code> • Grupo B: <code>B202</code> • Grupo C: <code>C303</code><br />
+        <strong>Profesor (cualquier grupo):</strong> <code>PROFE123</code><br />
+        <em>Abre otra pestaña en el mismo grupo para ver cómo se refleja todo en tiempo real y queda guardado en esa sala.</em>
+      </div>
     </div>
-  </div>
+  </section>
+
+  <!-- AULA INTERACTIVA -->
+  <section id="classroom-screen">
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="group-badge" id="lbl-group">GRUPO-A</span>
+        <strong id="lbl-user" style="font-size: 14px;">Usuario</strong>
+        <span class="perm-badge perm-open" id="lbl-perm">🔓 Alumnos pueden interactuar</span>
+      </div>
+      <button class="btn-ghost" onclick="exitGroup()">Salir de la sala</button>
+    </header>
+
+    <div class="main-layout">
+      <aside class="sidebar">
+        <div class="card">
+          <div class="card-title">
+            <span>Conectados aquí</span>
+            <span id="lbl-count" style="color:#34d399;">1</span>
+          </div>
+          <ul class="online-list" id="online-list"></ul>
+        </div>
+
+        <div class="card" id="teacher-mission-card" style="display:none;">
+          <div class="card-title"><span>Consigna del Grupo</span></div>
+          <input id="inp-mission" class="input" style="font-size:12px; padding:7px 9px; margin-bottom:7px;"
+            value="Group 1 draw a cat (left) • Group 2 draw a dog (right)" />
+          <button class="btn-main" style="padding:8px; font-size:12px;" onclick="setMission()">Actualizar consigna</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>Cómo usar</span></div>
+          <p style="font-size:11px; color:var(--muted); line-height:1.45;">
+            • <strong>Dibujar:</strong> mouse o dedo táctil.<br />
+            • <strong>Teclado:</strong> elige <em>⌨️ Texto</em> y toca el pizarrón.<br />
+            • <strong>Ramas (estilo Miro):</strong> elige <em>🌿 Rama</em> y toca para crear nodos conectados.<br />
+            • <strong>Dividir 2 lados:</strong> separa el pizarrón en Grupo 1 y Grupo 2.
+          </p>
+        </div>
+      </aside>
+
+      <main class="stage">
+        <div class="mission-bar">
+          <div>
+            <div style="font-size:11px; color:#93c5fd; font-weight:700;">SALA ACTIVA • SINCRONIZACIÓN EN VIVO</div>
+            <div style="font-size:14px; font-weight:700;" id="lbl-mission">Group 1 draw a cat (left) • Group 2 draw a dog (right)</div>
+          </div>
+          <span style="font-size:12px; color:#cbd5e1;" id="lbl-activity-count">Objetos en sala: 0</span>
+        </div>
+
+        <!-- BARRA DE HERRAMIENTAS DE PIZARRA (DIBUJO, TECLADO, RAMAS, ESTILO) -->
+        <div class="toolbar">
+          <button class="tool-btn active" id="tool-draw" onclick="setTool('draw')">✏️ Dibujar</button>
+          <button class="tool-btn" id="tool-text" onclick="setTool('text')">⌨️ Texto (Teclado)</button>
+          <button class="tool-btn purple" id="tool-branch" onclick="setTool('branch')">🌿 Rama / Mapa</button>
+
+          <select id="sel-font-size" class="mini-select" title="Tamaño de letra">
+            <option value="16">Letra 16px</option>
+            <option value="22" selected>Letra 22px</option>
+            <option value="30">Letra 30px</option>
+            <option value="40">Letra 40px</option>
+          </select>
+
+          <select id="sel-font-family" class="mini-select" title="Modelo de letra">
+            <option value="Segoe UI, sans-serif">Moderna (Sans)</option>
+            <option value="Georgia, serif">Clásica (Serif)</option>
+            <option value="'Courier New', monospace">Código / Mono</option>
+            <option value="'Comic Sans MS', cursive">Manuscrita</option>
+          </select>
+
+          <div class="swatches">
+            <button class="swatch active" style="background:#0f172a;" onclick="pickColor('#0f172a', this)"></button>
+            <button class="swatch" style="background:#2563eb;" onclick="pickColor('#2563eb', this)"></button>
+            <button class="swatch" style="background:#dc2626;" onclick="pickColor('#dc2626', this)"></button>
+            <button class="swatch" style="background:#16a34a;" onclick="pickColor('#16a34a', this)"></button>
+            <button class="swatch" style="background:#7c3aed;" onclick="pickColor('#7c3aed', this)"></button>
+          </div>
+        </div>
+
+        <!-- CONTROLES EXCLUSIVOS DEL PROFESOR -->
+        <div class="toolbar" id="teacher-toolbar" style="display:none;">
+          <button class="tool-btn accent" id="btn-lock-perm" onclick="togglePermission()">🔒 Bloquear alumnos</button>
+          <button class="tool-btn" id="btn-split-board" onclick="toggleSplit()">🌗 Dividir 2 Lados (Grupo 1 / 2)</button>
+          <button class="tool-btn purple" onclick="addCentralTopic()">🧠 Crear Nodo Central</button>
+          <button class="tool-btn danger" onclick="clearRoomBoard()">🧹 Limpiar Pizarrón</button>
+        </div>
+
+        <!-- LIENZO -->
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="board-canvas"></canvas>
+
+          <div id="floating-text-box">
+            <input id="floating-text-input" type="text" placeholder="Escribe con tu teclado..." />
+            <button onclick="confirmFloatingText()">Poner</button>
+          </div>
+
+          <div class="locked-banner" id="locked-banner">
+            🔒 El profesor pausó la interacción de los alumnos en esta sala
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
 
   <script>
-    // FRASES MOTIVADORAS ROTATIVAS
-    const quotes = [
-      "\"La educación es el arma más poderosa que puedes usar para cambiar el mundo.\" — Nelson Mandela",
-      "\"Invierte en tu mente; la inversión más rentable paga el mejor interés.\" — Benjamin Franklin",
-      "\"El secreto de salir adelante es empezar.\" — Mark Twain",
-      "\"Nunca consideres el estudio como una obligación, sino como una oportunidad para penetrar en el maravilloso mundo del saber.\" — Albert Einstein"
-    ];
-    let qIdx = 0;
-    setInterval(() => {
-      qIdx = (qIdx + 1) % quotes.length;
-      const el = document.getElementById('quote-display');
-      if(el) el.innerText = quotes[qIdx];
-    }, 3000);
+    const PASSWORDS = {
+      'GRUPO-A': 'A101',
+      'GRUPO-B': 'B202',
+      'GRUPO-C': 'C303'
+    };
+    const TEACHER_PASS = 'PROFE123';
 
-    // QUITAR SPLASH AUTOMÁTICAMENTE
-    setTimeout(() => {
-      const splash = document.getElementById('welcome-splash');
-      if(splash) {
-        splash.style.opacity = '0';
-        setTimeout(() => splash.style.display = 'none', 800);
+    let me = {
+      id: 'u_' + Math.random().toString(36).slice(2, 8),
+      name: '',
+      role: 'student',
+      group: 'GRUPO-A'
+    };
+
+    // Estado persistente por sala en localStorage
+    let roomState = {
+      mission: 'Group 1 draw a cat (left) • Group 2 draw a dog (right)',
+      studentsAllowed: true,
+      splitTwoSides: false,
+      strokes: [],
+      texts: [],
+      nodes: [] // { id, x, y, label, color, parentId }
+    };
+
+    let currentTool = 'draw';
+    let currentColor = '#0f172a';
+    let isDrawing = false;
+    let lastPt = null;
+    let pendingTextPos = null;
+    let selectedParentNodeId = null;
+
+    let channel = null;
+    let peers = {};
+    let heartbeat = null;
+
+    const canvas = document.getElementById('board-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function storageKey() {
+      return 'liroy_academy_room_' + me.group;
+    }
+
+    function loadRoomStorage() {
+      const raw = localStorage.getItem(storageKey());
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          roomState = { ...roomState, ...parsed };
+        } catch (_) {}
       }
-    }, 3500);
+    }
 
-    // DATOS DE IDIOMAS (3 DESBLOQUEADOS CON PRECIOS NIVELADOS: KIDS $18, A1-A2 $25, B1-B2 $35, C1-C2 $45)
-    const idiomasData = [
-      { id: 'en', flag: '🇺🇸', name: 'Inglés', activo: true, theme: 'theme-en', precios: { kid: '$18/mes', a1a2: '$25/mes', b1b2: '$35/mes', c1c2: '$45/mes' } },
-      { id: 'pt', flag: '🇧🇷', name: 'Portugués', activo: true, theme: 'theme-pt', precios: { kid: '$18/mes', a1a2: '$25/mes', b1b2: '$35/mes', c1c2: '$45/mes' } },
-      { id: 'fr', flag: '🇫🇷', name: 'Francés', activo: true, theme: 'theme-fr', precios: { kid: '$18/mes', a1a2: '$25/mes', b1b2: '$35/mes', c1c2: '$45/mes' } },
-      { id: 'de', flag: '🇩🇪', name: 'Alemán', activo: false },
-      { id: 'it', flag: '🇮🇹', name: 'Italiano', activo: false },
-      { id: 'es', flag: '🇪🇸', name: 'Español', activo: false },
-      { id: 'zh', flag: '🇨🇳', name: 'Chino Mandarín', activo: false },
-      { id: 'ja', flag: '🇯🇵', name: 'Japonés', activo: false }
-    ];
+    function saveRoomStorage() {
+      localStorage.setItem(storageKey(), JSON.stringify(roomState));
+    }
 
-    let idiomaSeleccionadoActual = '';
+    function chooseRole(role) {
+      me.role = role;
+      document.getElementById('btn-role-student').classList.toggle('active', role === 'student');
+      document.getElementById('btn-role-teacher').classList.toggle('active', role === 'teacher');
+    }
 
-    function renderizarIdiomas() {
-      const grid = document.getElementById('languages-grid-container');
-      if(!grid) return;
-      grid.innerHTML = '';
-      idiomasData.forEach(item => {
-        if(item.activo) {
-          grid.innerHTML += `
-            <div class="lang-card">
-              <span class="lang-flag">${item.flag}</span>
-              <h3 style="font-size: 1.3rem; margin-bottom: 5px;">${item.name}</h3>
-              <p style="font-size: 0.82rem; color: #94a3b8; margin-bottom: 10px;">Precios Oficiales por Nivel:</p>
-              <div class="pricing-table-mini">
-                <div class="pricing-row"><span>👶 Nivel Kids:</span><strong>${item.precios.kid}</strong></div>
-                <div class="pricing-row"><span>📖 Nivel A1 – A2:</span><strong>${item.precios.a1a2}</strong></div>
-                <div class="pricing-row"><span>📘 Nivel B1 – B2:</span><strong>${item.precios.b1b2}</strong></div>
-                <div class="pricing-row"><span>🏆 Nivel C1 – C2:</span><strong>${item.precios.c1c2}</strong></div>
-              </div>
-              <button class="btn" onclick="abrirInscripcionIdioma('${item.id}', '${item.name}', '${item.theme}')">Inscribirme en ${item.name}</button>
-            </div>`;
-        } else {
-          grid.innerHTML += `
-            <div class="lang-card locked">
-              <span class="lang-flag">${item.flag}</span>
-              <h3 style="font-size: 1.3rem; margin-bottom: 5px;">${item.name}</h3>
-              <p style="color: #f59e0b; font-weight: 700; margin: 1.5rem 0; font-size: 0.95rem;">🔒 Próximamente Disponible</p>
-              <button class="btn" style="background:#334155; cursor:not-allowed;" disabled>No disponible</button>
-            </div>`;
+    function joinGroup() {
+      const name = document.getElementById('inp-name').value.trim();
+      const group = document.getElementById('sel-group').value;
+      const pass = document.getElementById('inp-pass').value.trim();
+      const err = document.getElementById('login-error');
+
+      if (!name) {
+        err.textContent = 'Escribe tu nombre para entrar.';
+        err.style.display = 'block';
+        return;
+      }
+
+      if (me.role === 'teacher') {
+        if (pass !== TEACHER_PASS) {
+          err.textContent = 'Clave de profesor incorrecta (usa PROFE123).';
+          err.style.display = 'block';
+          return;
         }
+      } else {
+        if (pass !== PASSWORDS[group]) {
+          err.textContent = `Clave incorrecta para ${group}.`;
+          err.style.display = 'block';
+          return;
+        }
+      }
+
+      err.style.display = 'none';
+      me.name = name;
+      me.group = group;
+
+      loadRoomStorage();
+
+      document.getElementById('login-screen').style.display = 'none';
+      document.getElementById('classroom-screen').style.display = 'flex';
+      document.getElementById('lbl-group').textContent = me.group;
+      document.getElementById('lbl-user').textContent = me.role === 'teacher' ? `Prof. ${me.name}` : me.name;
+
+      if (me.role === 'teacher') {
+        document.getElementById('teacher-toolbar').style.display = 'flex';
+        document.getElementById('teacher-mission-card').style.display = 'block';
+        document.getElementById('inp-mission').value = roomState.mission;
+      }
+
+      setupChannel();
+      resizeCanvas();
+      applyUI();
+    }
+
+    function exitGroup() {
+      if (channel) {
+        postMsg({ type: 'bye', id: me.id });
+        channel.close();
+      }
+      clearInterval(heartbeat);
+      location.reload();
+    }
+
+    function setupChannel() {
+      channel = new BroadcastChannel('liroy_sync_' + me.group);
+      peers[me.id] = { id: me.id, name: me.name, role: me.role, ts: Date.now() };
+      renderOnline();
+
+      channel.onmessage = (ev) => {
+        const msg = ev.data;
+        if (msg.type === 'hello') {
+          peers[msg.user.id] = { ...msg.user, ts: Date.now() };
+          renderOnline();
+        } else if (msg.type === 'bye') {
+          delete peers[msg.id];
+          renderOnline();
+        } else if (msg.type === 'state_update') {
+          roomState = msg.state;
+          saveRoomStorage();
+          applyUI();
+        }
+      };
+
+      const ping = () => {
+        loadRoomStorage();
+        peers[me.id] = { id: me.id, name: me.name, role: me.role, ts: Date.now() };
+        postMsg({ type: 'hello', user: { id: me.id, name: me.name, role: me.role } });
+        const now = Date.now();
+        Object.keys(peers).forEach((k) => {
+          if (now - peers[k].ts > 5000) delete peers[k];
+        });
+        renderOnline();
+        applyUI();
+      };
+
+      ping();
+      heartbeat = setInterval(ping, 1500);
+    }
+
+    function postMsg(data) {
+      if (channel) channel.postMessage(data);
+    }
+
+    function syncState() {
+      saveRoomStorage();
+      applyUI();
+      postMsg({ type: 'state_update', state: roomState });
+    }
+
+    function renderOnline() {
+      const ul = document.getElementById('online-list');
+      ul.innerHTML = '';
+      const list = Object.values(peers);
+      document.getElementById('lbl-count').textContent = list.length;
+
+      list.forEach((u) => {
+        const li = document.createElement('li');
+        li.className = 'online-item';
+        li.innerHTML = `
+          <span><span class="dot"></span>${u.name}</span>
+          <span class="tag-role">${u.role === 'teacher' ? 'PROFESOR' : 'ALUMNO'}</span>
+        `;
+        ul.appendChild(li);
       });
     }
 
-    function cambiarVista(v, btnEl) {
-      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(`view-${v}`).classList.add('active');
-      if(btnEl) {
-        btnEl.classList.add('active');
+    function canInteract() {
+      return me.role === 'teacher' || roomState.studentsAllowed;
+    }
+
+    function applyUI() {
+      document.getElementById('lbl-mission').textContent = roomState.mission;
+      const totalObjs = roomState.strokes.length + roomState.texts.length + roomState.nodes.length;
+      document.getElementById('lbl-activity-count').textContent = `Objetos en sala: ${totalObjs}`;
+
+      const badge = document.getElementById('lbl-perm');
+      const lockBtn = document.getElementById('btn-lock-perm');
+      const banner = document.getElementById('locked-banner');
+
+      if (roomState.studentsAllowed) {
+        badge.textContent = '🔓 Alumnos pueden interactuar';
+        badge.className = 'perm-badge perm-open';
+        if (lockBtn) lockBtn.textContent = '🔒 Bloquear alumnos';
+        banner.style.display = 'none';
       } else {
-        document.querySelector('.nav-btn').classList.add('active');
+        badge.textContent = '🔒 Interacción bloqueada';
+        badge.className = 'perm-badge perm-locked';
+        if (lockBtn) lockBtn.textContent = '🔓 Permitir alumnos';
+        banner.style.display = me.role === 'student' ? 'block' : 'none';
+      }
+
+      const splitBtn = document.getElementById('btn-split-board');
+      if (splitBtn) {
+        splitBtn.textContent = roomState.splitTwoSides ? '⬜ Unir Pizarrón' : '🌗 Dividir 2 Lados (Grupo 1 / 2)';
+      }
+
+      redrawAll();
+    }
+
+    // CONTROLES DEL PROFESOR
+    function togglePermission() {
+      if (me.role !== 'teacher') return;
+      roomState.studentsAllowed = !roomState.studentsAllowed;
+      syncState();
+    }
+
+    function toggleSplit() {
+      if (me.role !== 'teacher') return;
+      roomState.splitTwoSides = !roomState.splitTwoSides;
+      syncState();
+    }
+
+    function setMission() {
+      if (me.role !== 'teacher') return;
+      const val = document.getElementById('inp-mission').value.trim();
+      if (val) {
+        roomState.mission = val;
+        syncState();
       }
     }
 
-    function abrirInscripcionIdioma(id, nombre, theme) {
-      idiomaSeleccionadoActual = nombre;
-      document.body.className = theme;
-      document.getElementById('modal-idioma-titulo').innerText = `Inscripción — ${nombre}`;
-      document.getElementById('modalInscripcionIdioma').style.display = 'flex';
+    function clearRoomBoard() {
+      if (me.role !== 'teacher') return;
+      roomState.strokes = [];
+      roomState.texts = [];
+      roomState.nodes = [];
+      selectedParentNodeId = null;
+      syncState();
     }
 
-    function cerrarModalIdioma() {
-      document.getElementById('modalInscripcionIdioma').style.display = 'none';
+    function addCentralTopic() {
+      if (me.role !== 'teacher') return;
+      const label = prompt('Escribe el tema central para ramificar (ej: Verb To Be):');
+      if (!label) return;
+      const node = {
+        id: 'n_' + Date.now(),
+        x: 0.5,
+        y: 0.35,
+        label: label.trim(),
+        color: currentColor,
+        parentId: null,
+        author: `Prof. ${me.name}`
+      };
+      roomState.nodes.push(node);
+      selectedParentNodeId = node.id;
+      syncState();
     }
 
-    function enviarInscripcionIdiomaWhatsApp() {
-      const nombre = document.getElementById('ins-nombre').value.trim();
-      const edad = document.getElementById('ins-edad').value.trim();
-      const pais = document.getElementById('ins-pais').value.trim();
-      const nivel = document.getElementById('ins-nivel').value;
-      const dias = document.getElementById('ins-dias').value.trim();
-      const exp = document.getElementById('ins-experiencia').value.trim();
-
-      if(!nombre || !edad || !pais || !dias) { alert("Por favor completa los campos principales."); return; }
-
-      const texto = `Hola Director, quiero solicitar mi inscripción en el curso de *${idiomaSeleccionadoActual}*:\n\n👤 Nombre: ${nombre}\n🎂 Edad: ${edad}\n🌍 País: ${pais}\n📚 Nivel: ${nivel}\n📅 Días disponibles: ${dias}\n⏱️ Experiencia previa: ${exp || 'Ninguna'}`;
-      window.open(`https://api.whatsapp.com/send?phone=584125952360&text=${encodeURIComponent(texto)}`, '_blank');
-      cerrarModalIdioma();
+    // HERRAMIENTAS
+    function setTool(tool) {
+      currentTool = tool;
+      document.getElementById('tool-draw').classList.toggle('active', tool === 'draw');
+      document.getElementById('tool-text').classList.toggle('active', tool === 'text');
+      document.getElementById('tool-branch').classList.toggle('active', tool === 'branch');
+      document.getElementById('floating-text-box').style.display = 'none';
     }
 
-    // CÁLCULO REALISTA Y NIVELADO DE CLASES PERSONALIZADAS VIP
-    // Ejemplo: A1-A2 ($25) + $5 atención personalizada = $30/mes -> 3 meses (1 persona, 2 días/sem) = $90 USD
-    let precioMensualVIP = 0;
-    let precioTotalVIP = 0;
-
-    function calcularPrecioPersonalizado() {
-      const nombre = document.getElementById('vip-nombre').value.trim();
-      const apellido = document.getElementById('vip-apellido').value.trim();
-      const pais = document.getElementById('vip-pais').value.trim();
-      const precioNivelBase = parseFloat(document.getElementById('vip-nivel').value) || 25;
-      const meses = parseInt(document.getElementById('vip-meses').value) || 1;
-      const personas = Math.max(1, parseInt(document.getElementById('vip-personas').value) || 1);
-      const dias = parseInt(document.getElementById('vip-dias').value) || 2;
-
-      if(!nombre || !apellido || !pais) { alert("Por favor completa nombre, apellido y país."); return; }
-
-      const overlay = document.getElementById('robot-calculating-overlay');
-      overlay.style.display = 'flex';
-
-      setTimeout(() => {
-        // Tarifa mensual justa: Base del nivel + $5 por tutoría privada
-        // Ajustes suaves si piden más de 2 días/semana (+$5 por día adicional) o acompañantes (+$10 por persona extra)
-        const extraPersonalizado = 5;
-        const extraDias = dias > 2 ? (dias - 2) * 5 : 0;
-        const extraPersonas = personas > 1 ? (personas - 1) * 10 : 0;
-
-        precioMensualVIP = precioNivelBase + extraPersonalizado + extraDias + extraPersonas;
-        precioTotalVIP = precioMensualVIP * meses;
-
-        const textoMeses = meses === 1 ? '1 mes' : `${meses} meses`;
-        document.getElementById('vip-result-title').innerText = `Total Estimado (${textoMeses})`;
-        document.getElementById('vip-price-text').innerText = `$${precioTotalVIP.toFixed(2)} USD`;
-        document.getElementById('vip-monthly-breakdown').innerText = `Equivale a $${precioMensualVIP.toFixed(2)} USD por mes (${personas} ${personas === 1 ? 'persona' : 'personas'})`;
-
-        overlay.style.display = 'none';
-        document.getElementById('vip-result-box').style.display = 'block';
-      }, 2500);
+    function pickColor(color, el) {
+      currentColor = color;
+      document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
+      if (el) el.classList.add('active');
     }
 
-    function enviarCartaInscripcionVIP() {
-      const nombre = document.getElementById('vip-nombre').value.trim();
-      const apellido = document.getElementById('vip-apellido').value.trim();
-      const edad = document.getElementById('vip-edad').value.trim();
-      const pais = document.getElementById('vip-pais').value.trim();
-      const idioma = document.getElementById('vip-idioma').value;
-      const nivelSelect = document.getElementById('vip-nivel');
-      const nivelTexto = nivelSelect.options[nivelSelect.selectedIndex].getAttribute('data-label');
-      const meses = parseInt(document.getElementById('vip-meses').value) || 1;
-      const tiempo = document.getElementById('vip-tiempo').value.trim();
-      const personas = document.getElementById('vip-personas').value;
-      const dias = document.getElementById('vip-dias').value;
-      const exp = document.getElementById('vip-experiencia').value.trim();
-
-      const textoMeses = meses === 1 ? '1 mes' : `${meses} meses`;
-      const carta = `👑 *CARTA DE INSCRIPCIÓN - CLASES PERSONALIZADAS VIP*\n\n👤 Alumno: ${nombre} ${apellido}\n🎂 Edad: ${edad}\n🌍 País: ${pais}\n🌐 Idioma: ${idioma}\n📚 Nivel: ${nivelTexto}\n📆 Duración del plan: ${textoMeses}\n👥 Participantes: ${personas}\n📅 Días de estudio: ${dias} por semana\n⏱️ Tiempo disponible: ${tiempo || 'Flexible'}\n📖 Experiencia: ${exp || 'Desde cero'}\n\n💰 *Inversión Mensual:* $${precioMensualVIP.toFixed(2)} USD/mes\n💵 *Total por ${textoMeses}:* $${precioTotalVIP.toFixed(2)} USD`;
-      window.open(`https://api.whatsapp.com/send?phone=584125952360&text=${encodeURIComponent(carta)}`, '_blank');
+    function getNormPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+      return {
+        x: Math.max(0, Math.min(1, (cx - rect.left) / rect.width)),
+        y: Math.max(0, Math.min(1, (cy - rect.top) / rect.height))
+      };
     }
 
-    document.addEventListener('DOMContentLoaded', renderizarIdiomas);
+    function handlePointerDown(e) {
+      if (!canInteract()) return;
+      const pos = getNormPos(e);
+
+      if (currentTool === 'draw') {
+        isDrawing = true;
+        lastPt = pos;
+        roomState.strokes.push({
+          color: currentColor,
+          width: 3.5,
+          author: me.name,
+          points: [pos]
+        });
+      } else if (currentTool === 'text') {
+        pendingTextPos = pos;
+        const box = document.getElementById('floating-text-box');
+        const input = document.getElementById('floating-text-input');
+        box.style.display = 'block';
+        box.style.left = Math.min(canvas.width - 280, Math.max(10, pos.x * canvas.width)) + 'px';
+        box.style.top = Math.min(canvas.height - 60, Math.max(10, pos.y * canvas.height)) + 'px';
+        input.value = '';
+        input.focus();
+      } else if (currentTool === 'branch') {
+        // Si toca cerca de un nodo existente, lo selecciona como padre para sacar una rama
+        const hit = roomState.nodes.find((n) => Math.hypot(n.x - pos.x, n.y - pos.y) < 0.08);
+        if (hit) {
+          selectedParentNodeId = hit.id;
+          const childText = prompt(`Nueva rama desde "${hit.label}":`);
+          if (childText && childText.trim()) {
+            roomState.nodes.push({
+              id: 'n_' + Date.now(),
+              x: pos.x,
+              y: Math.min(0.9, pos.y + 0.12),
+              label: childText.trim(),
+              color: currentColor,
+              parentId: hit.id,
+              author: me.name
+            });
+            syncState();
+          }
+        } else {
+          const text = prompt('Escribe el texto de este nodo / rama:');
+          if (text && text.trim()) {
+            const newNode = {
+              id: 'n_' + Date.now(),
+              x: pos.x,
+              y: pos.y,
+              label: text.trim(),
+              color: currentColor,
+              parentId: selectedParentNodeId,
+              author: me.name
+            };
+            roomState.nodes.push(newNode);
+            selectedParentNodeId = newNode.id;
+            syncState();
+          }
+        }
+      }
+    }
+
+    function handlePointerMove(e) {
+      if (!isDrawing || currentTool !== 'draw' || !canInteract()) return;
+      e.preventDefault();
+      const pos = getNormPos(e);
+      const activeStroke = roomState.strokes[roomState.strokes.length - 1];
+      if (!activeStroke) return;
+      activeStroke.points.push(pos);
+      redrawAll();
+    }
+
+    function handlePointerUp() {
+      if (isDrawing) {
+        isDrawing = false;
+        syncState();
+      }
+    }
+
+    function confirmFloatingText() {
+      const input = document.getElementById('floating-text-input');
+      const txt = input.value.trim();
+      document.getElementById('floating-text-box').style.display = 'none';
+      if (!txt || !pendingTextPos) return;
+
+      const fontSize = parseInt(document.getElementById('sel-font-size').value, 10) || 22;
+      const fontFamily = document.getElementById('sel-font-family').value;
+
+      roomState.texts.push({
+        x: pendingTextPos.x,
+        y: pendingTextPos.y,
+        text: txt,
+        color: currentColor,
+        fontSize,
+        fontFamily,
+        author: me.name
+      });
+      pendingTextPos = null;
+      syncState();
+    }
+
+    document.getElementById('floating-text-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') confirmFloatingText();
+    });
+
+    function resizeCanvas() {
+      const wrap = document.getElementById('canvas-wrap');
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      redrawAll();
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    function redrawAll() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      // División en 2 lados (Grupo 1 vs Grupo 2)
+      if (roomState.splitTwoSides) {
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.04)';
+        ctx.fillRect(0, 0, w / 2, h);
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.05)';
+        ctx.fillRect(w / 2, 0, w / 2, h);
+
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(w / 2, 0);
+        ctx.lineTo(w / 2, h);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = 'bold 14px Segoe UI, sans-serif';
+        ctx.fillStyle = '#1d4ed8';
+        ctx.fillText('GRUPO 1 (Lado Izquierdo)', 16, 26);
+        ctx.fillStyle = '#b45309';
+        ctx.fillText('GRUPO 2 (Lado Derecho)', w / 2 + 16, 26);
+      }
+
+      // Trazos
+      roomState.strokes.forEach((st) => {
+        if (!st.points || st.points.length < 2) return;
+        ctx.beginPath();
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = st.width || 3.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.moveTo(st.points[0].x * w, st.points[0].y * h);
+        for (let i = 1; i < st.points.length; i++) {
+          ctx.lineTo(st.points[i].x * w, st.points[i].y * h);
+        }
+        ctx.stroke();
+      });
+
+      // Textos con teclado
+      roomState.texts.forEach((t) => {
+        ctx.fillStyle = t.color;
+        ctx.font = `bold ${t.fontSize}px ${t.fontFamily}`;
+        ctx.fillText(t.text, t.x * w, t.y * h);
+      });
+
+      // Conexiones de ramificaciones (tipo mapa mental)
+      const byId = {};
+      roomState.nodes.forEach((n) => (byId[n.id] = n));
+
+      roomState.nodes.forEach((n) => {
+        if (n.parentId && byId[n.parentId]) {
+          const p = byId[n.parentId];
+          ctx.beginPath();
+          ctx.strokeStyle = '#8b5cf6';
+          ctx.lineWidth = 2.5;
+          ctx.moveTo(p.x * w, p.y * h);
+          ctx.lineTo(n.x * w, n.y * h);
+          ctx.stroke();
+        }
+      });
+
+      // Nodos de ramificación
+      roomState.nodes.forEach((n) => {
+        const nx = n.x * w;
+        const ny = n.y * h;
+        ctx.font = 'bold 14px Segoe UI, sans-serif';
+        const padX = 14;
+        const boxW = Math.max(90, ctx.measureText(n.label).width + padX * 2);
+        const boxH = 34;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = n.id === selectedParentNodeId ? '#8b5cf6' : n.color;
+        ctx.lineWidth = n.id === selectedParentNodeId ? 3 : 2;
+        ctx.beginPath();
+        ctx.roundRect(nx - boxW / 2, ny - boxH / 2, boxW, boxH, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(n.label, nx, ny);
+        ctx.textAlign = 'start';
+        ctx.textBaseline = 'alphabetic';
+      });
+    }
+
+    canvas.addEventListener('mousedown', handlePointerDown);
+    canvas.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+    canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+    canvas.addEventListener('touchmove', handlePointerMove, { passive: false });
+    window.addEventListener('touchend', handlePointerUp);
   </script>
 </body>
 </html>
