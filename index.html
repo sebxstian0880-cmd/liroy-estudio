@@ -35,6 +35,17 @@
       flex-direction: column;
     }
 
+    /* Eliminar el botón de "ojito" nativo de Edge/Chrome en campos de contraseña */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+      display: none !important;
+    }
+
+    input[type="password"]::-webkit-credentials-auto-fill-button,
+    input[type="password"]::-webkit-caps-lock-indicator {
+      display: none !important;
+    }
+
     /* LOGIN */
     #login-screen {
       flex: 1;
@@ -421,6 +432,8 @@
       overflow: hidden;
       border: 2px solid var(--border);
       min-height: 340px;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     #board-canvas {
@@ -521,7 +534,7 @@
 
       <div class="field">
         <label>Nombre</label>
-        <input id="inp-name" class="input" placeholder="Ej: Pedro, María o Liroy" />
+        <input id="inp-name" class="input" autocomplete="off" placeholder="Ej: Pedro, María o Liroy" />
       </div>
 
       <div class="field">
@@ -535,7 +548,7 @@
 
       <div class="field">
         <label>Contraseña</label>
-        <input id="inp-pass" type="text" class="input" placeholder="Ingresa la contraseña" />
+        <input id="inp-pass" type="text" class="input" autocomplete="new-password" placeholder="Ingresa la contraseña" />
         <div class="pass-helper" id="pass-helper">
           <span>Clave para <strong>GRUPO-A</strong> (Estudiante):</span>
           <code id="pass-code-text">A101</code>
@@ -578,7 +591,7 @@
           <div class="card-title"><span>Controles Rápidos</span></div>
           <p style="font-size:11px; color:var(--muted); line-height:1.45;">
             • <strong>✋ Mover:</strong> arrastra textos o nodos con mouse o dedo hacia cualquier lado.<br />
-            • <strong>✏️ Dibujar:</strong> trazo libre en el lienzo.<br />
+            • <strong>✏️ Dibujar:</strong> trazo continuo y fluido sin cortes.<br />
             • <strong>⌨️ Texto:</strong> escribe con tu teclado.<br />
             • <strong>🌿 Rama:</strong> crea y conecta nodos tipo mapa mental.
           </p>
@@ -655,8 +668,8 @@
       'GRUPO-B': 'B202',
       'GRUPO-C': 'C303'
     };
-    // Clave privada del profesor (nunca se muestra en pantalla)
-    const TEACHER_PASS = 'LR-ADMIN-889';
+    // Clave privada de profesores (nunca visible ni revelable)
+    const TEACHER_PASS = 'profesor2026';
 
     let me = {
       id: 'u_' + Math.random().toString(36).slice(2, 8),
@@ -676,6 +689,7 @@
 
     let currentTool = 'draw';
     let currentColor = '#0f172a';
+    let activePointerId = null;
     let isDrawing = false;
     let draggingItem = null;
     let pendingTextPos = null;
@@ -692,12 +706,16 @@
       const group = document.getElementById('sel-group').value;
       const helper = document.getElementById('pass-helper');
       const passInput = document.getElementById('inp-pass');
+      passInput.value = '';
 
       if (me.role === 'teacher') {
         passInput.type = 'password';
-        helper.innerHTML = `<span>Acceso restringido: ingresa tu clave privada de <strong>PROFESOR</strong>.</span>`;
+        passInput.placeholder = 'Contraseña privada de profesor';
+        helper.style.display = 'none';
       } else {
         passInput.type = 'text';
+        passInput.placeholder = 'Ingresa la contraseña de tu grupo';
+        helper.style.display = 'flex';
         helper.innerHTML = `<span>Clave para <strong>${group}</strong> (Estudiante):</span><code id="pass-code-text">${PASSWORDS[group]}</code>`;
       }
     }
@@ -714,6 +732,9 @@
     }
 
     function loadRoomStorage() {
+      // Nunca sobrescribir el estado mientras el usuario está trazando o moviendo algo
+      if (isDrawing || draggingItem) return;
+
       const raw = localStorage.getItem(storageKey());
       if (raw) {
         try {
@@ -753,7 +774,7 @@
         }
       } else {
         if (pass !== PASSWORDS[group]) {
-          err.textContent = `Contraseña incorrecta para ${group}. La clave de estudiante es ${PASSWORDS[group]}.`;
+          err.textContent = `Contraseña incorrecta para ${group}.`;
           err.style.display = 'block';
           return;
         }
@@ -804,14 +825,16 @@
           delete peers[msg.id];
           renderOnline();
         } else if (msg.type === 'state_update') {
-          roomState = msg.state;
-          saveRoomStorage();
-          applyUI();
+          // Si estoy dibujando o moviendo en este instante, no interrumpir mi gesto actual
+          if (!isDrawing && !draggingItem) {
+            roomState = msg.state;
+            saveRoomStorage();
+            applyUI();
+          }
         }
       };
 
       const ping = () => {
-        loadRoomStorage();
         peers[me.id] = { id: me.id, name: me.name, role: me.role, ts: Date.now() };
         postMsg({ type: 'hello', user: { id: me.id, name: me.name, role: me.role } });
         const now = Date.now();
@@ -819,11 +842,16 @@
           if (now - peers[k].ts > 5000) delete peers[k];
         });
         renderOnline();
-        applyUI();
+
+        // Solo sincronizar desde disco si el usuario está en reposo (sin dibujar ni arrastrar)
+        if (!isDrawing && !draggingItem) {
+          loadRoomStorage();
+          applyUI();
+        }
       };
 
       ping();
-      heartbeat = setInterval(ping, 1500);
+      heartbeat = setInterval(ping, 2000);
     }
 
     function postMsg(data) {
@@ -955,11 +983,9 @@
 
     function getNormPos(e) {
       const rect = canvas.getBoundingClientRect();
-      const cx = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
-      const cy = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
       return {
-        x: Math.max(0.03, Math.min(0.97, (cx - rect.left) / rect.width)),
-        y: Math.max(0.04, Math.min(0.96, (cy - rect.top) / rect.height))
+        x: Math.max(0.01, Math.min(0.99, (e.clientX - rect.left) / rect.width)),
+        y: Math.max(0.01, Math.min(0.99, (e.clientY - rect.top) / rect.height))
       };
     }
 
@@ -973,14 +999,19 @@
       return null;
     }
 
-    function handlePointerDown(e) {
+    // POINTER EVENTS CON CAPTURA CONTINUA (NUNCA PIERDE EL CURSOR NI EL TÁCTIL)
+    function onPointerDown(e) {
       if (!canInteract()) return;
+      if (activePointerId !== null) return;
+
       const pos = getNormPos(e);
 
       if (currentTool === 'move') {
         const target = findMovableAt(pos);
         if (target) {
           e.preventDefault();
+          activePointerId = e.pointerId;
+          canvas.setPointerCapture(e.pointerId);
           draggingItem = target;
           if (target.type === 'node') selectedParentNodeId = target.item.id;
         }
@@ -988,6 +1019,9 @@
       }
 
       if (currentTool === 'draw') {
+        e.preventDefault();
+        activePointerId = e.pointerId;
+        canvas.setPointerCapture(e.pointerId);
         isDrawing = true;
         roomState.strokes.push({
           color: currentColor,
@@ -995,6 +1029,7 @@
           author: me.name,
           points: [pos]
         });
+        redrawAll();
       } else if (currentTool === 'text') {
         pendingTextPos = pos;
         const box = document.getElementById('floating-text-box');
@@ -1003,7 +1038,7 @@
         box.style.left = Math.min(canvas.width - 280, Math.max(10, pos.x * canvas.width)) + 'px';
         box.style.top = Math.min(canvas.height - 60, Math.max(10, pos.y * canvas.height)) + 'px';
         input.value = '';
-        input.focus();
+        setTimeout(() => input.focus(), 10);
       } else if (currentTool === 'branch') {
         const hit = roomState.nodes.find((n) => Math.hypot(n.x - pos.x, n.y - pos.y) < 0.08);
         if (hit) {
@@ -1041,8 +1076,8 @@
       }
     }
 
-    function handlePointerMove(e) {
-      if (!canInteract()) return;
+    function onPointerMove(e) {
+      if (e.pointerId !== activePointerId || !canInteract()) return;
 
       if (draggingItem && currentTool === 'move') {
         e.preventDefault();
@@ -1053,16 +1088,26 @@
         return;
       }
 
-      if (!isDrawing || currentTool !== 'draw') return;
-      e.preventDefault();
-      const pos = getNormPos(e);
-      const activeStroke = roomState.strokes[roomState.strokes.length - 1];
-      if (!activeStroke) return;
-      activeStroke.points.push(pos);
-      redrawAll();
+      if (isDrawing && currentTool === 'draw') {
+        e.preventDefault();
+        const pos = getNormPos(e);
+        const activeStroke = roomState.strokes[roomState.strokes.length - 1];
+        if (!activeStroke) return;
+        activeStroke.points.push(pos);
+        redrawAll();
+      }
     }
 
-    function handlePointerUp() {
+    function finishPointerGesture(e) {
+      if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
+
+      if (activePointerId !== null && canvas.hasPointerCapture(activePointerId)) {
+        try {
+          canvas.releasePointerCapture(activePointerId);
+        } catch (_) {}
+      }
+      activePointerId = null;
+
       if (draggingItem) {
         draggingItem = null;
         syncState();
@@ -1140,17 +1185,24 @@
       }
 
       roomState.strokes.forEach((st) => {
-        if (!st.points || st.points.length < 2) return;
+        if (!st.points || st.points.length === 0) return;
         ctx.beginPath();
         ctx.strokeStyle = st.color;
+        ctx.fillStyle = st.color;
         ctx.lineWidth = st.width || 3.5;
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
-        ctx.moveTo(st.points[0].x * w, st.points[0].y * h);
-        for (let i = 1; i < st.points.length; i++) {
-          ctx.lineTo(st.points[i].x * w, st.points[i].y * h);
+
+        if (st.points.length === 1) {
+          ctx.arc(st.points[0].x * w, st.points[0].y * h, (st.width || 3.5) / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.moveTo(st.points[0].x * w, st.points[0].y * h);
+          for (let i = 1; i < st.points.length; i++) {
+            ctx.lineTo(st.points[i].x * w, st.points[i].y * h);
+          }
+          ctx.stroke();
         }
-        ctx.stroke();
       });
 
       roomState.texts.forEach((t) => {
@@ -1199,12 +1251,10 @@
       });
     }
 
-    canvas.addEventListener('mousedown', handlePointerDown);
-    canvas.addEventListener('mousemove', handlePointerMove);
-    window.addEventListener('mouseup', handlePointerUp);
-    canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
-    canvas.addEventListener('touchmove', handlePointerMove, { passive: false });
-    window.addEventListener('touchend', handlePointerUp);
+    canvas.addEventListener('pointerdown', onPointerDown);
+    canvas.addEventListener('pointermove', onPointerMove);
+    canvas.addEventListener('pointerup', finishPointerGesture);
+    canvas.addEventListener('pointercancel', finishPointerGesture);
 
     updatePasswordHint();
   </script>
