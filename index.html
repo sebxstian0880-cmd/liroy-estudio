@@ -2,1261 +2,1827 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Liroy Academy | Aula Interactiva y Ramificaciones</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Un Regalo Especial • Navidad 2026 - 2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel, Dancing Script & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            script: ['Dancing Script', 'cursive'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            midnight: '#061117',
+            pine: '#0c2328',
+            gold: '#f5c451',
+            goldLight: '#ffe699',
+            crimson: '#b91c1c',
+            crimsonDark: '#7f1d1d',
+            parchment: '#fcf6e8',
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #151e32;
-      --surface-2: #1e293b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --purple: #8b5cf6;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #2c3a52;
+      --bg-deep: #061117;
+      --bg-mid: #0c2328;
+      --gold: #f5c451;
+      --gold-glow: rgba(245, 196, 81, 0.45);
+      --crimson: #b91c1c;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
+      margin: 0;
       min-height: 100vh;
+      background: radial-gradient(circle at 50% 15%, #11323a 0%, #081820 48%, #040b0f 100%);
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    #magic-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
       display: flex;
-      flex-direction: column;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
     }
 
-    /* Eliminar el botón de "ojito" nativo de Edge/Chrome en campos de contraseña */
-    input[type="password"]::-ms-reveal,
-    input[type="password"]::-ms-clear {
-      display: none !important;
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 8px;
+      position: relative;
+      animation: twinkleBulb 2.4s infinite ease-in-out alternate;
     }
 
-    input[type="password"]::-webkit-credentials-auto-fill-button,
-    input[type="password"]::-webkit-caps-lock-indicator {
-      display: none !important;
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      background: #27272a;
+      border-radius: 2px;
     }
 
-    /* LOGIN */
-    #login-screen {
-      flex: 1;
+    .bulb:nth-child(4n+1) { background: #f5c451; box-shadow: 0 0 14px 4px rgba(245, 196, 81, 0.75); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.7); animation-delay: 0.6s; }
+    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 14px 4px rgba(52, 211, 153, 0.65); animation-delay: 1.2s; }
+    .bulb:nth-child(4n+4) { background: #fde68a; box-shadow: 0 0 14px 4px rgba(253, 230, 138, 0.8); animation-delay: 1.8s; }
+
+    @keyframes twinkleBulb {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* CAJA DE REGALO 3D */
+    .gift-stage {
+      perspective: 1100px;
+    }
+
+    .gift-box-wrapper {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      animation: floatGift 3.6s ease-in-out infinite;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-box-wrapper:hover {
+      transform: scale(1.06) translateY(-6px);
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-12px) rotate(1deg); }
+    }
+
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 20px;
+      width: 180px;
+      height: 145px;
+      background: linear-gradient(135deg, #b91c1c 0%, #881337 55%, #581c2c 100%);
+      border-radius: 14px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), inset 0 2px 10px rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+    }
+
+    .gift-base::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 34px;
+      height: 100%;
+      background: linear-gradient(90deg, #d97706, #f5c451, #fef08a, #f5c451, #b45309);
+      box-shadow: 0 0 15px rgba(245, 196, 81, 0.5);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 38px;
+      left: 10px;
+      width: 200px;
+      height: 44px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      z-index: 5;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 100%;
+      background: linear-gradient(90deg, #d97706, #f5c451, #fef08a, #f5c451, #b45309);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 110px;
+      height: 44px;
+      z-index: 6;
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+
+    .bow-loop-left, .bow-loop-right {
+      position: absolute;
+      top: 6px;
+      width: 48px;
+      height: 34px;
+      border: 7px solid #f5c451;
+      border-radius: 50% 50% 10% 50%;
+      background: rgba(245, 196, 81, 0.25);
+      box-shadow: 0 0 18px rgba(245, 196, 81, 0.6);
+    }
+
+    .bow-loop-left { left: 6px; transform: rotate(-18deg); }
+    .bow-loop-right { right: 6px; border-radius: 50% 50% 50% 10%; transform: rotate(18deg); }
+
+    .bow-knot {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
+      box-shadow: 0 0 16px rgba(245, 196, 81, 0.9);
+    }
+
+    .gift-glow-core {
+      position: absolute;
+      top: 65px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.2);
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbeb 0%, #f5c451 45%, transparent 72%);
+      opacity: 0;
+      z-index: 4;
+      transition: all 0.8s ease;
+    }
+
+    .gift-opened .gift-lid {
+      transform: translateY(-130px) rotate(-24deg) scale(0.95);
+      opacity: 0;
+    }
+
+    .gift-opened .gift-bow {
+      transform: translateX(-50%) translateY(-170px) rotate(32deg) scale(0.8);
+      opacity: 0;
+    }
+
+    .gift-opened .gift-glow-core {
+      opacity: 1;
+      transform: translateX(-50%) scale(2.4);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(16, 42, 48, 0.72), rgba(7, 20, 26, 0.86));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 196, 81, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .ornament-btn {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+      cursor: pointer;
+    }
+
+    .ornament-btn:hover, .ornament-btn.active {
+      transform: scale(1.22);
+      filter: drop-shadow(0 0 12px rgba(255, 230, 153, 0.95));
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    .ornament-ping {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.2s infinite ease-out;
+    }
+
+    .polaroid-card {
+      background: #fdfbf7;
+      color: #1e293b;
+      padding: 12px 12px 22px 12px;
+      border-radius: 10px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-10px) rotate(0deg) scale(1.03) !important;
+      box-shadow: 0 24px 48px rgba(245, 196, 81, 0.25);
+      z-index: 10;
+    }
+
+    .envelope-stage {
+      perspective: 1200px;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      border-radius: 18px;
+      background: linear-gradient(160deg, #991b1b 0%, #6b1111 100%);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+
+    .envelope-flap {
+      position: relative;
+      width: 100%;
+      height: 110px;
+      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 3;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fde047, #d97706 60%, #92400e 100%);
+      border: 3px solid #fef08a;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(245, 196, 81, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-    }
-
-    .login-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      width: 100%;
-      max-width: 450px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand-top {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .brand-pill {
-      display: inline-block;
-      background: rgba(37, 99, 235, 0.18);
-      color: #60a5fa;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.7px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .brand-top h1 {
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    .brand-top p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .role-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: var(--bg);
-      padding: 5px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-    }
-
-    .role-btn {
-      padding: 10px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 13px;
+      z-index: 5;
       cursor: pointer;
+      transition: transform 0.35s ease, opacity 0.45s ease;
     }
 
-    .role-btn.active {
-      background: var(--primary);
-      color: #fff;
+    .wax-seal:hover {
+      transform: translateX(-50%) scale(1.1);
     }
 
-    .field {
-      margin-bottom: 13px;
+    .envelope-open .wax-seal {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) scale(0.5);
     }
 
-    .field label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-
-    .input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .pass-helper {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(37, 99, 235, 0.12);
-      border: 1px solid rgba(96, 165, 250, 0.35);
-      font-size: 12px;
-      color: #bfdbfe;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pass-helper code {
-      background: rgba(15, 23, 42, 0.85);
-      color: #34d399;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .btn-main {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-main:hover {
-      background: var(--primary-hover);
-    }
-
-    .error-box {
-      display: none;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      color: #fca5a5;
-      padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      margin-bottom: 12px;
-    }
-
-    /* CLASSROOM */
-    #classroom-screen {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-      height: 100vh;
-      overflow: hidden;
-    }
-
-    .topbar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .group-badge {
-      background: var(--primary);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-    }
-
-    .perm-badge {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .perm-open {
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .perm-locked {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-    }
-
-    .btn-ghost {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .main-layout {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      overflow: hidden;
-    }
-
-    .sidebar {
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-    }
-
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .card-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .online-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .online-item {
-      background: var(--surface);
-      padding: 6px 8px;
-      border-radius: 8px;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      display: inline-block;
-      margin-right: 6px;
-    }
-
-    .tag-role {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(59, 130, 246, 0.2);
-      color: #93c5fd;
-    }
-
-    .stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      padding: 12px;
-      gap: 10px;
-      overflow: hidden;
-    }
-
-    .mission-bar {
-      background: linear-gradient(90deg, #172554, #1e293b);
-      border: 1px solid #3b82f6;
-      border-radius: 12px;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* TOOLBARS */
-    .toolbar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .tool-btn {
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tool-btn.active {
-      background: var(--primary);
-      border-color: #60a5fa;
-      color: #fff;
-    }
-
-    .tool-btn.danger {
-      background: rgba(239, 68, 68, 0.2);
-      border-color: rgba(239, 68, 68, 0.5);
-      color: #fca5a5;
-    }
-
-    .tool-btn.accent {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.5);
-      color: #6ee7b7;
-    }
-
-    .tool-btn.purple {
-      background: rgba(139, 92, 246, 0.22);
-      border-color: rgba(139, 92, 246, 0.55);
-      color: #c4b5fd;
-    }
-
-    .mini-select {
-      padding: 6px 8px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 12px;
-    }
-
-    .swatches {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
-
-    .swatch {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid #fff;
-      cursor: pointer;
-    }
-
-    .swatch.active {
-      transform: scale(1.2);
-      box-shadow: 0 0 0 2px #3b82f6;
-    }
-
-    /* CANVAS WRAPPER */
-    .canvas-wrap {
-      flex: 1;
-      position: relative;
-      background: #ffffff;
+    .letter-paper {
+      background: linear-gradient(180deg, #fffdf7 0%, #f9efd9 100%);
+      color: #1f2937;
       border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--border);
-      min-height: 340px;
-      user-select: none;
-      -webkit-user-select: none;
+      margin: -45px 18px 22px 18px;
+      padding: 28px 24px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      border: 1px solid #e6d3a7;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
     }
 
-    #board-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    #board-canvas.grab-mode {
-      cursor: grab;
-    }
-
-    #board-canvas.grab-mode:active {
-      cursor: grabbing;
-    }
-
-    /* FLOATING TEXT INPUT */
-    #floating-text-box {
+    .letter-paper::before {
+      content: '';
       position: absolute;
-      display: none;
-      z-index: 20;
-      background: rgba(15, 23, 42, 0.95);
-      padding: 8px;
+      inset: 8px;
+      border: 1px dashed rgba(180, 130, 50, 0.35);
       border-radius: 10px;
-      border: 1px solid #60a5fa;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
     }
 
-    #floating-text-box input {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #fff;
-      font-size: 14px;
-      min-width: 210px;
+    .golden-ticket {
+      background: linear-gradient(135deg, #fef08a 0%, #f5c451 35%, #d97706 75%, #fde047 100%);
+      color: #3b1d06;
+      border-radius: 16px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #fffbeb;
+      box-shadow: 0 12px 30px rgba(217, 119, 6, 0.45);
     }
 
-    #floating-text-box button {
-      padding: 6px 10px;
-      border-radius: 6px;
-      border: none;
-      background: var(--accent);
-      color: #052e16;
-      font-weight: 700;
-      cursor: pointer;
-      margin-left: 4px;
-    }
-
-    .locked-banner {
+    .golden-ticket::after {
+      content: '';
       position: absolute;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.92);
-      color: #fca5a5;
-      border: 1px solid var(--danger);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      display: none;
-      z-index: 15;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      transform: rotate(25deg);
+      animation: shimmerTicket 3.5s infinite ease-in-out;
     }
 
-    @media (max-width: 768px) {
-      .main-layout {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
-      }
-      .sidebar {
-        max-height: 150px;
-        border-right: none;
-        border-bottom: 1px solid var(--border);
-      }
+    @keyframes shimmerTicket {
+      0% { left: -60%; }
+      60%, 100% { left: 130%; }
+    }
+
+    @keyframes lanternRise {
+      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(-220px) scale(0.82) rotate(4deg); opacity: 0.95; }
+      100% { transform: translateY(-540px) scale(0.35) rotate(-5deg); opacity: 0; }
+    }
+
+    .sky-lantern {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      margin-left: -34px;
+      width: 68px;
+      height: 86px;
+      background: radial-gradient(circle at 50% 60%, #fffbeb 0%, #fbbf24 55%, #ea580c 100%);
+      border-radius: 26px 26px 14px 14px;
+      box-shadow: 0 0 35px 10px rgba(251, 191, 36, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      color: #7c2d12;
+      font-weight: 700;
+      font-size: 9px;
+      line-height: 1.15;
+      animation: lanternRise 6.5s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body>
+<body class="selection:bg-gold selection:text-midnight">
 
-  <!-- ACCESO POR SALA PRIVADA -->
-  <section id="login-screen">
-    <div class="login-card">
-      <div class="brand-top">
-        <span class="brand-pill">LIROY ACADEMY • SALAS PRIVADAS EN VIVO</span>
-        <h1>Pizarra Interactiva & Ramas</h1>
-        <p>Entra a tu grupo asignado con contraseña</p>
-      </div>
+  <canvas id="magic-canvas"></canvas>
 
-      <div class="role-switch">
-        <button class="role-btn active" id="btn-role-student" onclick="chooseRole('student')">Estudiante</button>
-        <button class="role-btn" id="btn-role-teacher" onclick="chooseRole('teacher')">Profesor</button>
-      </div>
+  <div class="fairy-lights" aria-hidden="true">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
+    <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
+  </div>
 
-      <div id="login-error" class="error-box"></div>
+  <!-- Controles flotantes superiores -->
+  <div class="fixed top-11 right-3 sm:right-6 z-50 flex items-center gap-2">
+    <button
+      id="btn-music"
+      type="button"
+      title="Activar o silenciar melodía navideña"
+      class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-midnight/80 hover:bg-pine border border-gold/40 text-goldLight text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md transition active:scale-95"
+    >
+      <span id="music-icon" class="text-base">🔇</span>
+      <span id="music-label" class="hidden sm:inline">Música</span>
+    </button>
 
-      <div class="field">
-        <label>Nombre</label>
-        <input id="inp-name" class="input" autocomplete="off" placeholder="Ej: Pedro, María o Liroy" />
-      </div>
+    <button
+      id="btn-customize"
+      type="button"
+      title="Personalizar regalo y generar enlace"
+      class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-midnight/80 hover:bg-pine border border-gold/40 text-goldLight text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md transition active:scale-95"
+    >
+      <span>✏️</span>
+      <span class="hidden sm:inline">Personalizar</span>
+    </button>
+  </div>
 
-      <div class="field">
-        <label>Grupo / Sala</label>
-        <select id="sel-group" class="input" onchange="updatePasswordHint()">
-          <option value="GRUPO-A">Grupo A — Sala Privada A</option>
-          <option value="GRUPO-B">Grupo B — Sala Privada B</option>
-          <option value="GRUPO-C">Grupo C — Sala Privada C</option>
-        </select>
-      </div>
+  <!-- ETAPA 1: PANTALLA INICIAL -->
+  <section
+    id="stage-intro"
+    class="min-h-screen flex flex-col items-center justify-center px-4 pt-16 pb-12 text-center relative z-20 transition-all duration-700"
+  >
+    <div class="max-w-xl mx-auto flex flex-col items-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs sm:text-sm tracking-widest uppercase font-semibold mb-5">
+        ✨ Edición Especial • Navidad 2026 — 2027 ✨
+      </span>
 
-      <div class="field">
-        <label>Contraseña</label>
-        <input id="inp-pass" type="text" class="input" autocomplete="new-password" placeholder="Ingresa la contraseña" />
-        <div class="pass-helper" id="pass-helper">
-          <span>Clave para <strong>GRUPO-A</strong> (Estudiante):</span>
-          <code id="pass-code-text">A101</code>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-gold to-amber-200 leading-tight mb-3 drop-shadow">
+        Para <span id="display-recipient-intro">Alguien Muy Especial</span>
+      </h1>
+
+      <p class="text-slate-300 text-sm sm:text-base max-w-md mb-10 leading-relaxed">
+        Alguien preparó este rincón mágico lleno de recuerdos, cartas y buenos deseos para cerrar este <strong class="text-gold">2026</strong> y recibir juntos el <strong class="text-gold">2027</strong>.
+      </p>
+
+      <div class="gift-stage my-2">
+        <div
+          id="gift-box"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir regalo de Navidad"
+          class="gift-box-wrapper mx-auto"
+        >
+          <div class="gift-glow-core"></div>
+          <div class="gift-bow">
+            <div class="bow-loop-left"></div>
+            <div class="bow-loop-right"></div>
+            <div class="bow-knot"></div>
+          </div>
+          <div class="gift-lid"></div>
+          <div class="gift-base flex items-end justify-center pb-4">
+            <span class="relative z-10 bg-parchment text-crimsonDark font-script text-lg font-bold px-3 py-0.5 rounded shadow">
+              2026 → 2027
+            </span>
+          </div>
         </div>
       </div>
 
-      <button class="btn-main" onclick="joinGroup()">Entrar a la Sala</button>
+      <button
+        id="btn-open-gift"
+        type="button"
+        class="mt-10 group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-amber-500 via-gold to-amber-400 text-midnight font-bold text-base sm:text-lg shadow-[0_0_30px_rgba(245,196,81,0.5)] hover:shadow-[0_0_45px_rgba(245,196,81,0.85)] transition-all duration-300 hover:scale-105 active:scale-95"
+      >
+        <span>🎁 Toca aquí para abrir tu regalo</span>
+      </button>
+
+      <p class="text-xs text-slate-400 mt-4">
+        (Sube el volumen para disfrutar la experiencia completa)
+      </p>
     </div>
   </section>
 
-  <!-- AULA INTERACTIVA -->
-  <section id="classroom-screen">
-    <header class="topbar">
-      <div class="topbar-left">
-        <span class="group-badge" id="lbl-group">GRUPO-A</span>
-        <strong id="lbl-user" style="font-size: 14px;">Usuario</strong>
-        <span class="perm-badge perm-open" id="lbl-perm">🔓 Alumnos pueden interactuar</span>
+  <!-- CONTENIDO PRINCIPAL DESBLOQUEADO -->
+  <main id="main-experience" class="hidden relative z-20 pb-24">
+
+    <nav class="sticky top-3 z-40 max-w-fit mx-auto px-3 py-1.5 rounded-full bg-midnight/85 border border-gold/30 backdrop-blur-md shadow-xl flex items-center gap-1 sm:gap-2 text-xs sm:text-sm overflow-x-auto">
+      <a href="#sec-arbol" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🎄 Árbol</a>
+      <a href="#sec-galeria" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">📸 Postales</a>
+      <a href="#sec-cartas" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">💌 Cartas</a>
+      <a href="#sec-recuerdos" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">📖 Recuerdos</a>
+      <a href="#sec-2027" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🎆 2027</a>
+    </nav>
+
+    <!-- HERO Y CONTADOR REGRESIVO 2027 -->
+    <header class="max-w-4xl mx-auto px-4 pt-14 pb-8 text-center fade-in-up">
+      <p class="font-script text-3xl sm:text-4xl text-gold mb-2">¡Feliz Navidad y Próspero Año Nuevo!</p>
+      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-wide leading-tight">
+        Despidiendo el <span class="text-gold">2026</span>,<br />
+        Abrazando el <span class="text-amber-300">2027</span>
+      </h2>
+      <p class="mt-4 text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Este regalo no viene en una caja de cartón, sino en pequeños momentos interactivos pensados para sacarte una sonrisa hoy, <span id="display-recipient-hero" class="text-gold font-semibold">querida persona especial</span>.
+      </p>
+
+      <!-- Contador en vivo hacia Año Nuevo 2027 -->
+      <div class="mt-8 inline-grid grid-cols-4 gap-2 sm:gap-4 p-3 sm:p-4 rounded-2xl glass-card">
+        <div class="px-2 sm:px-4">
+          <div id="cd-days" class="font-display text-xl sm:text-3xl font-extrabold text-gold">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Días</div>
+        </div>
+        <div class="px-2 sm:px-4 border-l border-white/10">
+          <div id="cd-hours" class="font-display text-xl sm:text-3xl font-extrabold text-white">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Horas</div>
+        </div>
+        <div class="px-2 sm:px-4 border-l border-white/10">
+          <div id="cd-mins" class="font-display text-xl sm:text-3xl font-extrabold text-white">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Minutos</div>
+        </div>
+        <div class="px-2 sm:px-4 border-l border-white/10">
+          <div id="cd-secs" class="font-display text-xl sm:text-3xl font-extrabold text-amber-300">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Segundos</div>
+        </div>
       </div>
-      <button class="btn-ghost" onclick="exitGroup()">Salir de la sala</button>
     </header>
 
-    <div class="main-layout">
-      <aside class="sidebar">
-        <div class="card">
-          <div class="card-title">
-            <span>Conectados aquí</span>
-            <span id="lbl-count" style="color:#34d399;">1</span>
-          </div>
-          <ul class="online-list" id="online-list"></ul>
-        </div>
-
-        <div class="card" id="teacher-mission-card" style="display:none;">
-          <div class="card-title"><span>Consigna del Grupo</span></div>
-          <input id="inp-mission" class="input" style="font-size:12px; padding:7px 9px; margin-bottom:7px;"
-            value="Group 1 draw a cat (left) • Group 2 draw a dog (right)" />
-          <button class="btn-main" style="padding:8px; font-size:12px;" onclick="setMission()">Actualizar consigna</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>Controles Rápidos</span></div>
-          <p style="font-size:11px; color:var(--muted); line-height:1.45;">
-            • <strong>✋ Mover:</strong> arrastra textos o nodos con mouse o dedo hacia cualquier lado.<br />
-            • <strong>✏️ Dibujar:</strong> trazo continuo y fluido sin cortes.<br />
-            • <strong>⌨️ Texto:</strong> escribe con tu teclado.<br />
-            • <strong>🌿 Rama:</strong> crea y conecta nodos tipo mapa mental.
+    <!-- CAPÍTULO I: ÁRBOL DE NAVIDAD INTERACTIVO -->
+    <section id="sec-arbol" class="max-w-5xl mx-auto px-4 py-10">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo I • El Árbol de los Deseos</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Toca las Esferas Brillantes</h3>
+          <p class="text-slate-300 text-sm sm:text-base mt-2">
+            Cada esfera guarda una luz y un mensaje especial. Descúbrelas todas (<span id="ornament-counter" class="text-gold font-bold">0</span>/6 descubiertas).
           </p>
         </div>
-      </aside>
 
-      <main class="stage">
-        <div class="mission-bar">
-          <div>
-            <div style="font-size:11px; color:#93c5fd; font-weight:700;">SALA ACTIVA • SINCRONIZACIÓN EN VIVO</div>
-            <div style="font-size:14px; font-weight:700;" id="lbl-mission">Group 1 draw a cat (left) • Group 2 draw a dog (right)</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6 flex justify-center">
+            <svg viewBox="0 0 360 430" class="w-full max-w-[330px] h-auto drop-shadow-[0_18px_35px_rgba(0,0,0,0.65)]" role="img" aria-label="Árbol de Navidad interactivo">
+              <defs>
+                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+                  <stop offset="45%" stop-color="#f5c451" stop-opacity="0.75" />
+                  <stop offset="100%" stop-color="#f5c451" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="treeGrad1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#15803d" />
+                  <stop offset="100%" stop-color="#052e16" />
+                </linearGradient>
+                <linearGradient id="treeGrad2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#166534" />
+                  <stop offset="100%" stop-color="#064e3b" />
+                </linearGradient>
+              </defs>
+
+              <circle cx="180" cy="210" r="145" fill="url(#starGlow)" opacity="0.22" />
+              <rect x="158" y="345" width="44" height="52" rx="6" fill="#5c3317" />
+              <rect x="165" y="345" width="12" height="52" fill="#78350f" opacity="0.6" />
+              <ellipse cx="180" cy="400" rx="125" ry="18" fill="#e2e8f0" opacity="0.9" />
+              <ellipse cx="180" cy="398" rx="95" ry="11" fill="#ffffff" />
+
+              <polygon points="180,175 45,352 315,352" fill="url(#treeGrad1)" stroke="#14532d" stroke-width="2" />
+              <polygon points="180,115 68,272 292,272" fill="url(#treeGrad2)" stroke="#14532d" stroke-width="2" />
+              <polygon points="180,58 96,192 264,192" fill="url(#treeGrad1)" stroke="#15803d" stroke-width="2" />
+
+              <path d="M115,165 Q180,195 245,165" fill="none" stroke="#f5c451" stroke-width="3" stroke-dasharray="6 5" opacity="0.85" />
+              <path d="M88,245 Q180,285 272,245" fill="none" stroke="#f5c451" stroke-width="3.5" stroke-dasharray="7 6" opacity="0.85" />
+              <path d="M62,322 Q180,368 298,322" fill="none" stroke="#f5c451" stroke-width="4" stroke-dasharray="8 6" opacity="0.85" />
+
+              <circle cx="180" cy="44" r="36" fill="url(#starGlow)" />
+              <polygon
+                points="180,14 188,33 209,35 193,48 198,68 180,57 162,68 167,48 151,35 172,33"
+                fill="#fde047"
+                stroke="#fffbeb"
+                stroke-width="1.5"
+              />
+
+              <g class="ornament-btn" data-ornament="0" tabindex="0">
+                <circle cx="152" cy="142" r="18" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
+                <circle cx="152" cy="142" r="14" fill="#ef4444" stroke="#fef08a" stroke-width="2" />
+                <circle cx="147" cy="137" r="4" fill="#ffffff" opacity="0.65" />
+              </g>
+
+              <g class="ornament-btn" data-ornament="1" tabindex="0">
+                <circle cx="212" cy="155" r="18" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
+                <circle cx="212" cy="155" r="14" fill="#f5c451" stroke="#fffbeb" stroke-width="2" />
+                <circle cx="207" cy="150" r="4" fill="#ffffff" opacity="0.75" />
+              </g>
+
+              <g class="ornament-btn" data-ornament="2" tabindex="0">
+                <circle cx="122" cy="228" r="19" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
+                <circle cx="122" cy="228" r="15" fill="#3b82f6" stroke="#fef08a" stroke-width="2" />
+                <circle cx="117" cy="223" r="4" fill="#ffffff" opacity="0.65" />
+              </g>
+
+              <g class="ornament-btn" data-ornament="3" tabindex="0">
+                <circle cx="235" cy="222" r="19" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
+                <circle cx="235" cy="222" r="15" fill="#ec4899" stroke="#fef08a" stroke-width="2" />
+                <circle cx="230" cy="217" r="4" fill="#ffffff" opacity="0.65" />
+              </g>
+
+              <g class="ornament-btn" data-ornament="4" tabindex="0">
+                <circle cx="178" cy="272" r="20" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
+                <circle cx="178" cy="272" r="16" fill="#dc2626" stroke="#fef08a" stroke-width="2" />
+                <circle cx="172" cy="266" r="4.5" fill="#ffffff" opacity="0.7" />
+              </g>
+
+              <g class="ornament-btn" data-ornament="5" tabindex="0">
+                <circle cx="110" cy="316" r="20" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
+                <circle cx="110" cy="316" r="16" fill="#10b981" stroke="#fef08a" stroke-width="2" />
+                <circle cx="104" cy="310" r="4.5" fill="#ffffff" opacity="0.7" />
+              </g>
+
+              <rect x="205" y="362" width="38" height="32" rx="4" fill="#b91c1c" />
+              <rect x="220" y="362" width="8" height="32" fill="#f5c451" />
+              <rect x="250" y="370" width="30" height="24" rx="4" fill="#1d4ed8" />
+              <rect x="261" y="370" width="7" height="24" fill="#fde047" />
+            </svg>
           </div>
-          <span style="font-size:12px; color:#cbd5e1;" id="lbl-activity-count">Objetos en sala: 0</span>
+
+          <div class="lg:col-span-6">
+            <div
+              id="ornament-card"
+              class="rounded-2xl bg-midnight/75 border border-gold/35 p-6 sm:p-8 min-h-[270px] flex flex-col justify-between transition-all duration-300"
+            >
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span id="ornament-badge" class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold tracking-wider uppercase">
+                    ✨ Esfera #1 • Haz clic en el árbol
+                  </span>
+                  <span id="ornament-emoji" class="text-3xl">🎄</span>
+                </div>
+                <h4 id="ornament-title" class="font-display text-xl sm:text-2xl font-bold text-amber-100 mb-3">
+                  La Magia de Compartir
+                </h4>
+                <p id="ornament-text" class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                  Toca cualquiera de las 6 esferas luminosas del árbol para encender un deseo especial de Navidad 2026 y Año Nuevo 2027.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+                <span>Navidad 2026 • Luz y Esperanza</span>
+                <button
+                  id="btn-next-ornament"
+                  type="button"
+                  class="text-gold hover:text-amber-200 font-semibold flex items-center gap-1 transition"
+                >
+                  Siguiente esfera →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO II: GALERÍA DE POSTALES NAVIDEÑAS -->
+    <section id="sec-galeria" class="max-w-6xl mx-auto px-4 py-10">
+      <div class="text-center mb-10">
+        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo II • Postales de Invierno</span>
+        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Galería de Momentos Mágicos</h3>
+        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+          Toca cualquier postal para ampliarla y leer su dedicatoria oculta al reverso.
+        </p>
+      </div>
+
+      <div id="polaroids-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 px-2"></div>
+    </section>
+
+    <!-- CAPÍTULO III: ESTACIÓN DE CARTAS SELLADAS -->
+    <section id="sec-cartas" class="max-w-4xl mx-auto px-4 py-12">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo III • Correspondencia Especial</span>
+        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">4 Cartas Selladas para Ti</h3>
+        <p class="text-slate-300 text-sm sm:text-base mt-2">
+          Elige un sobre, rompe el sello de lacre dorado y lee cada mensaje preparado con cariño.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto mb-8">
+        <button type="button" data-letter-tab="0" class="letter-tab active px-3 py-2.5 rounded-xl border border-gold bg-gold text-midnight font-bold text-xs sm:text-sm shadow transition">
+          ✉️ Carta 1<br /><span class="font-normal opacity-90">Feliz Navidad</span>
+        </button>
+        <button type="button" data-letter-tab="1" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
+          ✉️ Carta 2<br /><span class="font-normal opacity-80">Gracias 2026</span>
+        </button>
+        <button type="button" data-letter-tab="2" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
+          ✉️ Carta 3<br /><span class="font-normal opacity-80">Deseos 2027</span>
+        </button>
+        <button type="button" data-letter-tab="3" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
+          🎟️ Carta 4<br /><span class="font-normal opacity-80">Sorpresa Final</span>
+        </button>
+      </div>
+
+      <div class="envelope-stage">
+        <div id="envelope-box" class="envelope-container envelope-open">
+          <div class="envelope-flap"></div>
+
+          <button id="btn-break-seal" type="button" title="Romper sello y abrir carta" class="wax-seal">
+            <span class="font-display font-bold text-crimsonDark text-xl">★</span>
+          </button>
+
+          <div id="letter-content-area" class="letter-paper">
+            <div class="flex items-center justify-between border-b border-amber-900/15 pb-3 mb-4">
+              <span id="letter-date" class="text-xs font-semibold uppercase tracking-widest text-amber-800">
+                Diciembre 2026 • Carta 1 de 4
+              </span>
+              <span id="letter-stamp" class="px-2.5 py-0.5 rounded bg-red-100 text-red-800 font-display text-xs font-bold border border-red-300">
+                POSTAL NAVIDEÑA
+              </span>
+            </div>
+
+            <h4 id="letter-heading" class="font-display text-xl sm:text-2xl font-bold text-crimsonDark mb-4">
+              ¡Feliz Navidad 2026!
+            </h4>
+
+            <div id="letter-body" class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed"></div>
+
+            <div id="golden-voucher-box" class="hidden mt-5">
+              <div class="golden-ticket text-center">
+                <p class="text-[11px] uppercase tracking-[0.25em] font-bold opacity-80">Pase Oficial • Edición Limitada</p>
+                <h5 id="voucher-title-display" class="font-display text-xl sm:text-2xl font-extrabold mt-1">
+                  VALE POR UNA CENA O SALIDA ESPECIAL
+                </h5>
+                <p id="voucher-desc-display" class="text-xs sm:text-sm mt-1 font-medium">
+                  Canjeable en cualquier momento del 2027 por risas, buena compañía y un momento inolvidable.
+                </p>
+                <div class="mt-3 pt-2 border-t border-amber-950/20 flex items-center justify-between text-[11px] font-bold">
+                  <span>VÁLIDO: TODO EL 2027</span>
+                  <span>N.º 2026-2027-VIP</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-amber-900/15 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <p class="text-xs text-slate-500">Con todo mi cariño,</p>
+                <p id="letter-signature" class="font-script text-2xl sm:text-3xl text-crimsonDark font-bold">
+                  Quien siempre te desea lo mejor ✨
+                </p>
+              </div>
+
+              <div class="flex items-center gap-2 self-end">
+                <button id="btn-prev-letter" type="button" class="px-3.5 py-2 rounded-lg bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 text-xs font-bold transition">
+                  ← Anterior
+                </button>
+                <button id="btn-next-letter" type="button" class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-xs font-bold shadow transition">
+                  Siguiente carta →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPÍTULO IV: CÁPSULA DE RECUERDOS Y RESPUESTA DIRECTA -->
+    <section id="sec-recuerdos" class="max-w-4xl mx-auto px-4 py-10">
+      <div class="glass-card rounded-3xl p-6 sm:p-10">
+        <div class="text-center mb-8">
+          <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo IV • Cápsula de Recuerdos 2026</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Guarda un Recuerdo o Responde Este Regalo</h3>
+          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+            Escribe aquí un momento inolvidable que vivimos este año (quedará guardado en esta página) o envíame una respuesta directa por WhatsApp.
+          </p>
         </div>
 
-        <!-- BARRA DE HERRAMIENTAS DE PIZARRA -->
-        <div class="toolbar">
-          <button class="tool-btn" id="tool-move" onclick="setTool('move')">✋ Mover</button>
-          <button class="tool-btn active" id="tool-draw" onclick="setTool('draw')">✏️ Dibujar</button>
-          <button class="tool-btn" id="tool-text" onclick="setTool('text')">⌨️ Texto (Teclado)</button>
-          <button class="tool-btn purple" id="tool-branch" onclick="setTool('branch')">🌿 Rama / Mapa</button>
+        <div class="max-w-xl mx-auto space-y-4">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="memory-input"
+              type="text"
+              maxlength="140"
+              placeholder="Ej: Aquella tarde que no paramos de reír..."
+              class="flex-1 px-4 py-3 rounded-xl bg-midnight/90 border border-gold/40 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
+            />
+            <button
+              id="btn-save-memory"
+              type="button"
+              class="px-5 py-3 rounded-xl bg-gold text-midnight font-bold text-sm shadow hover:brightness-110 transition active:scale-95 whitespace-nowrap"
+            >
+              📌 Guardar Recuerdo
+            </button>
+          </div>
 
-          <select id="sel-font-size" class="mini-select" title="Tamaño de letra">
-            <option value="16">Letra 16px</option>
-            <option value="22" selected>Letra 22px</option>
-            <option value="30">Letra 30px</option>
-            <option value="40">Letra 40px</option>
-          </select>
+          <!-- Lista de recuerdos guardados -->
+          <div id="memories-list" class="space-y-2.5 pt-2"></div>
 
-          <select id="sel-font-family" class="mini-select" title="Modelo de letra">
-            <option value="Segoe UI, sans-serif">Moderna (Sans)</option>
-            <option value="Georgia, serif">Clásica (Serif)</option>
-            <option value="'Courier New', monospace">Código / Mono</option>
-            <option value="'Comic Sans MS', cursive">Manuscrita</option>
-          </select>
+          <!-- Botón para responder por WhatsApp al remitente -->
+          <div id="reply-whatsapp-box" class="pt-4 border-t border-white/10 text-center">
+            <button
+              id="btn-reply-whatsapp"
+              type="button"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition hover:scale-105 active:scale-95"
+            >
+              <span>💬 Responder este regalo por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="swatches">
-            <button class="swatch active" style="background:#0f172a;" onclick="pickColor('#0f172a', this)"></button>
-            <button class="swatch" style="background:#2563eb;" onclick="pickColor('#2563eb', this)"></button>
-            <button class="swatch" style="background:#dc2626;" onclick="pickColor('#dc2626', this)"></button>
-            <button class="swatch" style="background:#16a34a;" onclick="pickColor('#16a34a', this)"></button>
-            <button class="swatch" style="background:#7c3aed;" onclick="pickColor('#7c3aed', this)"></button>
+    <!-- CAPÍTULO V: CIELO DE LOS DESEOS 2026 -> 2027 -->
+    <section id="sec-2027" class="max-w-4xl mx-auto px-4 pt-8 pb-12">
+      <div
+        id="sky-stage"
+        class="relative overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-b from-[#040d14] via-[#0a1f29] to-[#122e36] p-6 sm:p-12 text-center shadow-[0_25px_70px_rgba(0,0,0,0.75)] min-h-[450px] flex flex-col justify-between"
+      >
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-widest mb-3">
+            Capítulo V • Gran Final 2026 → 2027
+          </span>
+          <h3 class="font-display text-2xl sm:text-4xl font-bold text-white">
+            Lanza tu Deseo al Cielo del <span class="text-gold">2027</span>
+          </h3>
+          <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mt-2">
+            Escribe un sueño, meta o deseo para este nuevo año, enciende un farolillo luminoso y celebra con fuegos artificiales.
+          </p>
+        </div>
+
+        <div class="relative z-20 max-w-md mx-auto w-full my-8">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input
+              id="wish-input"
+              type="text"
+              maxlength="48"
+              placeholder="Ej: Salud, viajes y mucha alegría en 2027..."
+              class="flex-1 px-4 py-3.5 rounded-xl bg-midnight/90 border border-gold/40 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
+            />
+            <button
+              id="btn-launch-lantern"
+              type="button"
+              class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-gold text-midnight font-bold text-sm shadow-lg hover:brightness-110 transition active:scale-95 whitespace-nowrap"
+            >
+              🏮 Elevar Deseo
+            </button>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" class="quick-wish text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-gold/25 text-amber-100 transition">✨ Mucha salud y paz</button>
+            <button type="button" class="quick-wish text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-gold/25 text-amber-100 transition">🚀 Cumplir mis metas</button>
+            <button type="button" class="quick-wish text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-gold/25 text-amber-100 transition">❤️ Momentos inolvidables</button>
           </div>
         </div>
 
-        <!-- CONTROLES EXCLUSIVOS DEL PROFESOR -->
-        <div class="toolbar" id="teacher-toolbar" style="display:none;">
-          <button class="tool-btn accent" id="btn-lock-perm" onclick="togglePermission()">🔒 Bloquear alumnos</button>
-          <button class="tool-btn" id="btn-split-board" onclick="toggleSplit()">🌗 Dividir 2 Lados (Grupo 1 / 2)</button>
-          <button class="tool-btn purple" onclick="addCentralTopic()">🧠 Crear Nodo Central</button>
-          <button class="tool-btn danger" onclick="clearRoomBoard()">🧹 Limpiar Pizarrón</button>
+        <div class="relative z-20 pt-4 border-t border-white/10 flex flex-col items-center">
+          <button
+            id="btn-fireworks"
+            type="button"
+            class="px-7 py-3.5 rounded-full bg-crimson hover:bg-red-600 border border-gold/50 text-white font-display font-bold text-sm sm:text-base tracking-wide shadow-[0_0_25px_rgba(220,38,38,0.6)] transition hover:scale-105 active:scale-95"
+          >
+            🎆 ¡Brindar por el 2027! (Fuegos Artificiales)
+          </button>
+          <p id="lantern-count-msg" class="text-xs text-goldLight/80 mt-3">
+            Toca cualquier parte del cielo o el botón para iluminar la noche.
+          </p>
         </div>
+      </div>
+    </section>
 
-        <!-- LIENZO -->
-        <div class="canvas-wrap" id="canvas-wrap">
-          <canvas id="board-canvas"></canvas>
+    <footer id="page-footer" class="text-center text-xs text-slate-400 px-4 pt-4 select-none">
+      Hecho con magia navideña para celebrar el cierre del <strong class="text-gold">2026</strong> y el inicio del <strong class="text-gold">2027</strong> ✨
+    </footer>
+  </main>
 
-          <div id="floating-text-box">
-            <input id="floating-text-input" type="text" placeholder="Escribe con tu teclado..." />
-            <button onclick="confirmFloatingText()">Poner</button>
-          </div>
-
-          <div class="locked-banner" id="locked-banner">
-            🔒 El profesor pausó la interacción de los alumnos en esta sala
-          </div>
-        </div>
-      </main>
+  <!-- MODAL: VISTA AMPLIADA DE POSTAL POLAROID -->
+  <div id="polaroid-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-parchment text-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-gold relative animate-[fadeInUp_0.3s_ease]">
+      <button id="close-polaroid-modal" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center">
+        ✕
+      </button>
+      <div id="modal-polaroid-img-wrap" class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 mb-4"></div>
+      <h4 id="modal-polaroid-title" class="font-script text-3xl text-crimsonDark font-bold text-center"></h4>
+      <p id="modal-polaroid-desc" class="text-slate-700 text-sm sm:text-base text-center mt-2 leading-relaxed"></p>
     </div>
-  </section>
+  </div>
+
+  <!-- MODAL: ESTUDIO DE PERSONALIZACIÓN Y ENTREGA -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="glass-card rounded-2xl max-w-xl w-full p-6 text-white relative my-8">
+      <button id="close-customize-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">
+        ✕
+      </button>
+
+      <h4 class="font-display text-xl font-bold text-gold mb-1">✏️ Estudio de Personalización</h4>
+      <p class="text-xs text-slate-300 mb-4">
+        Configura el regalo, guarda los cambios permanentemente y envía el enlace único por WhatsApp.
+      </p>
+
+      <form id="customize-form" class="space-y-4 text-sm max-h-[75vh] overflow-y-auto pr-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">¿Para quién es este regalo?</label>
+            <input id="input-recipient" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">Firma (De parte de):</label>
+            <input id="input-sender" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">Título del Vale (Carta 4):</label>
+            <input id="input-voucher" type="text" maxlength="55" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs text-amber-200 mb-1">WhatsApp para respuesta (con código país):</label>
+            <input id="input-whatsapp" type="text" maxlength="20" placeholder="Ej: 584121234567 (opcional)" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Descripción del Vale:</label>
+          <input id="input-voucher-desc" type="text" maxlength="110" class="w-full px-3 py-2 rounded-xl bg-midnight border border-gold/35 text-white focus:outline-none focus:border-gold" />
+        </div>
+
+        <!-- Personalizar las 4 postales Polaroid -->
+        <div class="pt-2 border-t border-white/10">
+          <p class="text-xs font-bold uppercase tracking-wider text-gold mb-2">📸 Postales Polaroid (Fotos y Dedicatorias)</p>
+          <div id="polaroid-editors" class="space-y-3"></div>
+        </div>
+
+        <!-- Enlace compartible generado -->
+        <div class="pt-3 border-t border-white/10 bg-midnight/80 p-3 rounded-xl space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-emerald-300">🔗 Enlace único para entregar:</span>
+            <div class="flex gap-1.5">
+              <button type="button" id="btn-copy-share-link" class="px-3 py-1 rounded-lg bg-gold text-midnight text-xs font-bold transition hover:brightness-110">
+                Copiar enlace
+              </button>
+              <button type="button" id="btn-send-wa-share" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                Enviar por WhatsApp
+              </button>
+            </div>
+          </div>
+          <input id="share-link-output" type="text" readonly class="w-full px-2.5 py-1.5 rounded bg-black/50 border border-white/15 text-[11px] text-slate-300 select-all" />
+          <p id="copy-feedback" class="text-[11px] text-emerald-400 hidden">✅ ¡Enlace copiado al portapapeles!</p>
+        </div>
+
+        <div class="pt-2 flex flex-wrap justify-between gap-2">
+          <button type="button" id="btn-reset-defaults" class="px-3 py-2 rounded-xl bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold">
+            Restaurar plantilla base
+          </button>
+          <div class="flex gap-2">
+            <button type="button" id="cancel-customize" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
+              Cerrar
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-gold text-midnight font-bold text-xs shadow hover:brightness-110">
+              Guardar Cambios ✨
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script>
-    const PASSWORDS = {
-      'GRUPO-A': 'A101',
-      'GRUPO-B': 'B202',
-      'GRUPO-C': 'C303'
-    };
-    // Clave privada de profesores (nunca visible ni revelable)
-    const TEACHER_PASS = 'profesor2026';
+    (function () {
+      'use strict';
 
-    let me = {
-      id: 'u_' + Math.random().toString(36).slice(2, 8),
-      name: '',
-      role: 'student',
-      group: 'GRUPO-A'
-    };
+      const STORAGE_KEY = 'liroy_navidad_pro_v3';
+      const MEMORIES_KEY = 'liroy_navidad_memories_v3';
 
-    let roomState = {
-      mission: 'Group 1 draw a cat (left) • Group 2 draw a dog (right)',
-      studentsAllowed: true,
-      splitTwoSides: false,
-      strokes: [],
-      texts: [],
-      nodes: []
-    };
+      const defaultPolaroids = [
+        {
+          title: 'Luces de Nochebuena',
+          img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
+          desc: 'Así como estas luces brillan en medio de la noche de diciembre, deseo que tu vida brille con luz propia durante todo el 2027.',
+        },
+        {
+          title: 'Detalles del Corazón',
+          img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
+          desc: 'Los mejores obsequios no se miden por su tamaño, sino por el tiempo, el pensamiento y el cariño con el que fueron preparados para ti.',
+        },
+        {
+          title: 'Calidez en Invierno',
+          img: 'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=800&q=80',
+          desc: 'Aunque afuera haga frío, siempre habrá un refugio cálido en los buenos recuerdos y en las personas que te aprecian de verdad.',
+        },
+        {
+          title: 'Brindis por el 2027',
+          img: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80',
+          desc: '¡Salud por lo vivido en 2026 y por las 365 nuevas páginas en blanco que están a punto de comenzar en el 2027!',
+        },
+      ];
 
-    let currentTool = 'draw';
-    let currentColor = '#0f172a';
-    let activePointerId = null;
-    let isDrawing = false;
-    let draggingItem = null;
-    let pendingTextPos = null;
-    let selectedParentNodeId = null;
-
-    let channel = null;
-    let peers = {};
-    let heartbeat = null;
-
-    const canvas = document.getElementById('board-canvas');
-    const ctx = canvas.getContext('2d');
-
-    function updatePasswordHint() {
-      const group = document.getElementById('sel-group').value;
-      const helper = document.getElementById('pass-helper');
-      const passInput = document.getElementById('inp-pass');
-      passInput.value = '';
-
-      if (me.role === 'teacher') {
-        passInput.type = 'password';
-        passInput.placeholder = 'Contraseña privada de profesor';
-        helper.style.display = 'none';
-      } else {
-        passInput.type = 'text';
-        passInput.placeholder = 'Ingresa la contraseña de tu grupo';
-        helper.style.display = 'flex';
-        helper.innerHTML = `<span>Clave para <strong>${group}</strong> (Estudiante):</span><code id="pass-code-text">${PASSWORDS[group]}</code>`;
-      }
-    }
-
-    function chooseRole(role) {
-      me.role = role;
-      document.getElementById('btn-role-student').classList.toggle('active', role === 'student');
-      document.getElementById('btn-role-teacher').classList.toggle('active', role === 'teacher');
-      updatePasswordHint();
-    }
-
-    function storageKey() {
-      return 'liroy_academy_room_' + me.group;
-    }
-
-    function loadRoomStorage() {
-      // Nunca sobrescribir el estado mientras el usuario está trazando o moviendo algo
-      if (isDrawing || draggingItem) return;
-
-      const raw = localStorage.getItem(storageKey());
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          roomState = { ...roomState, ...parsed };
-          roomState.texts = (roomState.texts || []).map((t, idx) => ({
-            id: t.id || 't_' + idx + '_' + Math.random().toString(36).slice(2, 6),
-            ...t
-          }));
-          roomState.nodes = roomState.nodes || [];
-          roomState.strokes = roomState.strokes || [];
-        } catch (_) {}
-      }
-    }
-
-    function saveRoomStorage() {
-      localStorage.setItem(storageKey(), JSON.stringify(roomState));
-    }
-
-    function joinGroup() {
-      const name = document.getElementById('inp-name').value.trim();
-      const group = document.getElementById('sel-group').value;
-      const pass = document.getElementById('inp-pass').value.trim();
-      const err = document.getElementById('login-error');
-
-      if (!name) {
-        err.textContent = 'Escribe tu nombre para entrar.';
-        err.style.display = 'block';
-        return;
-      }
-
-      if (me.role === 'teacher') {
-        if (pass !== TEACHER_PASS) {
-          err.textContent = 'Contraseña de profesor incorrecta. Acceso denegado.';
-          err.style.display = 'block';
-          return;
-        }
-      } else {
-        if (pass !== PASSWORDS[group]) {
-          err.textContent = `Contraseña incorrecta para ${group}.`;
-          err.style.display = 'block';
-          return;
-        }
-      }
-
-      err.style.display = 'none';
-      me.name = name;
-      me.group = group;
-
-      loadRoomStorage();
-
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('classroom-screen').style.display = 'flex';
-      document.getElementById('lbl-group').textContent = me.group;
-      document.getElementById('lbl-user').textContent = me.role === 'teacher' ? `Prof. ${me.name}` : me.name;
-
-      if (me.role === 'teacher') {
-        document.getElementById('teacher-toolbar').style.display = 'flex';
-        document.getElementById('teacher-mission-card').style.display = 'block';
-        document.getElementById('inp-mission').value = roomState.mission;
-      }
-
-      setupChannel();
-      resizeCanvas();
-      applyUI();
-    }
-
-    function exitGroup() {
-      if (channel) {
-        postMsg({ type: 'bye', id: me.id });
-        channel.close();
-      }
-      clearInterval(heartbeat);
-      location.reload();
-    }
-
-    function setupChannel() {
-      channel = new BroadcastChannel('liroy_sync_' + me.group);
-      peers[me.id] = { id: me.id, name: me.name, role: me.role, ts: Date.now() };
-      renderOnline();
-
-      channel.onmessage = (ev) => {
-        const msg = ev.data;
-        if (msg.type === 'hello') {
-          peers[msg.user.id] = { ...msg.user, ts: Date.now() };
-          renderOnline();
-        } else if (msg.type === 'bye') {
-          delete peers[msg.id];
-          renderOnline();
-        } else if (msg.type === 'state_update') {
-          // Si estoy dibujando o moviendo en este instante, no interrumpir mi gesto actual
-          if (!isDrawing && !draggingItem) {
-            roomState = msg.state;
-            saveRoomStorage();
-            applyUI();
-          }
-        }
+      const state = {
+        recipient: 'Alguien Muy Especial',
+        sender: 'Quien siempre te desea lo mejor ✨',
+        voucherTitle: 'VALE POR UNA CENA O SALIDA ESPECIAL',
+        voucherDesc: 'Canjeable en cualquier momento del 2027 por risas, buena compañía y un momento inolvidable.',
+        whatsappPhone: '',
+        polaroids: JSON.parse(JSON.stringify(defaultPolaroids)),
+        memories: [
+          { text: 'Cerrar este 2026 con gratitud y buenos deseos ✨', date: 'Dic 2026' }
+        ],
+        currentLetter: 0,
+        discoveredOrnaments: new Set(),
+        lanternsLaunched: 0,
+        musicPlaying: false,
+        clientViewMode: false,
       };
 
-      const ping = () => {
-        peers[me.id] = { id: me.id, name: me.name, role: me.role, ts: Date.now() };
-        postMsg({ type: 'hello', user: { id: me.id, name: me.name, role: me.role } });
+      function encodeSharePayload() {
+        const compact = {
+          r: state.recipient,
+          s: state.sender,
+          vt: state.voucherTitle,
+          vd: state.voucherDesc,
+          w: state.whatsappPhone,
+          p: state.polaroids.map((item) => ({
+            t: item.title,
+            i: item.img.startsWith('data:') ? '' : item.img,
+            d: item.desc,
+          })),
+        };
+        const json = JSON.stringify(compact);
+        return btoa(unescape(encodeURIComponent(json)));
+      }
+
+      function decodeSharePayload(encoded) {
+        try {
+          const json = decodeURIComponent(escape(atob(encoded)));
+          const data = JSON.parse(json);
+          if (data.r) state.recipient = data.r;
+          if (data.s) state.sender = data.s;
+          if (data.vt) state.voucherTitle = data.vt;
+          if (data.vd) state.voucherDesc = data.vd;
+          if (typeof data.w === 'string') state.whatsappPhone = data.w;
+          if (Array.isArray(data.p) && data.p.length === 4) {
+            state.polaroids = data.p.map((item, idx) => ({
+              title: item.t || defaultPolaroids[idx].title,
+              img: item.i || defaultPolaroids[idx].img,
+              desc: item.d || defaultPolaroids[idx].desc,
+            }));
+          }
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function loadSavedConfig() {
+        const savedMemories = localStorage.getItem(MEMORIES_KEY);
+        if (savedMemories) {
+          try {
+            const parsed = JSON.parse(savedMemories);
+            if (Array.isArray(parsed) && parsed.length > 0) state.memories = parsed;
+          } catch (_) {}
+        }
+
+        const hash = window.location.hash || '';
+        if (hash.startsWith('#regalo=')) {
+          const payload = hash.slice('#regalo='.length);
+          if (decodeSharePayload(payload)) {
+            state.clientViewMode = true;
+            return;
+          }
+        }
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          try {
+            const saved = JSON.parse(raw);
+            if (saved.recipient) state.recipient = saved.recipient;
+            if (saved.sender) state.sender = saved.sender;
+            if (saved.voucherTitle) state.voucherTitle = saved.voucherTitle;
+            if (saved.voucherDesc) state.voucherDesc = saved.voucherDesc;
+            if (typeof saved.whatsappPhone === 'string') state.whatsappPhone = saved.whatsappPhone;
+            if (Array.isArray(saved.polaroids) && saved.polaroids.length === 4) {
+              state.polaroids = saved.polaroids;
+            }
+          } catch (_) {}
+        }
+      }
+
+      function saveConfig() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          recipient: state.recipient,
+          sender: state.sender,
+          voucherTitle: state.voucherTitle,
+          voucherDesc: state.voucherDesc,
+          whatsappPhone: state.whatsappPhone,
+          polaroids: state.polaroids,
+        }));
+      }
+
+      function saveMemories() {
+        localStorage.setItem(MEMORIES_KEY, JSON.stringify(state.memories));
+      }
+
+      function buildShareUrl() {
+        const base = window.location.href.split('#')[0];
+        return `${base}#regalo=${encodeSharePayload()}`;
+      }
+
+      /* CONTADOR REGRESIVO AL 1 DE ENERO 2027 */
+      function updateCountdown() {
+        const target = new Date('2027-01-01T00:00:00').getTime();
         const now = Date.now();
-        Object.keys(peers).forEach((k) => {
-          if (now - peers[k].ts > 5000) delete peers[k];
-        });
-        renderOnline();
+        const diff = Math.max(0, target - now);
 
-        // Solo sincronizar desde disco si el usuario está en reposo (sin dibujar ni arrastrar)
-        if (!isDrawing && !draggingItem) {
-          loadRoomStorage();
-          applyUI();
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+        document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+      }
+
+      const ornamentsData = [
+        {
+          title: 'La Magia de Compartir',
+          emoji: '🎄',
+          text: 'Que esta Navidad 2026 ilumine cada rincón de tu hogar con risas sinceras, abrazos que reconfortan el alma y esa paz bonita que solo llega cuando estamos rodeados de cariño.',
+        },
+        {
+          title: 'Estrella de Nuevos Sueños',
+          emoji: '⭐',
+          text: 'Cada año que termina deja aprendizajes valiosos. Que la estrella de esta Navidad te guíe hacia proyectos emocionantes y metas cumplidas en el 2027.',
+        },
+        {
+          title: 'Salud y Bienestar',
+          emoji: '🕊️',
+          text: 'El mejor regalo de todos no cabe debajo del árbol: es tener salud, tranquilidad mental y energía para disfrutar cada amanecer del nuevo año.',
+        },
+        {
+          title: 'Aventuras por Descubrir',
+          emoji: '🧭',
+          text: 'Que el 2027 te traiga caminos nuevos, lugares hermosos por conocer y motivos de sobra para celebrar la vida en grande.',
+        },
+        {
+          title: 'Amor y Gratitud',
+          emoji: '❤️',
+          text: 'Gracias por ser parte de este 2026. Tu presencia, tu apoyo y tu forma de ser hacen que el mundo sea un lugar mucho más luminoso.',
+        },
+        {
+          title: 'Prosperidad y Abundancia',
+          emoji: '✨',
+          text: 'Que nunca falten las oportunidades, los éxitos merecidos y la alegría de ver florecer todo aquello por lo que tanto trabajas.',
+        },
+      ];
+
+      function getLettersData() {
+        return [
+          {
+            date: '24 - 25 Diciembre 2026 • Carta 1 de 4',
+            stamp: 'FELIZ NAVIDAD',
+            heading: `¡Feliz Navidad 2026, ${state.recipient}!`,
+            paragraphs: [
+              'Hoy quiero detener el reloj un instante para desearte una Navidad verdaderamente mágica. Que la calidez de estas fechas abrace tu corazón y llene tus días de serenidad y alegría.',
+              'Más allá de las luces y los adornos, lo más hermoso de diciembre es recordar a las personas que hacen especial nuestro camino, y tú eres una de ellas.',
+              'Disfruta cada momento, cada canción y cada sonrisa en esta Nochebuena.',
+            ],
+            hasVoucher: false,
+          },
+          {
+            date: 'Balance del Año • Carta 2 de 4',
+            stamp: 'GRACIAS 2026',
+            heading: 'Lo Mejor de Este 2026',
+            paragraphs: [
+              'Este 2026 tuvo días intensos, retos inesperados y también instantes maravillosos que merecen ser celebrados.',
+              'Quiero agradecerte por tu autenticidad, por cada conversación, por tu fuerza y por seguir adelante incluso cuando los días parecían cuesta arriba.',
+              'Cierras este capítulo dejando huella positiva, y eso es motivo suficiente para sentir orgullo.',
+            ],
+            hasVoucher: false,
+          },
+          {
+            date: '31 Diciembre 2026 → 1 Enero 2027 • Carta 3 de 4',
+            stamp: 'AÑO NUEVO 2027',
+            heading: 'Mis Deseos para Ti en el 2027',
+            paragraphs: [
+              'Cuando el reloj marque la medianoche y demos la bienvenida al 2027, deseo que se abran para ti puertas llenas de bienestar, claridad y entusiasmo.',
+              'Que el 2027 te regale salud inquebrantable, sueños cumplidos, viajes inolvidables y la certeza de que lo mejor siempre está por venir.',
+              '¡Que sea un año extraordinario en cada aspecto de tu vida!',
+            ],
+            hasVoucher: false,
+          },
+          {
+            date: 'Regalo Especial • Carta 4 de 4',
+            stamp: 'SORPRESA VIP',
+            heading: 'Un Pequeño Obsequio para el 2027',
+            paragraphs: [
+              'Porque una felicitación tan especial merecía un detalle tangible, aquí tienes tu pase dorado oficial para estrenar este nuevo año:',
+            ],
+            hasVoucher: true,
+          },
+        ];
+      }
+
+      /* AUDIO WEB API */
+      let audioCtx = null;
+      let melodyTimer = null;
+      const musicBoxNotes = [
+        { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.22 }, { f: 392.00, d: 0.35 }, { f: 329.63, d: 0.75 },
+        { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.22 }, { f: 392.00, d: 0.35 }, { f: 329.63, d: 0.75 },
+        { f: 587.33, d: 0.55 }, { f: 587.33, d: 0.35 }, { f: 493.88, d: 0.75 },
+        { f: 523.25, d: 0.55 }, { f: 523.25, d: 0.35 }, { f: 392.00, d: 0.85 },
+      ];
+      let noteIdx = 0;
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
         }
-      };
-
-      ping();
-      heartbeat = setInterval(ping, 2000);
-    }
-
-    function postMsg(data) {
-      if (channel) channel.postMessage(data);
-    }
-
-    function syncState() {
-      saveRoomStorage();
-      applyUI();
-      postMsg({ type: 'state_update', state: roomState });
-    }
-
-    function renderOnline() {
-      const ul = document.getElementById('online-list');
-      ul.innerHTML = '';
-      const list = Object.values(peers);
-      document.getElementById('lbl-count').textContent = list.length;
-
-      list.forEach((u) => {
-        const li = document.createElement('li');
-        li.className = 'online-item';
-        li.innerHTML = `
-          <span><span class="dot"></span>${u.name}</span>
-          <span class="tag-role">${u.role === 'teacher' ? 'PROFESOR' : 'ALUMNO'}</span>
-        `;
-        ul.appendChild(li);
-      });
-    }
-
-    function canInteract() {
-      return me.role === 'teacher' || roomState.studentsAllowed;
-    }
-
-    function applyUI() {
-      document.getElementById('lbl-mission').textContent = roomState.mission;
-      const totalObjs = roomState.strokes.length + roomState.texts.length + roomState.nodes.length;
-      document.getElementById('lbl-activity-count').textContent = `Objetos en sala: ${totalObjs}`;
-
-      const badge = document.getElementById('lbl-perm');
-      const lockBtn = document.getElementById('btn-lock-perm');
-      const banner = document.getElementById('locked-banner');
-
-      if (roomState.studentsAllowed) {
-        badge.textContent = '🔓 Alumnos pueden interactuar';
-        badge.className = 'perm-badge perm-open';
-        if (lockBtn) lockBtn.textContent = '🔒 Bloquear alumnos';
-        banner.style.display = 'none';
-      } else {
-        badge.textContent = '🔒 Interacción bloqueada';
-        badge.className = 'perm-badge perm-locked';
-        if (lockBtn) lockBtn.textContent = '🔓 Permitir alumnos';
-        banner.style.display = me.role === 'student' ? 'block' : 'none';
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       }
 
-      const splitBtn = document.getElementById('btn-split-board');
-      if (splitBtn) {
-        splitBtn.textContent = roomState.splitTwoSides ? '⬜ Unir Pizarrón' : '🌗 Dividir 2 Lados (Grupo 1 / 2)';
-      }
-
-      canvas.classList.toggle('grab-mode', currentTool === 'move');
-      redrawAll();
-    }
-
-    // CONTROLES DEL PROFESOR
-    function togglePermission() {
-      if (me.role !== 'teacher') return;
-      roomState.studentsAllowed = !roomState.studentsAllowed;
-      syncState();
-    }
-
-    function toggleSplit() {
-      if (me.role !== 'teacher') return;
-      roomState.splitTwoSides = !roomState.splitTwoSides;
-      syncState();
-    }
-
-    function setMission() {
-      if (me.role !== 'teacher') return;
-      const val = document.getElementById('inp-mission').value.trim();
-      if (val) {
-        roomState.mission = val;
-        syncState();
-      }
-    }
-
-    function clearRoomBoard() {
-      if (me.role !== 'teacher') return;
-      roomState.strokes = [];
-      roomState.texts = [];
-      roomState.nodes = [];
-      selectedParentNodeId = null;
-      syncState();
-    }
-
-    function addCentralTopic() {
-      if (me.role !== 'teacher') return;
-      const label = prompt('Escribe el tema central para ramificar (ej: Verb To Be):');
-      if (!label) return;
-      const node = {
-        id: 'n_' + Date.now(),
-        x: 0.5,
-        y: 0.35,
-        label: label.trim(),
-        color: currentColor,
-        parentId: null,
-        author: `Prof. ${me.name}`
-      };
-      roomState.nodes.push(node);
-      selectedParentNodeId = node.id;
-      syncState();
-    }
-
-    // HERRAMIENTAS
-    function setTool(tool) {
-      currentTool = tool;
-      document.getElementById('tool-move').classList.toggle('active', tool === 'move');
-      document.getElementById('tool-draw').classList.toggle('active', tool === 'draw');
-      document.getElementById('tool-text').classList.toggle('active', tool === 'text');
-      document.getElementById('tool-branch').classList.toggle('active', tool === 'branch');
-      document.getElementById('floating-text-box').style.display = 'none';
-      canvas.classList.toggle('grab-mode', tool === 'move');
-    }
-
-    function pickColor(color, el) {
-      currentColor = color;
-      document.querySelectorAll('.swatch').forEach((s) => s.classList.remove('active'));
-      if (el) el.classList.add('active');
-    }
-
-    function getNormPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      return {
-        x: Math.max(0.01, Math.min(0.99, (e.clientX - rect.left) / rect.width)),
-        y: Math.max(0.01, Math.min(0.99, (e.clientY - rect.top) / rect.height))
-      };
-    }
-
-    function findMovableAt(pos) {
-      const hitNode = [...roomState.nodes].reverse().find((n) => Math.hypot(n.x - pos.x, n.y - pos.y) < 0.085);
-      if (hitNode) return { type: 'node', item: hitNode };
-
-      const hitText = [...roomState.texts].reverse().find((t) => Math.hypot(t.x - pos.x, t.y - pos.y) < 0.085);
-      if (hitText) return { type: 'text', item: hitText };
-
-      return null;
-    }
-
-    // POINTER EVENTS CON CAPTURA CONTINUA (NUNCA PIERDE EL CURSOR NI EL TÁCTIL)
-    function onPointerDown(e) {
-      if (!canInteract()) return;
-      if (activePointerId !== null) return;
-
-      const pos = getNormPos(e);
-
-      if (currentTool === 'move') {
-        const target = findMovableAt(pos);
-        if (target) {
-          e.preventDefault();
-          activePointerId = e.pointerId;
-          canvas.setPointerCapture(e.pointerId);
-          draggingItem = target;
-          if (target.type === 'node') selectedParentNodeId = target.item.id;
-        }
-        return;
-      }
-
-      if (currentTool === 'draw') {
-        e.preventDefault();
-        activePointerId = e.pointerId;
-        canvas.setPointerCapture(e.pointerId);
-        isDrawing = true;
-        roomState.strokes.push({
-          color: currentColor,
-          width: 3.5,
-          author: me.name,
-          points: [pos]
-        });
-        redrawAll();
-      } else if (currentTool === 'text') {
-        pendingTextPos = pos;
-        const box = document.getElementById('floating-text-box');
-        const input = document.getElementById('floating-text-input');
-        box.style.display = 'block';
-        box.style.left = Math.min(canvas.width - 280, Math.max(10, pos.x * canvas.width)) + 'px';
-        box.style.top = Math.min(canvas.height - 60, Math.max(10, pos.y * canvas.height)) + 'px';
-        input.value = '';
-        setTimeout(() => input.focus(), 10);
-      } else if (currentTool === 'branch') {
-        const hit = roomState.nodes.find((n) => Math.hypot(n.x - pos.x, n.y - pos.y) < 0.08);
-        if (hit) {
-          selectedParentNodeId = hit.id;
-          const childText = prompt(`Nueva rama desde "${hit.label}":`);
-          if (childText && childText.trim()) {
-            roomState.nodes.push({
-              id: 'n_' + Date.now(),
-              x: Math.min(0.92, pos.x + 0.08),
-              y: Math.min(0.9, pos.y + 0.12),
-              label: childText.trim(),
-              color: currentColor,
-              parentId: hit.id,
-              author: me.name
-            });
-            syncState();
-          }
-        } else {
-          const text = prompt('Escribe el texto de este nodo / rama:');
-          if (text && text.trim()) {
-            const newNode = {
-              id: 'n_' + Date.now(),
-              x: pos.x,
-              y: pos.y,
-              label: text.trim(),
-              color: currentColor,
-              parentId: selectedParentNodeId,
-              author: me.name
-            };
-            roomState.nodes.push(newNode);
-            selectedParentNodeId = newNode.id;
-            syncState();
-          }
-        }
-      }
-    }
-
-    function onPointerMove(e) {
-      if (e.pointerId !== activePointerId || !canInteract()) return;
-
-      if (draggingItem && currentTool === 'move') {
-        e.preventDefault();
-        const pos = getNormPos(e);
-        draggingItem.item.x = pos.x;
-        draggingItem.item.y = pos.y;
-        redrawAll();
-        return;
-      }
-
-      if (isDrawing && currentTool === 'draw') {
-        e.preventDefault();
-        const pos = getNormPos(e);
-        const activeStroke = roomState.strokes[roomState.strokes.length - 1];
-        if (!activeStroke) return;
-        activeStroke.points.push(pos);
-        redrawAll();
-      }
-    }
-
-    function finishPointerGesture(e) {
-      if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
-
-      if (activePointerId !== null && canvas.hasPointerCapture(activePointerId)) {
+      function playChimeTone(freq, duration = 0.5, volume = 0.08) {
+        if (!audioCtx || !state.musicPlaying) return;
         try {
-          canvas.releasePointerCapture(activePointerId);
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.65);
         } catch (_) {}
       }
-      activePointerId = null;
 
-      if (draggingItem) {
-        draggingItem = null;
-        syncState();
-      }
-      if (isDrawing) {
-        isDrawing = false;
-        syncState();
-      }
-    }
-
-    function confirmFloatingText() {
-      const input = document.getElementById('floating-text-input');
-      const txt = input.value.trim();
-      document.getElementById('floating-text-box').style.display = 'none';
-      if (!txt || !pendingTextPos) return;
-
-      const fontSize = parseInt(document.getElementById('sel-font-size').value, 10) || 22;
-      const fontFamily = document.getElementById('sel-font-family').value;
-
-      roomState.texts.push({
-        id: 't_' + Date.now(),
-        x: pendingTextPos.x,
-        y: pendingTextPos.y,
-        text: txt,
-        color: currentColor,
-        fontSize,
-        fontFamily,
-        author: me.name
-      });
-      pendingTextPos = null;
-      syncState();
-    }
-
-    document.getElementById('floating-text-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') confirmFloatingText();
-    });
-
-    function resizeCanvas() {
-      const wrap = document.getElementById('canvas-wrap');
-      if (!wrap) return;
-      const rect = wrap.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-      redrawAll();
-    }
-
-    window.addEventListener('resize', resizeCanvas);
-
-    function redrawAll() {
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      if (roomState.splitTwoSides) {
-        ctx.fillStyle = 'rgba(37, 99, 235, 0.04)';
-        ctx.fillRect(0, 0, w / 2, h);
-        ctx.fillStyle = 'rgba(245, 158, 11, 0.05)';
-        ctx.fillRect(w / 2, 0, w / 2, h);
-
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        ctx.moveTo(w / 2, 0);
-        ctx.lineTo(w / 2, h);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.font = 'bold 14px Segoe UI, sans-serif';
-        ctx.fillStyle = '#1d4ed8';
-        ctx.fillText('GRUPO 1 (Lado Izquierdo)', 16, 26);
-        ctx.fillStyle = '#b45309';
-        ctx.fillText('GRUPO 2 (Lado Derecho)', w / 2 + 16, 26);
+      function playSparkleSfx() {
+        if (!audioCtx || !state.musicPlaying) return;
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+          setTimeout(() => playChimeTone(freq, 0.35, 0.06), idx * 65);
+        });
       }
 
-      roomState.strokes.forEach((st) => {
-        if (!st.points || st.points.length === 0) return;
-        ctx.beginPath();
-        ctx.strokeStyle = st.color;
-        ctx.fillStyle = st.color;
-        ctx.lineWidth = st.width || 3.5;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
+      function startMusicLoop() {
+        initAudio();
+        state.musicPlaying = true;
+        updateMusicUI();
+        if (melodyTimer) clearInterval(melodyTimer);
+        const playStep = () => {
+          if (!state.musicPlaying) return;
+          const n = musicBoxNotes[noteIdx % musicBoxNotes.length];
+          playChimeTone(n.f, n.d, 0.065);
+          noteIdx++;
+        };
+        playStep();
+        melodyTimer = setInterval(playStep, 680);
+      }
 
-        if (st.points.length === 1) {
-          ctx.arc(st.points[0].x * w, st.points[0].y * h, (st.width || 3.5) / 2, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.moveTo(st.points[0].x * w, st.points[0].y * h);
-          for (let i = 1; i < st.points.length; i++) {
-            ctx.lineTo(st.points[i].x * w, st.points[i].y * h);
-          }
-          ctx.stroke();
+      function stopMusicLoop() {
+        state.musicPlaying = false;
+        updateMusicUI();
+        if (melodyTimer) {
+          clearInterval(melodyTimer);
+          melodyTimer = null;
         }
+      }
+
+      function updateMusicUI() {
+        document.getElementById('music-icon').textContent = state.musicPlaying ? '🎵' : '🔇';
+        document.getElementById('music-label').textContent = state.musicPlaying ? 'Sonando' : 'Música';
+      }
+
+      document.getElementById('btn-music').addEventListener('click', () => {
+        if (state.musicPlaying) stopMusicLoop();
+        else startMusicLoop();
       });
 
-      roomState.texts.forEach((t) => {
-        ctx.fillStyle = t.color;
-        ctx.font = `bold ${t.fontSize}px ${t.fontFamily}`;
-        ctx.fillText(t.text, t.x * w, t.y * h);
+      /* CANVAS: NIEVE Y FUEGOS ARTIFICIALES */
+      const canvas = document.getElementById('magic-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
       });
 
-      const byId = {};
-      roomState.nodes.forEach((n) => (byId[n.id] = n));
+      const snowflakes = Array.from({ length: 85 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.8 + 1.1,
+        speedY: Math.random() * 0.95 + 0.35,
+        drift: Math.random() * 0.6 - 0.3,
+        alpha: Math.random() * 0.65 + 0.25,
+      }));
 
-      roomState.nodes.forEach((n) => {
-        if (n.parentId && byId[n.parentId]) {
-          const p = byId[n.parentId];
+      const bursts = [];
+
+      function spawnBurst(x, y, count = 36, palette = ['#f5c451', '#fde047', '#ffffff', '#ef4444', '#34d399']) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+          const speed = Math.random() * 5.2 + 1.8;
+          bursts.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: Math.random() * 2.8 + 1.4,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            life: 1,
+            decay: Math.random() * 0.018 + 0.014,
+          });
+        }
+      }
+
+      function animateCanvas() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < snowflakes.length; i++) {
+          const s = snowflakes[i];
+          s.y += s.speedY;
+          s.x += s.drift + Math.sin(s.y * 0.012) * 0.35;
+          if (s.y > height + 8) { s.y = -8; s.x = Math.random() * width; }
+          if (s.x > width + 8) s.x = -8;
+          if (s.x < -8) s.x = width + 8;
           ctx.beginPath();
-          ctx.strokeStyle = '#8b5cf6';
-          ctx.lineWidth = 2.5;
-          ctx.moveTo(p.x * w, p.y * h);
-          ctx.lineTo(n.x * w, n.y * h);
-          ctx.stroke();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+          ctx.fill();
+        }
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) { bursts.splice(i, 1); continue; }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+        requestAnimationFrame(animateCanvas);
+      }
+
+      /* ETAPA 1: ABRIR REGALO */
+      const giftBox = document.getElementById('gift-box');
+      const btnOpenGift = document.getElementById('btn-open-gift');
+      const stageIntro = document.getElementById('stage-intro');
+      const mainExperience = document.getElementById('main-experience');
+      let giftOpened = false;
+
+      function openGiftExperience() {
+        if (giftOpened) return;
+        giftOpened = true;
+        if (!state.musicPlaying) startMusicLoop();
+        playSparkleSfx();
+        giftBox.classList.add('gift-opened');
+        const rect = giftBox.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        spawnBurst(cx, cy, 65);
+        setTimeout(() => spawnBurst(cx - 80, cy - 40, 40), 220);
+        setTimeout(() => spawnBurst(cx + 80, cy - 40, 40), 360);
+
+        setTimeout(() => {
+          stageIntro.style.opacity = '0';
+          stageIntro.style.transform = 'scale(0.95)';
+          setTimeout(() => {
+            stageIntro.classList.add('hidden');
+            mainExperience.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderLetter(0, true);
+          }, 550);
+        }, 950);
+      }
+
+      giftBox.addEventListener('click', openGiftExperience);
+      giftBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') openGiftExperience();
+      });
+      btnOpenGift.addEventListener('click', openGiftExperience);
+
+      /* CAPÍTULO I: ÁRBOL INTERACTIVO */
+      let activeOrnamentIndex = 0;
+      const ornamentBtns = document.querySelectorAll('.ornament-btn');
+
+      function selectOrnament(idx) {
+        activeOrnamentIndex = idx;
+        const data = ornamentsData[idx];
+        state.discoveredOrnaments.add(idx);
+        ornamentBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
+        document.getElementById('ornament-counter').textContent = state.discoveredOrnaments.size;
+        document.getElementById('ornament-badge').textContent = `✨ Esfera #${idx + 1} de 6`;
+        document.getElementById('ornament-emoji').textContent = data.emoji;
+        document.getElementById('ornament-title').textContent = data.title;
+        document.getElementById('ornament-text').textContent = data.text;
+        playSparkleSfx();
+      }
+
+      ornamentBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          const idx = Number(btn.getAttribute('data-ornament'));
+          selectOrnament(idx);
+          spawnBurst(e.clientX || width / 2, e.clientY || height / 2, 24);
+        });
+      });
+
+      document.getElementById('btn-next-ornament').addEventListener('click', () => {
+        selectOrnament((activeOrnamentIndex + 1) % ornamentsData.length);
+      });
+
+      /* CAPÍTULO II: GALERÍA POLAROID */
+      const polaroidsGrid = document.getElementById('polaroids-grid');
+      const polaroidModal = document.getElementById('polaroid-modal');
+      const modalImgWrap = document.getElementById('modal-polaroid-img-wrap');
+      const modalTitle = document.getElementById('modal-polaroid-title');
+      const modalDesc = document.getElementById('modal-polaroid-desc');
+      const rotations = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-2'];
+
+      function renderPolaroids() {
+        polaroidsGrid.innerHTML = '';
+        state.polaroids.forEach((item, idx) => {
+          const card = document.createElement('article');
+          card.className = `polaroid-card ${rotations[idx % rotations.length]}`;
+          card.setAttribute('role', 'button');
+          card.setAttribute('tabindex', '0');
+          card.innerHTML = `
+            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900">
+              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />
+            </div>
+            <p class="font-script text-2xl text-slate-800 text-center mt-3">${item.title}</p>
+            <p class="text-[11px] text-center text-slate-500 uppercase tracking-wider mt-0.5">Toca para leer postal ✨</p>
+          `;
+          card.addEventListener('click', () => {
+            modalTitle.textContent = item.title;
+            modalDesc.textContent = item.desc;
+            modalImgWrap.innerHTML = `<img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />`;
+            polaroidModal.classList.remove('hidden');
+            polaroidModal.classList.add('flex');
+            playSparkleSfx();
+          });
+          polaroidsGrid.appendChild(card);
+        });
+      }
+
+      function closePolaroidModal() {
+        polaroidModal.classList.add('hidden');
+        polaroidModal.classList.remove('flex');
+      }
+
+      document.getElementById('close-polaroid-modal').addEventListener('click', closePolaroidModal);
+      polaroidModal.addEventListener('click', (e) => {
+        if (e.target === polaroidModal) closePolaroidModal();
+      });
+
+      /* CAPÍTULO III: 4 CARTAS */
+      const envelopeBox = document.getElementById('envelope-box');
+      const letterTabs = document.querySelectorAll('.letter-tab');
+
+      function renderLetter(index, startOpen = false) {
+        state.currentLetter = index;
+        const letters = getLettersData();
+        const item = letters[index];
+
+        letterTabs.forEach((tab, i) => {
+          if (i === index) {
+            tab.classList.add('bg-gold', 'text-midnight', 'border-gold');
+            tab.classList.remove('bg-midnight/70', 'text-amber-100', 'border-gold/30');
+          } else {
+            tab.classList.remove('bg-gold', 'text-midnight', 'border-gold');
+            tab.classList.add('bg-midnight/70', 'text-amber-100', 'border-gold/30');
+          }
+        });
+
+        document.getElementById('letter-date').textContent = item.date;
+        document.getElementById('letter-stamp').textContent = item.stamp;
+        document.getElementById('letter-heading').textContent = item.heading;
+        document.getElementById('letter-signature').textContent = state.sender;
+
+        const bodyEl = document.getElementById('letter-body');
+        bodyEl.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
+
+        const voucherBox = document.getElementById('golden-voucher-box');
+        if (item.hasVoucher) {
+          voucherBox.classList.remove('hidden');
+          document.getElementById('voucher-title-display').textContent = state.voucherTitle;
+          document.getElementById('voucher-desc-display').textContent = state.voucherDesc;
+        } else {
+          voucherBox.classList.add('hidden');
+        }
+
+        if (startOpen) {
+          envelopeBox.classList.add('envelope-open');
+        } else {
+          envelopeBox.classList.remove('envelope-open');
+          setTimeout(() => {
+            envelopeBox.classList.add('envelope-open');
+            playSparkleSfx();
+          }, 520);
+        }
+      }
+
+      letterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          renderLetter(Number(tab.getAttribute('data-letter-tab')), false);
+        });
+      });
+
+      document.getElementById('btn-break-seal').addEventListener('click', () => {
+        envelopeBox.classList.add('envelope-open');
+        playSparkleSfx();
+      });
+
+      document.getElementById('btn-prev-letter').addEventListener('click', () => {
+        renderLetter((state.currentLetter - 1 + 4) % 4, false);
+      });
+
+      document.getElementById('btn-next-letter').addEventListener('click', () => {
+        renderLetter((state.currentLetter + 1) % 4, false);
+      });
+
+      /* CAPÍTULO IV: CÁPSULA DE RECUERDOS Y RESPUESTA POR WHATSAPP */
+      const memoriesList = document.getElementById('memories-list');
+      const memoryInput = document.getElementById('memory-input');
+
+      function renderMemories() {
+        memoriesList.innerHTML = '';
+        state.memories.forEach((mem, idx) => {
+          const item = document.createElement('div');
+          item.className = 'flex items-center justify-between gap-3 px-4 py-3 rounded-xl bg-midnight/80 border border-gold/25 text-sm';
+          item.innerHTML = `
+            <div>
+              <p class="text-amber-50">${mem.text}</p>
+              <span class="text-[11px] text-gold/75">${mem.date}</span>
+            </div>
+            <button type="button" data-del-mem="${idx}" title="Eliminar recuerdo" class="text-slate-400 hover:text-red-400 text-xs px-2 py-1">✕</button>
+          `;
+          item.querySelector('button').addEventListener('click', () => {
+            state.memories.splice(idx, 1);
+            saveMemories();
+            renderMemories();
+          });
+          memoriesList.appendChild(item);
+        });
+      }
+
+      function addNewMemory() {
+        const val = memoryInput.value.trim();
+        if (!val) return;
+        const today = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
+        state.memories.unshift({ text: val, date: today });
+        saveMemories();
+        renderMemories();
+        memoryInput.value = '';
+        playSparkleSfx();
+        spawnBurst(width / 2, height * 0.55, 25);
+      }
+
+      document.getElementById('btn-save-memory').addEventListener('click', addNewMemory);
+      memoryInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') addNewMemory();
+      });
+
+      document.getElementById('btn-reply-whatsapp').addEventListener('click', () => {
+        const lastMemory = state.memories[0]?.text || '¡Me encantó este regalo!';
+        const msg = encodeURIComponent(
+          `¡Hola! Acabo de abrir mi regalo de Navidad 2026–2027 ✨\n\nMi recuerdo guardado: "${lastMemory}"\n\n¡Feliz Navidad y Próspero 2027! 🎄🎆`
+        );
+        const cleanPhone = (state.whatsappPhone || '').replace(/\D/g, '');
+        const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+        window.open(waUrl, '_blank', 'noopener');
+      });
+
+      /* CAPÍTULO V: FAROLILLOS Y FUEGOS ARTIFICIALES */
+      const skyStage = document.getElementById('sky-stage');
+      const wishInput = document.getElementById('wish-input');
+
+      function launchSkyLantern(wishText) {
+        const cleanText = (wishText || '').trim() || '¡Feliz 2027!';
+        const lantern = document.createElement('div');
+        lantern.className = 'sky-lantern';
+        lantern.textContent = cleanText;
+        const offset = Math.floor(Math.random() * 200) - 100;
+        lantern.style.left = `calc(50% + ${offset}px)`;
+        skyStage.appendChild(lantern);
+        state.lanternsLaunched++;
+        document.getElementById('lantern-count-msg').textContent =
+          `✨ Has elevado ${state.lanternsLaunched} ${state.lanternsLaunched === 1 ? 'deseo' : 'deseos'} al cielo del 2027.`;
+        playSparkleSfx();
+        spawnBurst(width / 2 + offset, height * 0.65, 28);
+        setTimeout(() => lantern.remove(), 6600);
+      }
+
+      document.getElementById('btn-launch-lantern').addEventListener('click', () => {
+        launchSkyLantern(wishInput.value);
+        wishInput.value = '';
+      });
+
+      wishInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          launchSkyLantern(wishInput.value);
+          wishInput.value = '';
         }
       });
 
-      roomState.nodes.forEach((n) => {
-        const nx = n.x * w;
-        const ny = n.y * h;
-        ctx.font = 'bold 14px Segoe UI, sans-serif';
-        const padX = 14;
-        const boxW = Math.max(90, ctx.measureText(n.label).width + padX * 2);
-        const boxH = 34;
-
-        ctx.fillStyle = '#ffffff';
-        ctx.strokeStyle = n.id === selectedParentNodeId ? '#8b5cf6' : n.color;
-        ctx.lineWidth = n.id === selectedParentNodeId ? 3 : 2;
-        ctx.beginPath();
-        ctx.roundRect(nx - boxW / 2, ny - boxH / 2, boxW, boxH, 10);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = '#0f172a';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(n.label, nx, ny);
-        ctx.textAlign = 'start';
-        ctx.textBaseline = 'alphabetic';
+      document.querySelectorAll('.quick-wish').forEach((btn) => {
+        btn.addEventListener('click', () => launchSkyLantern(btn.textContent));
       });
-    }
 
-    canvas.addEventListener('pointerdown', onPointerDown);
-    canvas.addEventListener('pointermove', onPointerMove);
-    canvas.addEventListener('pointerup', finishPointerGesture);
-    canvas.addEventListener('pointercancel', finishPointerGesture);
+      function triggerGrandFireworks() {
+        playSparkleSfx();
+        const coords = [
+          [width * 0.25, height * 0.3],
+          [width * 0.5, height * 0.22],
+          [width * 0.75, height * 0.32],
+          [width * 0.38, height * 0.45],
+          [width * 0.65, height * 0.42],
+        ];
+        coords.forEach(([fx, fy], idx) => {
+          setTimeout(() => {
+            spawnBurst(fx, fy, 55);
+            playChimeTone(523.25 + idx * 110, 0.4, 0.05);
+          }, idx * 240);
+        });
+      }
 
-    updatePasswordHint();
+      document.getElementById('btn-fireworks').addEventListener('click', triggerGrandFireworks);
+      skyStage.addEventListener('click', (e) => {
+        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
+        spawnBurst(e.clientX, e.clientY, 32);
+      });
+
+      /* ESTUDIO DE PERSONALIZACIÓN */
+      const customizeModal = document.getElementById('customize-modal');
+      const btnCustomize = document.getElementById('btn-customize');
+      const polaroidEditors = document.getElementById('polaroid-editors');
+
+      function applyPersonalization() {
+        document.getElementById('display-recipient-intro').textContent = state.recipient;
+        document.getElementById('display-recipient-hero').textContent = state.recipient;
+        renderPolaroids();
+        renderLetter(state.currentLetter, true);
+        renderMemories();
+      }
+
+      function openCustomizeModal() {
+        document.getElementById('input-recipient').value = state.recipient;
+        document.getElementById('input-sender').value = state.sender;
+        document.getElementById('input-voucher').value = state.voucherTitle;
+        document.getElementById('input-voucher-desc').value = state.voucherDesc;
+        document.getElementById('input-whatsapp').value = state.whatsappPhone;
+
+        polaroidEditors.innerHTML = '';
+        state.polaroids.forEach((p, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-midnight/70 border border-white/10 space-y-2';
+          row.innerHTML = `
+            <div class="text-xs font-bold text-amber-200">Postal #${idx + 1}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input type="text" data-p-title="${idx}" value="${p.title}" placeholder="Título postal"
+                class="px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
+              <input type="text" data-p-img="${idx}" value="${p.img.startsWith('data:') ? '' : p.img}" placeholder="URL de imagen (recomendado para compartir)"
+                class="px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="file" accept="image/*" data-p-file="${idx}" class="text-[11px] text-slate-300" />
+            </div>
+            <input type="text" data-p-desc="${idx}" value="${p.desc}" placeholder="Dedicatoria de la postal"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-midnight border border-gold/25 text-xs text-white" />
+          `;
+          polaroidEditors.appendChild(row);
+        });
+
+        polaroidEditors.querySelectorAll('input[type="file"]').forEach((fileInput) => {
+          fileInput.addEventListener('change', (ev) => {
+            const idx = Number(fileInput.getAttribute('data-p-file'));
+            const file = ev.target.files && ev.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              state.polaroids[idx].img = reader.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        });
+
+        document.getElementById('share-link-output').value = buildShareUrl();
+        document.getElementById('copy-feedback').classList.add('hidden');
+        customizeModal.classList.remove('hidden');
+        customizeModal.classList.add('flex');
+      }
+
+      function closeCustomizeModal() {
+        customizeModal.classList.add('hidden');
+        customizeModal.classList.remove('flex');
+      }
+
+      btnCustomize.addEventListener('click', openCustomizeModal);
+      document.getElementById('close-customize-modal').addEventListener('click', closeCustomizeModal);
+      document.getElementById('cancel-customize').addEventListener('click', closeCustomizeModal);
+      customizeModal.addEventListener('click', (e) => {
+        if (e.target === customizeModal) closeCustomizeModal();
+      });
+
+      document.getElementById('page-footer').addEventListener('dblclick', openCustomizeModal);
+
+      document.getElementById('btn-copy-share-link').addEventListener('click', () => {
+        const shareInput = document.getElementById('share-link-output');
+        shareInput.select();
+        navigator.clipboard?.writeText(shareInput.value);
+        document.getElementById('copy-feedback').classList.remove('hidden');
+      });
+
+      document.getElementById('btn-send-wa-share').addEventListener('click', () => {
+        const link = document.getElementById('share-link-output').value;
+        const msg = encodeURIComponent(`🎁 Te preparé un regalo interactivo especial para esta Navidad 2026 y Año Nuevo 2027. Ábrelo aquí:\n${link}`);
+        window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener');
+      });
+
+      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
+        localStorage.removeItem(STORAGE_KEY);
+        window.location.href = window.location.href.split('#')[0];
+      });
+
+      document.getElementById('customize-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const r = document.getElementById('input-recipient').value.trim();
+        const s = document.getElementById('input-sender').value.trim();
+        const v = document.getElementById('input-voucher').value.trim();
+        const vd = document.getElementById('input-voucher-desc').value.trim();
+        const wa = document.getElementById('input-whatsapp').value.trim();
+
+        if (r) state.recipient = r;
+        if (s) state.sender = s;
+        if (v) state.voucherTitle = v;
+        if (vd) state.voucherDesc = vd;
+        state.whatsappPhone = wa;
+
+        state.polaroids.forEach((p, idx) => {
+          const tVal = polaroidEditors.querySelector(`[data-p-title="${idx}"]`).value.trim();
+          const imgVal = polaroidEditors.querySelector(`[data-p-img="${idx}"]`).value.trim();
+          const dVal = polaroidEditors.querySelector(`[data-p-desc="${idx}"]`).value.trim();
+          if (tVal) p.title = tVal;
+          if (imgVal) p.img = imgVal;
+          if (dVal) p.desc = dVal;
+        });
+
+        saveConfig();
+        applyPersonalization();
+        document.getElementById('share-link-output').value = buildShareUrl();
+        playSparkleSfx();
+      });
+
+      window.onload = function () {
+        loadSavedConfig();
+        if (state.clientViewMode) {
+          btnCustomize.classList.add('hidden');
+        }
+        applyPersonalization();
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        animateCanvas();
+      };
+    })();
   </script>
 </body>
 </html>
