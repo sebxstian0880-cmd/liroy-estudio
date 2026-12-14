@@ -3,33 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Un Regalo Especial • Navidad 2026 - 2027</title>
+  <title>¡Feliz Navidad Anyibel! • Edición Especial Minions 2026 - 2027</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Cinzel, Dancing Script & Plus Jakarta Sans -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            display: ['Cinzel', 'serif'],
+            fun: ['Fredoka', 'sans-serif'],
             script: ['Dancing Script', 'cursive'],
             sans: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            midnight: '#061117',
-            pine: '#0c2328',
-            gold: '#f5c451',
-            goldLight: '#ffe699',
-            crimson: '#b91c1c',
-            crimsonDark: '#7f1d1d',
-            parchment: '#fcf6e8',
+            minionYellow: '#FFD928',
+            minionGold: '#F5B800',
+            denimBlue: '#1E4E8C',
+            denimDark: '#122E59',
+            nightBlue: '#08182E',
+            festiveRed: '#DC2626',
+            bananaCream: '#FFFBEB',
           },
         },
       },
@@ -37,14 +37,6 @@
   </script>
 
   <style>
-    :root {
-      --bg-deep: #061117;
-      --bg-mid: #0c2328;
-      --gold: #f5c451;
-      --gold-glow: rgba(245, 196, 81, 0.45);
-      --crimson: #b91c1c;
-    }
-
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -57,7 +49,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 15%, #11323a 0%, #081820 48%, #040b0f 100%);
+      background: radial-gradient(circle at 50% 12%, #194582 0%, #0d264a 52%, #061224 100%);
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
@@ -72,6 +64,7 @@
       z-index: 40;
     }
 
+    /* Luces navideñas amarillas, azules y rojas */
     .fairy-lights {
       position: fixed;
       top: 0;
@@ -87,87 +80,133 @@
     }
 
     .bulb {
-      width: 12px;
-      height: 18px;
+      width: 13px;
+      height: 19px;
       border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
       margin-top: 8px;
       position: relative;
-      animation: twinkleBulb 2.4s infinite ease-in-out alternate;
+      animation: twinkleBulb 2s infinite ease-in-out alternate;
     }
 
     .bulb::before {
       content: '';
       position: absolute;
       top: -6px;
-      left: 3px;
+      left: 3.5px;
       width: 6px;
       height: 6px;
-      background: #27272a;
+      background: #1e293b;
       border-radius: 2px;
     }
 
-    .bulb:nth-child(4n+1) { background: #f5c451; box-shadow: 0 0 14px 4px rgba(245, 196, 81, 0.75); animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 0 14px 4px rgba(239, 68, 68, 0.7); animation-delay: 0.6s; }
-    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 14px 4px rgba(52, 211, 153, 0.65); animation-delay: 1.2s; }
-    .bulb:nth-child(4n+4) { background: #fde68a; box-shadow: 0 0 14px 4px rgba(253, 230, 138, 0.8); animation-delay: 1.8s; }
+    .bulb:nth-child(4n+1) { background: #FFD928; box-shadow: 0 0 15px 4px rgba(255, 217, 40, 0.85); animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ef4444; box-shadow: 0 0 15px 4px rgba(239, 68, 68, 0.8); animation-delay: 0.5s; }
+    .bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 0 15px 4px rgba(56, 189, 248, 0.8); animation-delay: 1s; }
+    .bulb:nth-child(4n+4) { background: #4ade80; box-shadow: 0 0 15px 4px rgba(74, 222, 128, 0.75); animation-delay: 1.5s; }
 
     @keyframes twinkleBulb {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.08); }
+      0% { opacity: 0.45; transform: scale(0.9); }
+      100% { opacity: 1; transform: scale(1.1); }
     }
 
+    /* Caja Regalo Estilo Minion */
     .gift-stage { perspective: 1100px; }
 
     .gift-box-wrapper {
       position: relative;
-      width: 220px;
-      height: 220px;
+      width: 230px;
+      height: 230px;
       cursor: pointer;
       transform-style: preserve-3d;
-      animation: floatGift 3.6s ease-in-out infinite;
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: floatBounce 3.2s ease-in-out infinite;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .gift-box-wrapper:hover { transform: scale(1.06) translateY(-6px); }
-
-    @keyframes floatGift {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-12px) rotate(1deg); }
+    .gift-box-wrapper:hover {
+      transform: scale(1.07) translateY(-6px);
     }
 
-    .gift-base {
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-13px) rotate(1.5deg); }
+    }
+
+    .minion-gift-base {
       position: absolute;
       bottom: 0;
       left: 20px;
-      width: 180px;
-      height: 145px;
-      background: linear-gradient(135deg, #b91c1c 0%, #881337 55%, #581c2c 100%);
-      border-radius: 14px;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75), inset 0 2px 10px rgba(255, 255, 255, 0.25);
+      width: 190px;
+      height: 150px;
+      background: linear-gradient(180deg, #FFD928 0%, #FFD928 58%, #1E4E8C 58%, #122E59 100%);
+      border-radius: 18px;
+      border: 3px solid #fef08a;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7), inset 0 4px 12px rgba(255, 255, 255, 0.4);
       overflow: hidden;
     }
 
-    .gift-base::before {
+    /* Correa y goggle de la caja */
+    .minion-goggle-strap {
+      position: absolute;
+      top: 34px;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background: #1e293b;
+    }
+
+    .minion-goggle-eye {
+      position: absolute;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 7px solid #94a3b8;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.35), inset 0 2px 5px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .minion-pupil {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #78350f, #1c1917);
+      position: relative;
+      animation: lookAround 4s infinite ease-in-out;
+    }
+
+    .minion-pupil::after {
       content: '';
       position: absolute;
-      left: 50%;
-      top: 0;
-      transform: translateX(-50%);
-      width: 34px;
-      height: 100%;
-      background: linear-gradient(90deg, #d97706, #f5c451, #fef08a, #f5c451, #b45309);
-      box-shadow: 0 0 15px rgba(245, 196, 81, 0.5);
+      top: 3px;
+      left: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    @keyframes lookAround {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, -1px); }
+      50% { transform: translate(4px, 1px); }
+      75% { transform: translate(0, -2px); }
     }
 
     .gift-lid {
       position: absolute;
-      top: 38px;
+      top: 36px;
       left: 10px;
-      width: 200px;
+      width: 210px;
       height: 44px;
-      background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6), inset 0 2px 6px rgba(255, 255, 255, 0.35);
+      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+      border-radius: 14px;
+      border: 2px solid #fecaca;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
       z-index: 5;
       transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.7s ease;
     }
@@ -178,17 +217,17 @@
       left: 50%;
       top: 0;
       transform: translateX(-50%);
-      width: 36px;
+      width: 34px;
       height: 100%;
-      background: linear-gradient(90deg, #d97706, #f5c451, #fef08a, #f5c451, #b45309);
+      background: linear-gradient(90deg, #eab308, #fef08a, #eab308);
     }
 
     .gift-bow {
       position: absolute;
-      top: 2px;
+      top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 110px;
+      width: 112px;
       height: 44px;
       z-index: 6;
       transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
@@ -199,10 +238,10 @@
       top: 6px;
       width: 48px;
       height: 34px;
-      border: 7px solid #f5c451;
+      border: 7px solid #FFD928;
       border-radius: 50% 50% 10% 50%;
-      background: rgba(245, 196, 81, 0.25);
-      box-shadow: 0 0 18px rgba(245, 196, 81, 0.6);
+      background: rgba(255, 217, 40, 0.3);
+      box-shadow: 0 0 18px rgba(255, 217, 40, 0.7);
     }
 
     .bow-loop-left { left: 6px; transform: rotate(-18deg); }
@@ -216,289 +255,197 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fef08a, #d97706);
-      box-shadow: 0 0 16px rgba(245, 196, 81, 0.9);
+      background: radial-gradient(circle at 30% 30%, #fef08a, #ca8a04);
     }
 
-    .gift-glow-core {
-      position: absolute;
-      top: 65px;
-      left: 50%;
-      transform: translateX(-50%) scale(0.2);
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fffbeb 0%, #f5c451 45%, transparent 72%);
-      opacity: 0;
-      z-index: 4;
-      transition: all 0.8s ease;
-    }
+    .gift-opened .gift-lid { transform: translateY(-140px) rotate(-25deg) scale(0.95); opacity: 0; }
+    .gift-opened .gift-bow { transform: translateX(-50%) translateY(-180px) rotate(32deg) scale(0.8); opacity: 0; }
 
-    .gift-opened .gift-lid { transform: translateY(-130px) rotate(-24deg) scale(0.95); opacity: 0; }
-    .gift-opened .gift-bow { transform: translateX(-50%) translateY(-170px) rotate(32deg) scale(0.8); opacity: 0; }
-    .gift-opened .gift-glow-core { opacity: 1; transform: translateX(-50%) scale(2.4); }
-
+    /* Tarjetas Glass */
     .glass-card {
-      background: linear-gradient(145deg, rgba(16, 42, 48, 0.72), rgba(7, 20, 26, 0.86));
+      background: linear-gradient(155deg, rgba(24, 62, 115, 0.72), rgba(9, 25, 48, 0.88));
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(245, 196, 81, 0.24);
+      border: 2px solid rgba(255, 217, 40, 0.32);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .ornament-btn {
-      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+    /* Botones Minion interactivos */
+    .minion-char-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
       cursor: pointer;
     }
 
-    .ornament-btn:hover, .ornament-btn.active {
-      transform: scale(1.22);
-      filter: drop-shadow(0 0 12px rgba(255, 230, 153, 0.95));
+    .minion-char-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 18px 36px rgba(255, 217, 40, 0.3);
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.85; }
-      70% { transform: scale(1.45); opacity: 0; }
-      100% { transform: scale(1.45); opacity: 0; }
-    }
-
-    .ornament-ping {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulseRing 2.2s infinite ease-out;
-    }
-
+    /* Polaroids */
     .polaroid-card {
-      background: #fdfbf7;
+      background: #fffdf7;
       color: #1e293b;
-      padding: 12px 12px 22px 12px;
-      border-radius: 10px;
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+      padding: 12px 12px 20px 12px;
+      border-radius: 14px;
+      border: 2px solid #fde047;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
       cursor: pointer;
     }
 
     .polaroid-card:hover {
-      transform: translateY(-10px) rotate(0deg) scale(1.03) !important;
-      box-shadow: 0 24px 48px rgba(245, 196, 81, 0.25);
+      transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
       z-index: 10;
     }
 
-    .envelope-stage { perspective: 1200px; }
-
+    /* Sobre de carta */
     .envelope-container {
       position: relative;
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
-      border-radius: 18px;
-      background: linear-gradient(160deg, #991b1b 0%, #6b1111 100%);
-      border: 1px solid rgba(245, 196, 81, 0.35);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      border-radius: 22px;
+      background: linear-gradient(160deg, #1E4E8C 0%, #122E59 100%);
+      border: 2px solid rgba(255, 217, 40, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       overflow: hidden;
-      transition: all 0.5s ease;
     }
 
     .envelope-flap {
       position: relative;
       width: 100%;
-      height: 110px;
-      background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+      height: 105px;
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 3;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
     }
 
-    .envelope-open .envelope-flap { transform: rotateX(180deg); z-index: 1; }
-
-    .wax-seal {
-      position: absolute;
-      top: 68px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fde047, #d97706 60%, #92400e 100%);
-      border: 3px solid #fef08a;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(245, 196, 81, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-      cursor: pointer;
-      transition: transform 0.35s ease, opacity 0.45s ease;
-    }
-
-    .wax-seal:hover { transform: translateX(-50%) scale(1.1); }
-
-    .envelope-open .wax-seal {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateX(-50%) scale(0.5);
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
     }
 
     .letter-paper {
-      background: linear-gradient(180deg, #fffdf7 0%, #f9efd9 100%);
-      color: #1f2937;
-      border-radius: 14px;
-      margin: -45px 18px 22px 18px;
-      padding: 28px 24px;
+      background: linear-gradient(180deg, #fffef9 0%, #fef9c3 100%);
+      color: #1e293b;
+      border-radius: 16px;
+      margin: -42px 18px 22px 18px;
+      padding: 26px 22px;
       position: relative;
       z-index: 2;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-      border: 1px solid #e6d3a7;
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
-    }
-
-    .letter-paper::before {
-      content: '';
-      position: absolute;
-      inset: 8px;
-      border: 1px dashed rgba(180, 130, 50, 0.35);
-      border-radius: 10px;
-      pointer-events: none;
+      border: 2px dashed #eab308;
     }
 
     .golden-ticket {
-      background: linear-gradient(135deg, #fef08a 0%, #f5c451 35%, #d97706 75%, #fde047 100%);
-      color: #3b1d06;
+      background: linear-gradient(135deg, #fef08a 0%, #FFD928 45%, #f59e0b 85%, #fde047 100%);
+      color: #1e293b;
       border-radius: 16px;
-      padding: 20px;
-      position: relative;
-      overflow: hidden;
-      border: 2px solid #fffbeb;
-      box-shadow: 0 12px 30px rgba(217, 119, 6, 0.45);
+      padding: 18px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.45);
     }
 
-    .golden-ticket::after {
-      content: '';
+    /* Mini-juego Bananas */
+    .falling-banana {
       position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 45%;
-      height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
-      transform: rotate(25deg);
-      animation: shimmerTicket 3.5s infinite ease-in-out;
+      font-size: 30px;
+      cursor: pointer;
+      user-select: none;
+      animation: bananaDrop 3.4s linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
     }
 
-    @keyframes shimmerTicket {
-      0% { left: -60%; }
-      60%, 100% { left: 130%; }
+    @keyframes bananaDrop {
+      0% { transform: translateY(-40px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(310px) rotate(360deg); opacity: 0.9; }
     }
 
-    @keyframes lanternRise {
-      0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
-      50% { transform: translateY(-220px) scale(0.82) rotate(4deg); opacity: 0.95; }
-      100% { transform: translateY(-540px) scale(0.35) rotate(-5deg); opacity: 0; }
+    .fade-in-up {
+      animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-
-    .sky-lantern {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      margin-left: -34px;
-      width: 68px;
-      height: 86px;
-      background: radial-gradient(circle at 50% 60%, #fffbeb 0%, #fbbf24 55%, #ea580c 100%);
-      border-radius: 26px 26px 14px 14px;
-      box-shadow: 0 0 35px 10px rgba(251, 191, 36, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 6px;
-      color: #7c2d12;
-      font-weight: 700;
-      font-size: 9px;
-      line-height: 1.15;
-      animation: lanternRise 6.5s forwards cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      pointer-events: none;
-      z-index: 30;
-    }
-
-    .fade-in-up { animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(28px); }
+      from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
 </head>
-<body class="selection:bg-gold selection:text-midnight">
+<body class="selection:bg-minionYellow selection:text-nightBlue">
 
   <canvas id="magic-canvas"></canvas>
 
+  <!-- Guirnalda de luces -->
   <div class="fairy-lights" aria-hidden="true">
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
     <div class="bulb hidden sm:block"></div><div class="bulb hidden sm:block"></div>
-    <div class="bulb hidden md:block"></div><div class="bulb hidden md:block"></div>
   </div>
 
-  <!-- Controles flotantes superiores -->
+  <!-- Controles superiores -->
   <div class="fixed top-11 right-3 sm:right-6 z-50 flex items-center gap-2">
     <button
-      id="btn-music"
+      id="btn-sound-toggle"
       type="button"
-      title="Activar o silenciar melodía navideña"
-      class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-midnight/80 hover:bg-pine border border-gold/40 text-goldLight text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md transition active:scale-95"
+      class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-nightBlue/85 hover:bg-denimBlue border border-minionYellow/50 text-minionYellow text-xs sm:text-sm font-fun shadow-lg backdrop-blur-md transition active:scale-95"
     >
-      <span id="music-icon" class="text-base">🔇</span>
-      <span id="music-label" class="hidden sm:inline">Música</span>
+      <span id="sound-icon">🔇</span>
+      <span id="sound-label">Sonido</span>
     </button>
 
     <button
-      id="btn-customize"
+      id="btn-bello"
       type="button"
-      title="Personalizar página o enviar a WhatsApp"
-      class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-midnight/80 hover:bg-pine border border-gold/40 text-goldLight text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md transition active:scale-95"
+      class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-minionYellow hover:bg-yellow-300 text-nightBlue text-xs sm:text-sm font-fun font-bold shadow-lg transition active:scale-95"
     >
-      <span>✏️</span>
-      <span class="hidden sm:inline">Personalizar</span>
+      <span>🍌</span>
+      <span>¡Bello!</span>
     </button>
   </div>
 
-  <!-- ETAPA 1: PANTALLA INICIAL -->
+  <!-- PANTALLA 1: REGALO DE ENTRADA PARA ANYIBEL -->
   <section
     id="stage-intro"
     class="min-h-screen flex flex-col items-center justify-center px-4 pt-16 pb-12 text-center relative z-20 transition-all duration-700"
   >
     <div class="max-w-xl mx-auto flex flex-col items-center">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs sm:text-sm tracking-widest uppercase font-semibold mb-5">
-        ✨ Edición Especial • Navidad 2026 — 2027 ✨
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-minionYellow/15 border border-minionYellow/40 text-minionYellow text-xs sm:text-sm font-fun tracking-wide mb-4">
+        🎄 Edición Especial Navidad 2026 — 2027 🍌
       </span>
 
-      <h1 class="font-display text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-gold to-amber-200 leading-tight mb-3 drop-shadow">
-        Para <span id="display-recipient-intro">Alguien Muy Especial</span>
+      <h1 class="font-fun text-4xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-minionYellow to-amber-300 leading-tight mb-3 drop-shadow">
+        ¡Para mi Hermanita Anyibel!
       </h1>
 
-      <p class="text-slate-300 text-sm sm:text-base max-w-md mb-10 leading-relaxed">
-        Alguien preparó este rincón mágico lleno de recuerdos, cartas y buenos deseos para cerrar este <strong class="text-gold">2026</strong> y recibir juntos el <strong class="text-gold">2027</strong>.
+      <p class="text-slate-200 text-sm sm:text-base max-w-md mb-9 leading-relaxed">
+        No hace falta compartir la misma sangre para ser hermanos de corazón. Te preparé esta sorpresa navideña con tus personajes favoritos para cerrar el <strong class="text-minionYellow">2026</strong> y recibir el <strong class="text-minionYellow">2027</strong>.
       </p>
 
+      <!-- Caja Regalo Minion -->
       <div class="gift-stage my-2">
         <div
           id="gift-box"
           role="button"
           tabindex="0"
-          aria-label="Abrir regalo de Navidad"
+          aria-label="Abrir regalo navideño de Anyibel"
           class="gift-box-wrapper mx-auto"
         >
-          <div class="gift-glow-core"></div>
           <div class="gift-bow">
             <div class="bow-loop-left"></div>
             <div class="bow-loop-right"></div>
             <div class="bow-knot"></div>
           </div>
           <div class="gift-lid"></div>
-          <div class="gift-base flex items-end justify-center pb-4">
-            <span class="relative z-10 bg-parchment text-crimsonDark font-script text-lg font-bold px-3 py-0.5 rounded shadow">
-              2026 → 2027
+          <div class="minion-gift-base flex flex-col items-center justify-end pb-3.5">
+            <div class="minion-goggle-strap"></div>
+            <div class="minion-goggle-eye">
+              <div class="minion-pupil"></div>
+            </div>
+            <span class="relative z-10 bg-minionYellow text-nightBlue font-fun text-sm font-bold px-3 py-0.5 rounded-full shadow border border-white">
+              Para: Anyibel 💛
             </span>
           </div>
         </div>
@@ -507,651 +454,498 @@
       <button
         id="btn-open-gift"
         type="button"
-        class="mt-10 group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-amber-500 via-gold to-amber-400 text-midnight font-bold text-base sm:text-lg shadow-[0_0_30px_rgba(245,196,81,0.5)] hover:shadow-[0_0_45px_rgba(245,196,81,0.85)] transition-all duration-300 hover:scale-105 active:scale-95"
+        class="mt-9 inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-minionYellow via-yellow-300 to-minionGold text-nightBlue font-fun font-bold text-base sm:text-lg shadow-[0_0_30px_rgba(255,217,40,0.55)] hover:shadow-[0_0_45px_rgba(255,217,40,0.85)] transition-all duration-300 hover:scale-105 active:scale-95"
       >
-        <span>🎁 Toca aquí para abrir tu regalo</span>
+        <span>🎁 ¡Toca aquí para abrir tu sorpresa!</span>
       </button>
 
-      <p class="text-xs text-slate-400 mt-4">
-        (Sube el volumen para disfrutar la experiencia completa)
+      <p class="text-xs text-slate-300 mt-3">
+        (Activa el sonido para escuchar los efectos Minion y navideños)
       </p>
     </div>
   </section>
 
-  <!-- CONTENIDO PRINCIPAL DESBLOQUEADO -->
+  <!-- EXPERIENCIA PRINCIPAL DESBLOQUEADA -->
   <main id="main-experience" class="hidden relative z-20 pb-24">
 
-    <nav class="sticky top-3 z-40 max-w-fit mx-auto px-3 py-1.5 rounded-full bg-midnight/85 border border-gold/30 backdrop-blur-md shadow-xl flex items-center gap-1 sm:gap-2 text-xs sm:text-sm overflow-x-auto">
-      <a href="#sec-arbol" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🎄 Árbol</a>
-      <a href="#sec-galeria" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">📸 Postales</a>
-      <a href="#sec-cartas" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">💌 Cartas</a>
-      <a href="#sec-album" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🗂️ Álbum</a>
-      <a href="#sec-2027" class="px-2.5 py-1.5 rounded-full hover:bg-gold/20 text-amber-100 transition whitespace-nowrap">🎆 2027</a>
+    <!-- Barra de navegación -->
+    <nav class="sticky top-3 z-40 max-w-fit mx-auto px-3 py-1.5 rounded-full bg-nightBlue/90 border border-minionYellow/40 backdrop-blur-md shadow-xl flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-fun overflow-x-auto">
+      <a href="#sec-escena" class="px-2.5 py-1.5 rounded-full hover:bg-minionYellow/20 text-yellow-100 transition whitespace-nowrap">🎄 Escena Minion</a>
+      <a href="#sec-cartas" class="px-2.5 py-1.5 rounded-full hover:bg-minionYellow/20 text-yellow-100 transition whitespace-nowrap">💌 Cartas</a>
+      <a href="#sec-juego" class="px-2.5 py-1.5 rounded-full hover:bg-minionYellow/20 text-yellow-100 transition whitespace-nowrap">🍌 Mini-Juego</a>
+      <a href="#sec-album" class="px-2.5 py-1.5 rounded-full hover:bg-minionYellow/20 text-yellow-100 transition whitespace-nowrap">📸 Recuerdos</a>
     </nav>
 
-    <!-- HERO Y CONTADOR REGRESIVO 2027 -->
-    <header class="max-w-4xl mx-auto px-4 pt-14 pb-8 text-center fade-in-up">
-      <p class="font-script text-3xl sm:text-4xl text-gold mb-2">¡Feliz Navidad y Próspero Año Nuevo!</p>
-      <h2 class="font-display text-3xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-wide leading-tight">
-        Despidiendo el <span class="text-gold">2026</span>,<br />
-        Abrazando el <span class="text-amber-300">2027</span>
+    <!-- CABECERA Y CONTADOR 2027 -->
+    <header class="max-w-4xl mx-auto px-4 pt-12 pb-8 text-center fade-in-up">
+      <p class="font-script text-3xl sm:text-4xl text-minionYellow mb-1">¡Feliz Navidad y Año Nuevo, Hermanita!</p>
+      <h2 class="font-fun text-3xl sm:text-5xl font-bold text-white leading-tight">
+        Anyibel • Navidad <span class="text-minionYellow">2026</span> & <span class="text-sky-300">2027</span>
       </h2>
-      <p class="mt-4 text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Este regalo no viene en una caja de cartón, sino en pequeños momentos interactivos pensados para sacarte una sonrisa hoy, <span id="display-recipient-hero" class="text-gold font-semibold">querida persona especial</span>.
+      <p class="mt-3 text-slate-200 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        Porque elegimos ser hermanos y eso vale más que cualquier cosa. Toca los personajes, abre tus cartas, atrapa bananas navideñas y celebra este cierre de año.
       </p>
 
-      <div class="mt-8 inline-grid grid-cols-4 gap-2 sm:gap-4 p-3 sm:p-4 rounded-2xl glass-card">
+      <!-- Contador regresivo 2027 -->
+      <div class="mt-7 inline-grid grid-cols-4 gap-2 sm:gap-4 p-3 sm:p-4 rounded-2xl glass-card">
         <div class="px-2 sm:px-4">
-          <div id="cd-days" class="font-display text-xl sm:text-3xl font-extrabold text-gold">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Días</div>
+          <div id="cd-days" class="font-fun text-xl sm:text-3xl font-bold text-minionYellow">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-300">Días</div>
         </div>
-        <div class="px-2 sm:px-4 border-l border-white/10">
-          <div id="cd-hours" class="font-display text-xl sm:text-3xl font-extrabold text-white">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Horas</div>
+        <div class="px-2 sm:px-4 border-l border-white/15">
+          <div id="cd-hours" class="font-fun text-xl sm:text-3xl font-bold text-white">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-300">Horas</div>
         </div>
-        <div class="px-2 sm:px-4 border-l border-white/10">
-          <div id="cd-mins" class="font-display text-xl sm:text-3xl font-extrabold text-white">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Minutos</div>
+        <div class="px-2 sm:px-4 border-l border-white/15">
+          <div id="cd-mins" class="font-fun text-xl sm:text-3xl font-bold text-white">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-300">Minutos</div>
         </div>
-        <div class="px-2 sm:px-4 border-l border-white/10">
-          <div id="cd-secs" class="font-display text-xl sm:text-3xl font-extrabold text-amber-300">00</div>
-          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-400">Segundos</div>
+        <div class="px-2 sm:px-4 border-l border-white/15">
+          <div id="cd-secs" class="font-fun text-xl sm:text-3xl font-bold text-sky-300">00</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-300">Segundos</div>
         </div>
       </div>
     </header>
 
-    <!-- CAPÍTULO I: ÁRBOL DE NAVIDAD INTERACTIVO -->
-    <section id="sec-arbol" class="max-w-5xl mx-auto px-4 py-10">
-      <div class="glass-card rounded-3xl p-6 sm:p-10">
-        <div class="text-center mb-8">
-          <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo I • El Árbol de los Deseos</span>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">Toca las Esferas Brillantes</h3>
-          <p class="text-slate-300 text-sm sm:text-base mt-2">
-            Cada esfera guarda una luz y un mensaje especial. Descúbrelas todas (<span id="ornament-counter" class="text-gold font-bold">0</span>/6 descubiertas).
-          </p>
+    <!-- SECCIÓN 1: ESCENA NAVIDEÑA INTERACTIVA DE MINIONS -->
+    <section id="sec-escena" class="max-w-5xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-9">
+        <div class="text-center mb-7">
+          <span class="text-xs uppercase tracking-widest text-minionYellow font-fun font-bold">Capítulo I • Escuadrón Navideño</span>
+          <h3 class="font-fun text-2xl sm:text-3xl font-bold text-white mt-1">Toca a cada Minion Navideño</h3>
+          <p class="text-slate-300 text-sm mt-1">Cada uno hace un sonido divertido y tiene un mensaje especial para ti.</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-6 flex justify-center">
-            <svg viewBox="0 0 360 430" class="w-full max-w-[330px] h-auto drop-shadow-[0_18px_35px_rgba(0,0,0,0.65)]" role="img" aria-label="Árbol de Navidad interactivo">
-              <defs>
-                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
-                  <stop offset="45%" stop-color="#f5c451" stop-opacity="0.75" />
-                  <stop offset="100%" stop-color="#f5c451" stop-opacity="0" />
-                </radialGradient>
-                <linearGradient id="treeGrad1" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#15803d" />
-                  <stop offset="100%" stop-color="#052e16" />
-                </linearGradient>
-                <linearGradient id="treeGrad2" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#166534" />
-                  <stop offset="100%" stop-color="#064e3b" />
-                </linearGradient>
-              </defs>
-
-              <circle cx="180" cy="210" r="145" fill="url(#starGlow)" opacity="0.22" />
-              <rect x="158" y="345" width="44" height="52" rx="6" fill="#5c3317" />
-              <rect x="165" y="345" width="12" height="52" fill="#78350f" opacity="0.6" />
-              <ellipse cx="180" cy="400" rx="125" ry="18" fill="#e2e8f0" opacity="0.9" />
-              <ellipse cx="180" cy="398" rx="95" ry="11" fill="#ffffff" />
-
-              <polygon points="180,175 45,352 315,352" fill="url(#treeGrad1)" stroke="#14532d" stroke-width="2" />
-              <polygon points="180,115 68,272 292,272" fill="url(#treeGrad2)" stroke="#14532d" stroke-width="2" />
-              <polygon points="180,58 96,192 264,192" fill="url(#treeGrad1)" stroke="#15803d" stroke-width="2" />
-
-              <path d="M115,165 Q180,195 245,165" fill="none" stroke="#f5c451" stroke-width="3" stroke-dasharray="6 5" opacity="0.85" />
-              <path d="M88,245 Q180,285 272,245" fill="none" stroke="#f5c451" stroke-width="3.5" stroke-dasharray="7 6" opacity="0.85" />
-              <path d="M62,322 Q180,368 298,322" fill="none" stroke="#f5c451" stroke-width="4" stroke-dasharray="8 6" opacity="0.85" />
-
-              <circle cx="180" cy="44" r="36" fill="url(#starGlow)" />
-              <polygon
-                points="180,14 188,33 209,35 193,48 198,68 180,57 162,68 167,48 151,35 172,33"
-                fill="#fde047"
-                stroke="#fffbeb"
-                stroke-width="1.5"
-              />
-
-              <g class="ornament-btn" data-ornament="0" tabindex="0">
-                <circle cx="152" cy="142" r="18" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
-                <circle cx="152" cy="142" r="14" fill="#ef4444" stroke="#fef08a" stroke-width="2" />
-                <circle cx="147" cy="137" r="4" fill="#ffffff" opacity="0.65" />
-              </g>
-
-              <g class="ornament-btn" data-ornament="1" tabindex="0">
-                <circle cx="212" cy="155" r="18" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
-                <circle cx="212" cy="155" r="14" fill="#f5c451" stroke="#fffbeb" stroke-width="2" />
-                <circle cx="207" cy="150" r="4" fill="#ffffff" opacity="0.75" />
-              </g>
-
-              <g class="ornament-btn" data-ornament="2" tabindex="0">
-                <circle cx="122" cy="228" r="19" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
-                <circle cx="122" cy="228" r="15" fill="#3b82f6" stroke="#fef08a" stroke-width="2" />
-                <circle cx="117" cy="223" r="4" fill="#ffffff" opacity="0.65" />
-              </g>
-
-              <g class="ornament-btn" data-ornament="3" tabindex="0">
-                <circle cx="235" cy="222" r="19" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
-                <circle cx="235" cy="222" r="15" fill="#ec4899" stroke="#fef08a" stroke-width="2" />
-                <circle cx="230" cy="217" r="4" fill="#ffffff" opacity="0.65" />
-              </g>
-
-              <g class="ornament-btn" data-ornament="4" tabindex="0">
-                <circle cx="178" cy="272" r="20" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
-                <circle cx="178" cy="272" r="16" fill="#dc2626" stroke="#fef08a" stroke-width="2" />
-                <circle cx="172" cy="266" r="4.5" fill="#ffffff" opacity="0.7" />
-              </g>
-
-              <g class="ornament-btn" data-ornament="5" tabindex="0">
-                <circle cx="110" cy="316" r="20" fill="none" stroke="#fde047" stroke-width="2" class="ornament-ping" />
-                <circle cx="110" cy="316" r="16" fill="#10b981" stroke="#fef08a" stroke-width="2" />
-                <circle cx="104" cy="310" r="4.5" fill="#ffffff" opacity="0.7" />
-              </g>
-
-              <rect x="205" y="362" width="38" height="32" rx="4" fill="#b91c1c" />
-              <rect x="220" y="362" width="8" height="32" fill="#f5c451" />
-              <rect x="250" y="370" width="30" height="24" rx="4" fill="#1d4ed8" />
-              <rect x="261" y="370" width="7" height="24" fill="#fde047" />
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Minion 1: Kevin con Gorro de Santa -->
+          <div
+            data-minion="0"
+            class="minion-char-card rounded-2xl bg-nightBlue/80 border-2 border-minionYellow/35 p-5 text-center flex flex-col items-center justify-between"
+          >
+            <svg viewBox="0 0 180 210" class="w-36 h-40">
+              <!-- Gorro Santa -->
+              <path d="M55,58 Q90,10 135,52 L120,62 L60,62 Z" fill="#dc2626" />
+              <circle cx="137" cy="52" r="9" fill="#ffffff" />
+              <rect x="52" y="54" width="76" height="12" rx="6" fill="#ffffff" />
+              <!-- Cuerpo amarillo -->
+              <rect x="55" y="62" width="70" height="105" rx="35" fill="#FFD928" />
+              <!-- Overol -->
+              <path d="M55,125 L125,125 L125,142 Q125,167 90,167 Q55,167 55,142 Z" fill="#1E4E8C" />
+              <rect x="70" y="112" width="40" height="22" fill="#1E4E8C" />
+              <line x1="56" y1="106" x2="73" y2="118" stroke="#1E4E8C" stroke-width="7" stroke-linecap="round" />
+              <line x1="124" y1="106" x2="107" y2="118" stroke="#1E4E8C" stroke-width="7" stroke-linecap="round" />
+              <!-- Goggles dobles -->
+              <rect x="53" y="80" width="74" height="8" fill="#1e293b" />
+              <circle cx="76" cy="84" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="4" />
+              <circle cx="104" cy="84" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="4" />
+              <circle cx="77" cy="84" r="5.5" fill="#451a03" />
+              <circle cx="103" cy="84" r="5.5" fill="#451a03" />
+              <!-- Sonrisa -->
+              <path d="M77,104 Q90,113 103,104" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <!-- Botas -->
+              <rect x="70" y="166" width="14" height="14" rx="4" fill="#1e293b" />
+              <rect x="96" y="166" width="14" height="14" rx="4" fill="#1e293b" />
             </svg>
+            <h4 class="font-fun text-lg font-bold text-minionYellow mt-2">Kevin Navideño</h4>
+            <p class="text-xs text-slate-300 mt-1">Toca para saludar 🎅</p>
           </div>
 
-          <div class="lg:col-span-6">
-            <div
-              id="ornament-card"
-              class="rounded-2xl bg-midnight/75 border border-gold/35 p-6 sm:p-8 min-h-[270px] flex flex-col justify-between transition-all duration-300"
-            >
-              <div>
-                <div class="flex items-center justify-between mb-4">
-                  <span id="ornament-badge" class="px-3 py-1 rounded-full bg-gold/15 text-gold text-xs font-semibold tracking-wider uppercase">
-                    ✨ Esfera #1 • Haz clic en el árbol
-                  </span>
-                  <span id="ornament-emoji" class="text-3xl">🎄</span>
-                </div>
-                <h4 id="ornament-title" class="font-display text-xl sm:text-2xl font-bold text-amber-100 mb-3">
-                  La Magia de Compartir
-                </h4>
-                <p id="ornament-text" class="text-slate-200 text-sm sm:text-base leading-relaxed">
-                  Toca cualquiera de las 6 esferas luminosas del árbol para encender un deseo especial de Navidad 2026 y Año Nuevo 2027.
-                </p>
-              </div>
-
-              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-                <span>Navidad 2026 • Luz y Esperanza</span>
-                <button
-                  id="btn-next-ornament"
-                  type="button"
-                  class="text-gold hover:text-amber-200 font-semibold flex items-center gap-1 transition"
-                >
-                  Siguiente esfera →
-                </button>
-              </div>
-            </div>
+          <!-- Minion 2: Stuart con Regalo y Banana -->
+          <div
+            data-minion="1"
+            class="minion-char-card rounded-2xl bg-nightBlue/80 border-2 border-minionYellow/35 p-5 text-center flex flex-col items-center justify-between"
+          >
+            <svg viewBox="0 0 180 210" class="w-36 h-40">
+              <!-- Cuernos de reno -->
+              <path d="M70,58 L62,32 M62,42 L52,36" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+              <path d="M110,58 L118,32 M118,42 L128,36" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+              <!-- Cuerpo -->
+              <rect x="52" y="55" width="76" height="112" rx="38" fill="#FFD928" />
+              <!-- Overol -->
+              <path d="M52,126 L128,126 L128,140 Q128,167 90,167 Q52,167 52,140 Z" fill="#1E4E8C" />
+              <rect x="68" y="112" width="44" height="22" fill="#1E4E8C" />
+              <line x1="54" y1="106" x2="71" y2="118" stroke="#1E4E8C" stroke-width="7" stroke-linecap="round" />
+              <line x1="126" y1="106" x2="109" y2="118" stroke="#1E4E8C" stroke-width="7" stroke-linecap="round" />
+              <!-- Un solo ojo -->
+              <rect x="50" y="79" width="80" height="9" fill="#1e293b" />
+              <circle cx="90" cy="84" r="19" fill="#ffffff" stroke="#94a3b8" stroke-width="5" />
+              <circle cx="90" cy="84" r="7" fill="#451a03" />
+              <circle cx="92" cy="81" r="2.5" fill="#ffffff" />
+              <!-- Nariz roja de reno -->
+              <circle cx="90" cy="100" r="5" fill="#ef4444" />
+              <!-- Sonrisa -->
+              <path d="M76,108 Q90,117 104,108" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" />
+              <!-- Botas -->
+              <rect x="68" y="166" width="15" height="14" rx="4" fill="#1e293b" />
+              <rect x="97" y="166" width="15" height="14" rx="4" fill="#1e293b" />
+            </svg>
+            <h4 class="font-fun text-lg font-bold text-minionYellow mt-2">Stuart Reno</h4>
+            <p class="text-xs text-slate-300 mt-1">Toca para escuchar 🦌</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- CAPÍTULO II: GALERÍA DE POSTALES NAVIDEÑAS -->
-    <section id="sec-galeria" class="max-w-6xl mx-auto px-4 py-10">
-      <div class="text-center mb-10">
-        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo II • Postales de Invierno</span>
-        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">Galería de Momentos Mágicos</h3>
-        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
-          Toca cualquier postal para ampliarla y leer su dedicatoria oculta al reverso.
-        </p>
-      </div>
-
-      <div id="polaroids-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7 px-2"></div>
-    </section>
-
-    <!-- CAPÍTULO III: ESTACIÓN DE CARTAS SELLADAS -->
-    <section id="sec-cartas" class="max-w-4xl mx-auto px-4 py-12">
-      <div class="text-center mb-8">
-        <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo III • Correspondencia Especial</span>
-        <h3 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">4 Cartas Selladas para Ti</h3>
-        <p class="text-slate-300 text-sm sm:text-base mt-2">
-          Elige un sobre, rompe el sello de lacre dorado y lee cada mensaje preparado con cariño.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 max-w-2xl mx-auto mb-8">
-        <button type="button" data-letter-tab="0" class="letter-tab active px-3 py-2.5 rounded-xl border border-gold bg-gold text-midnight font-bold text-xs sm:text-sm shadow transition">
-          ✉️ Carta 1<br /><span class="font-normal opacity-90">Feliz Navidad</span>
-        </button>
-        <button type="button" data-letter-tab="1" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
-          ✉️ Carta 2<br /><span class="font-normal opacity-80">Gracias 2026</span>
-        </button>
-        <button type="button" data-letter-tab="2" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
-          ✉️ Carta 3<br /><span class="font-normal opacity-80">Deseos 2027</span>
-        </button>
-        <button type="button" data-letter-tab="3" class="letter-tab px-3 py-2.5 rounded-xl border border-gold/30 bg-midnight/70 text-amber-100 hover:border-gold/70 font-semibold text-xs sm:text-sm transition">
-          🎟️ Carta 4<br /><span class="font-normal opacity-80">Sorpresa Final</span>
-        </button>
-      </div>
-
-      <div class="envelope-stage">
-        <div id="envelope-box" class="envelope-container envelope-open">
-          <div class="envelope-flap"></div>
-
-          <button id="btn-break-seal" type="button" title="Romper sello y abrir carta" class="wax-seal">
-            <span class="font-display font-bold text-crimsonDark text-xl">★</span>
-          </button>
-
-          <div id="letter-content-area" class="letter-paper">
-            <div class="flex items-center justify-between border-b border-amber-900/15 pb-3 mb-4">
-              <span id="letter-date" class="text-xs font-semibold uppercase tracking-widest text-amber-800">
-                Diciembre 2026 • Carta 1 de 4
-              </span>
-              <span id="letter-stamp" class="px-2.5 py-0.5 rounded bg-red-100 text-red-800 font-display text-xs font-bold border border-red-300">
-                POSTAL NAVIDEÑA
-              </span>
-            </div>
-
-            <h4 id="letter-heading" class="font-display text-xl sm:text-2xl font-bold text-crimsonDark mb-4">
-              ¡Feliz Navidad 2026!
-            </h4>
-
-            <div id="letter-body" class="space-y-3 text-slate-700 text-sm sm:text-base leading-relaxed"></div>
-
-            <div id="golden-voucher-box" class="hidden mt-5">
-              <div class="golden-ticket text-center">
-                <p class="text-[11px] uppercase tracking-[0.25em] font-bold opacity-80">Pase Oficial • Edición Limitada</p>
-                <h5 id="voucher-title-display" class="font-display text-xl sm:text-2xl font-extrabold mt-1">
-                  VALE POR UNA CENA O SALIDA ESPECIAL
-                </h5>
-                <p id="voucher-desc-display" class="text-xs sm:text-sm mt-1 font-medium">
-                  Canjeable en cualquier momento del 2027 por risas, buena compañía y un momento inolvidable.
-                </p>
-                <div class="mt-3 pt-2 border-t border-amber-950/20 flex items-center justify-between text-[11px] font-bold">
-                  <span>VÁLIDO: TODO EL 2027</span>
-                  <span>N.º 2026-2027-VIP</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-6 pt-4 border-t border-amber-900/15 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-              <div>
-                <p class="text-xs text-slate-500">Con todo mi cariño,</p>
-                <p id="letter-signature" class="font-script text-2xl sm:text-3xl text-crimsonDark font-bold">
-                  Quien siempre te desea lo mejor ✨
-                </p>
-              </div>
-
-              <div class="flex items-center gap-2 self-end">
-                <button id="btn-prev-letter" type="button" class="px-3.5 py-2 rounded-lg bg-amber-900/10 hover:bg-amber-900/20 text-amber-950 text-xs font-bold transition">
-                  ← Anterior
-                </button>
-                <button id="btn-next-letter" type="button" class="px-4 py-2 rounded-lg bg-crimson hover:bg-crimsonDark text-white text-xs font-bold shadow transition">
-                  Siguiente carta →
-                </button>
-              </div>
-            </div>
+          <!-- Minion 3: Bob con Osito y Bufanda -->
+          <div
+            data-minion="2"
+            class="minion-char-card rounded-2xl bg-nightBlue/80 border-2 border-minionYellow/35 p-5 text-center flex flex-col items-center justify-between"
+          >
+            <svg viewBox="0 0 180 210" class="w-36 h-40">
+              <!-- Cuerpo bajito -->
+              <rect x="50" y="68" width="80" height="100" rx="40" fill="#FFD928" />
+              <!-- Overol -->
+              <path d="M50,130 L130,130 L130,140 Q130,168 90,168 Q50,168 50,140 Z" fill="#1E4E8C" />
+              <rect x="68" y="118" width="44" height="20" fill="#1E4E8C" />
+              <!-- Bufanda navideña -->
+              <rect x="52" y="112" width="76" height="11" rx="5" fill="#dc2626" />
+              <rect x="104" y="118" width="12" height="26" rx="4" fill="#dc2626" />
+              <!-- Ojos bicolor -->
+              <rect x="49" y="88" width="82" height="8" fill="#1e293b" />
+              <circle cx="75" cy="92" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="4" />
+              <circle cx="105" cy="92" r="15" fill="#ffffff" stroke="#94a3b8" stroke-width="4" />
+              <circle cx="75" cy="92" r="6" fill="#16a34a" />
+              <circle cx="105" cy="92" r="6" fill="#78350f" />
+              <!-- Sonrisa alegre -->
+              <path d="M80,108 Q90,115 100,108" fill="#ef4444" stroke="#1e293b" stroke-width="2" />
+              <!-- Botas -->
+              <rect x="68" y="167" width="15" height="13" rx="4" fill="#1e293b" />
+              <rect x="97" y="167" width="15" height="13" rx="4" fill="#1e293b" />
+            </svg>
+            <h4 class="font-fun text-lg font-bold text-minionYellow mt-2">Bob Abrazos</h4>
+            <p class="text-xs text-slate-300 mt-1">Toca para sorpresa 🧸</p>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- CAPÍTULO IV: CARPETA / ÁLBUM DE RECUERDOS EN LA PÁGINA -->
-    <section id="sec-album" class="max-w-5xl mx-auto px-4 py-10">
-      <div class="glass-card rounded-3xl p-6 sm:p-10">
-        <div class="text-center mb-8">
-          <span class="text-xs uppercase tracking-widest text-gold font-semibold">Capítulo IV • Carpeta Guardada en la Página</span>
-          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">🗂️ Álbum de Recuerdos</h3>
-          <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-xl mx-auto">
-            Todo lo que agregues aquí (imagen + nota) se guarda en esta carpeta dentro de la página para que no se pierda al actualizar.
+        <!-- Cuadro de diálogo del Minion seleccionado -->
+        <div class="mt-6 rounded-2xl bg-nightBlue/90 border border-minionYellow/40 p-5 text-center">
+          <p id="minion-speech-title" class="font-fun text-lg text-minionYellow font-bold">
+            🍌 ¡Bello, Anyibel! ¡Para ti!
+          </p>
+          <p id="minion-speech-text" class="text-slate-200 text-sm sm:text-base mt-1.5 max-w-2xl mx-auto">
+            Toca cualquiera de los tres Minions de arriba para activar su voz navideña y leer lo que prepararon para ti.
           </p>
         </div>
+      </div>
+    </section>
 
-        <!-- Agregar recuerdo directo al álbum de la página -->
-        <div class="max-w-2xl mx-auto bg-midnight/75 border border-gold/25 rounded-2xl p-4 sm:p-5 mb-8 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-gold">➕ Guardar nuevo recuerdo en el álbum</div>
+    <!-- SECCIÓN 2: CARTAS DE HERMANDAD Y NAVIDAD -->
+    <section id="sec-cartas" class="max-w-4xl mx-auto px-4 py-8">
+      <div class="text-center mb-7">
+        <span class="text-xs uppercase tracking-widest text-minionYellow font-fun font-bold">Capítulo II • Mensajes de Hermano</span>
+        <h3 class="font-fun text-2xl sm:text-4xl font-bold text-white mt-1">3 Cartas Especiales para Anyibel</h3>
+        <p class="text-slate-300 text-sm mt-1">Cambia de pestaña para leer cada carta y descubrir tu vale dorado.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 max-w-xl mx-auto mb-6 font-fun">
+        <button type="button" data-letter="0" class="letter-btn active px-3 py-2.5 rounded-xl bg-minionYellow text-nightBlue font-bold text-xs sm:text-sm shadow transition">
+          ✉️ Carta 1<br /><span class="font-normal">Hermanita</span>
+        </button>
+        <button type="button" data-letter="1" class="letter-btn px-3 py-2.5 rounded-xl bg-nightBlue/80 border border-minionYellow/35 text-yellow-100 font-semibold text-xs sm:text-sm transition">
+          🎄 Carta 2<br /><span class="font-normal">Navidad 2026</span>
+        </button>
+        <button type="button" data-letter="2" class="letter-btn px-3 py-2.5 rounded-xl bg-nightBlue/80 border border-minionYellow/35 text-yellow-100 font-semibold text-xs sm:text-sm transition">
+          🎟️ Carta 3<br /><span class="font-normal">Vale Minion</span>
+        </button>
+      </div>
+
+      <div id="envelope-box" class="envelope-container envelope-open">
+        <div class="envelope-flap"></div>
+        <div class="letter-paper">
+          <div class="flex items-center justify-between border-b border-amber-400/40 pb-2.5 mb-3">
+            <span id="letter-tag" class="text-xs font-fun font-bold uppercase text-denimBlue">Carta 1 de 3 • Lazos que se eligen</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-minionYellow text-nightBlue font-fun text-xs font-bold">PARA ANYIBEL</span>
+          </div>
+
+          <h4 id="letter-title" class="font-fun text-xl sm:text-2xl font-bold text-denimDark mb-3">
+            Mi Hermanita de Corazón 💛
+          </h4>
+
+          <div id="letter-paragraphs" class="space-y-2.5 text-slate-700 text-sm sm:text-base leading-relaxed"></div>
+
+          <!-- Vale dorado en la carta 3 -->
+          <div id="minion-voucher" class="hidden mt-4">
+            <div class="golden-ticket text-center">
+              <p class="text-[11px] font-fun uppercase tracking-widest text-denimDark font-bold">Pase Oficial Minion • Edición Hermana</p>
+              <h5 class="font-fun text-xl sm:text-2xl font-bold text-nightBlue mt-1">
+                🍌 VALE POR UN DÍA GENIAL DE HERMANOS 🍌
+              </h5>
+              <p class="text-xs sm:text-sm text-slate-800 mt-1 font-medium">
+                Válido por chucherías, risas, fotos y pasar un rato súper fino en este cierre de 2026 o arrancando el 2027.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-amber-400/40 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-500">Con mucho cariño,</p>
+              <p class="font-script text-2xl sm:text-3xl text-denimBlue font-bold">Tu hermano que siempre te apoya ✨</p>
+            </div>
+            <button id="btn-next-letter" type="button" class="px-4 py-2 rounded-xl bg-denimBlue hover:bg-denimDark text-white font-fun text-xs font-bold shadow transition">
+              Siguiente carta →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: MINI-JUEGO ATRAPA BANANAS NAVIDEÑAS -->
+    <section id="sec-juego" class="max-w-4xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+        <span class="text-xs uppercase tracking-widest text-minionYellow font-fun font-bold">Capítulo III • Diversión Interactiva</span>
+        <h3 class="font-fun text-2xl sm:text-3xl font-bold text-white mt-1">🍌 Atrapa las Bananas Navideñas</h3>
+        <p class="text-slate-300 text-sm mt-1">Toca las bananas antes de que caigan para sumar puntos y desbloquear celebración.</p>
+
+        <div class="mt-4 flex items-center justify-center gap-4 font-fun">
+          <div class="px-4 py-2 rounded-xl bg-nightBlue border border-minionYellow/40">
+            Puntos: <span id="banana-score" class="text-minionYellow font-bold text-lg">0</span>
+          </div>
+          <button
+            id="btn-start-game"
+            type="button"
+            class="px-5 py-2.5 rounded-xl bg-minionYellow hover:bg-yellow-300 text-nightBlue font-bold text-sm shadow transition active:scale-95"
+          >
+            ▶️ ¡Lanzar Bananas!
+          </button>
+        </div>
+
+        <div
+          id="banana-arena"
+          class="relative mt-5 h-64 w-full rounded-2xl bg-nightBlue/85 border-2 border-dashed border-minionYellow/35 overflow-hidden flex items-center justify-center"
+        >
+          <p id="arena-hint" class="text-slate-400 text-sm px-4">
+            Presiona <strong>"¡Lanzar Bananas!"</strong> y tócalas rápido cuando aparezcan 🍌🎄
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: ÁLBUM DE RECUERDOS DE ANYIBEL -->
+    <section id="sec-album" class="max-w-5xl mx-auto px-4 py-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-9">
+        <div class="text-center mb-7">
+          <span class="text-xs uppercase tracking-widest text-minionYellow font-fun font-bold">Capítulo IV • Carpeta Especial</span>
+          <h3 class="font-fun text-2xl sm:text-3xl font-bold text-white mt-1">📸 Álbum de Recuerdos de Anyibel</h3>
+          <p class="text-slate-300 text-sm mt-1">Puedes guardar aquí fotos y notas bonitas; quedan guardadas en esta página.</p>
+        </div>
+
+        <div class="max-w-2xl mx-auto bg-nightBlue/80 border border-minionYellow/30 rounded-2xl p-4 mb-7 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input
-              id="album-title-input"
+              id="album-title"
               type="text"
-              maxlength="45"
-              placeholder="Título del recuerdo (Ej: Noche de risas)"
-              class="px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
+              maxlength="40"
+              placeholder="Título del recuerdo..."
+              class="px-3.5 py-2.5 rounded-xl bg-nightBlue border border-white/15 text-white text-sm focus:outline-none focus:border-minionYellow"
             />
             <input
-              id="album-img-input"
-              type="text"
-              placeholder="URL de imagen (opcional)"
-              class="px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
-            />
-          </div>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
-            <input
-              id="album-file-input"
+              id="album-file"
               type="file"
               accept="image/*"
-              class="text-xs text-slate-300"
+              class="text-xs text-slate-300 self-center"
             />
-            <button
-              id="btn-add-album-item"
-              type="button"
-              class="px-5 py-2.5 rounded-xl bg-gold text-midnight font-bold text-sm shadow hover:brightness-110 transition active:scale-95 whitespace-nowrap"
-            >
-              Guardar en el Álbum
-            </button>
           </div>
-          <textarea
-            id="album-note-input"
-            rows="2"
-            maxlength="180"
-            placeholder="Escribe aquí qué significa este recuerdo..."
-            class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-white/15 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
-          ></textarea>
-        </div>
-
-        <!-- Carpetas / tarjetas guardadas en la página -->
-        <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-      </div>
-    </section>
-
-    <!-- CAPÍTULO V: CIELO DE LOS DESEOS 2026 -> 2027 -->
-    <section id="sec-2027" class="max-w-4xl mx-auto px-4 pt-8 pb-12">
-      <div
-        id="sky-stage"
-        class="relative overflow-hidden rounded-3xl border border-gold/40 bg-gradient-to-b from-[#040d14] via-[#0a1f29] to-[#122e36] p-6 sm:p-12 text-center shadow-[0_25px_70px_rgba(0,0,0,0.75)] min-h-[450px] flex flex-col justify-between"
-      >
-        <div>
-          <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/30 text-gold text-xs font-semibold uppercase tracking-widest mb-3">
-            Capítulo V • Gran Final 2026 → 2027
-          </span>
-          <h3 class="font-display text-2xl sm:text-4xl font-bold text-white">
-            Lanza tu Deseo al Cielo del <span class="text-gold">2027</span>
-          </h3>
-          <p class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto mt-2">
-            Escribe un sueño, meta o deseo para este nuevo año, enciende un farolillo luminoso y celebra con fuegos artificiales.
-          </p>
-        </div>
-
-        <div class="relative z-20 max-w-md mx-auto w-full my-8">
           <div class="flex flex-col sm:flex-row gap-2.5">
             <input
-              id="wish-input"
+              id="album-note"
               type="text"
-              maxlength="48"
-              placeholder="Ej: Salud, viajes y mucha alegría en 2027..."
-              class="flex-1 px-4 py-3.5 rounded-xl bg-midnight/90 border border-gold/40 text-white placeholder-slate-400 text-sm focus:outline-none focus:border-gold"
+              maxlength="120"
+              placeholder="Escribe una nota corta para este recuerdo..."
+              class="flex-1 px-3.5 py-2.5 rounded-xl bg-nightBlue border border-white/15 text-white text-sm focus:outline-none focus:border-minionYellow"
             />
             <button
-              id="btn-launch-lantern"
+              id="btn-save-memory"
               type="button"
-              class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-gold text-midnight font-bold text-sm shadow-lg hover:brightness-110 transition active:scale-95 whitespace-nowrap"
+              class="px-5 py-2.5 rounded-xl bg-minionYellow text-nightBlue font-fun font-bold text-sm shadow hover:bg-yellow-300 transition active:scale-95"
             >
-              🏮 Elevar Deseo
+              Guardar 💛
             </button>
           </div>
-
-          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
-            <button type="button" class="quick-wish text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-gold/25 text-amber-100 transition">✨ Mucha salud y paz</button>
-            <button type="button" class="quick-wish text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-gold/25 text-amber-100 transition">🚀 Cumplir mis metas</button>
-            <button type="button" class="quick-wish text-xs px-3 py-1 rounded-full bg-white/10 hover:bg-gold/25 text-amber-100 transition">❤️ Momentos inolvidables</button>
-          </div>
         </div>
 
-        <div class="relative z-20 pt-4 border-t border-white/10 flex flex-col items-center">
-          <button
-            id="btn-fireworks"
-            type="button"
-            class="px-7 py-3.5 rounded-full bg-crimson hover:bg-red-600 border border-gold/50 text-white font-display font-bold text-sm sm:text-base tracking-wide shadow-[0_0_25px_rgba(220,38,38,0.6)] transition hover:scale-105 active:scale-95"
-          >
-            🎆 ¡Brindar por el 2027! (Fuegos Artificiales)
-          </button>
-          <p id="lantern-count-msg" class="text-xs text-goldLight/80 mt-3">
-            Toca cualquier parte del cielo o el botón para iluminar la noche.
-          </p>
-        </div>
+        <div id="album-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <footer id="page-footer" class="text-center text-xs text-slate-400 px-4 pt-4 select-none">
-      Hecho con magia navideña para celebrar el cierre del <strong class="text-gold">2026</strong> y el inicio del <strong class="text-gold">2027</strong> ✨
+    <footer class="text-center text-xs text-slate-300 px-4 pt-6">
+      Hecho con muchísimo cariño para <strong class="text-minionYellow">Anyibel</strong> • Navidad 2026 & Año Nuevo 2027 🍌🎄
     </footer>
   </main>
-
-  <!-- MODAL: VISTA AMPLIADA DE POSTAL POLAROID -->
-  <div id="polaroid-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-parchment text-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl border-2 border-gold relative animate-[fadeInUp_0.3s_ease]">
-      <button id="close-polaroid-modal" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold flex items-center justify-center">
-        ✕
-      </button>
-      <div id="modal-polaroid-img-wrap" class="aspect-[4/3] rounded-xl overflow-hidden bg-slate-900 mb-4"></div>
-      <h4 id="modal-polaroid-title" class="font-script text-3xl text-crimsonDark font-bold text-center"></h4>
-      <p id="modal-polaroid-desc" class="text-slate-700 text-sm sm:text-base text-center mt-2 leading-relaxed"></p>
-    </div>
-  </div>
-
-  <!-- MODAL ORDENADO: SEPARADO EN [1. GUARDADO EN LA PÁGINA] Y [2. ENVIAR A WHATSAPP] -->
-  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="glass-card rounded-2xl max-w-xl w-full p-6 text-white relative my-8">
-      <button id="close-customize-modal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center">
-        ✕
-      </button>
-
-      <h4 class="font-display text-xl font-bold text-gold mb-1">✏️ Personalizar y Enviar</h4>
-      <p class="text-xs text-slate-300 mb-5">
-        Todo está separado en dos partes para que nunca te confundas: <strong>lo que queda guardado en la página</strong> y <strong>lo que se manda directo a WhatsApp</strong>.
-      </p>
-
-      <div class="space-y-5 text-sm max-h-[75vh] overflow-y-auto pr-1">
-
-        <!-- BLOQUE 1: SOLO PARA GUARDAR EN LA PÁGINA -->
-        <div class="p-4 rounded-2xl bg-midnight/80 border border-gold/30 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-gold">
-              🗂️ 1. Guardado en la Página (No se pierde al actualizar)
-            </span>
-          </div>
-
-          <form id="page-config-form" class="space-y-3">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs text-amber-200 mb-1">Destinatario (Para quién es):</label>
-                <input id="input-recipient" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label class="block text-xs text-amber-200 mb-1">Firma (De parte de):</label>
-                <input id="input-sender" type="text" maxlength="38" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs text-amber-200 mb-1">Título del Vale (Carta 4):</label>
-                <input id="input-voucher" type="text" maxlength="55" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
-              </div>
-              <div>
-                <label class="block text-xs text-amber-200 mb-1">Descripción del Vale:</label>
-                <input id="input-voucher-desc" type="text" maxlength="110" class="w-full px-3 py-2 rounded-xl bg-midnight border border-white/15 text-white focus:outline-none focus:border-gold" />
-              </div>
-            </div>
-
-            <div class="pt-1">
-              <label class="block text-xs text-amber-200 mb-1">Foto principal del Álbum de Recuerdos (se guarda en la página):</label>
-              <div class="flex flex-col sm:flex-row gap-2">
-                <input id="input-album-featured-img" type="text" placeholder="Pega URL de foto o sube abajo" class="flex-1 px-3 py-2 rounded-xl bg-midnight border border-white/15 text-xs text-white focus:outline-none focus:border-gold" />
-                <input id="input-album-featured-file" type="file" accept="image/*" class="text-xs text-slate-300" />
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between pt-2">
-              <button type="button" id="btn-reset-defaults" class="px-3 py-1.5 rounded-xl bg-red-950/70 hover:bg-red-900 text-red-200 text-xs font-semibold">
-                Restaurar base
-              </button>
-              <button type="submit" class="px-4 py-2 rounded-xl bg-gold text-midnight font-bold text-xs shadow hover:brightness-110">
-                💾 Guardar en la Página
-              </button>
-            </div>
-            <p id="saved-page-feedback" class="text-xs text-emerald-400 hidden">✅ Cambios guardados en la página.</p>
-          </form>
-        </div>
-
-        <!-- BLOQUE 2: EXCLUSIVO PARA ENVIAR DIRECTO A WHATSAPP -->
-        <div class="p-4 rounded-2xl bg-emerald-950/35 border border-emerald-400/35 space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">
-            📲 2. Enviar Directo a WhatsApp (Al hundir el botón sale directo)
-          </div>
-
-          <div>
-            <label class="block text-xs text-emerald-100 mb-1">Número de WhatsApp destino (opcional, con código país):</label>
-            <input id="input-wa-phone" type="text" maxlength="20" placeholder="Ej: 584121234567 (déjalo vacío para elegir contacto en WhatsApp)" class="w-full px-3 py-2 rounded-xl bg-midnight border border-emerald-400/25 text-xs text-white focus:outline-none focus:border-emerald-400" />
-          </div>
-
-          <div>
-            <label class="block text-xs text-emerald-100 mb-1">Mensaje que irá a WhatsApp junto al enlace:</label>
-            <textarea id="input-wa-message" rows="2" class="w-full px-3 py-2 rounded-xl bg-midnight border border-emerald-400/25 text-xs text-white focus:outline-none focus:border-emerald-400"></textarea>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <button type="button" id="btn-copy-only-link" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold">
-              Copiar enlace
-            </button>
-            <button type="button" id="btn-direct-whatsapp" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition active:scale-95">
-              🚀 Enviar directo a WhatsApp
-            </button>
-          </div>
-          <p id="wa-feedback" class="text-xs text-emerald-300 hidden">✅ Enlace copiado.</p>
-        </div>
-
-      </div>
-    </div>
-  </div>
 
   <script>
     (function () {
       'use strict';
 
-      const PAGE_STORAGE_KEY = 'liroy_navidad_page_v4';
-      const ALBUM_STORAGE_KEY = 'liroy_navidad_album_v4';
+      const STORAGE_KEY = 'anyibel_minion_navidad_v1';
+      let soundEnabled = false;
+      let audioCtx = null;
+      let musicInterval = null;
+      let currentLetter = 0;
+      let bananaScore = 0;
+      let gameTimer = null;
 
-      const defaultPolaroids = [
-        {
-          title: 'Luces de Nochebuena',
-          img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
-          desc: 'Así como estas luces brillan en medio de la noche de diciembre, deseo que tu vida brille con luz propia durante todo el 2027.',
-        },
-        {
-          title: 'Detalles del Corazón',
-          img: 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
-          desc: 'Los mejores obsequios no se miden por su tamaño, sino por el tiempo, el pensamiento y el cariño con el que fueron preparados para ti.',
-        },
-        {
-          title: 'Calidez en Invierno',
-          img: 'https://images.unsplash.com/photo-1482517967863-00e15c9b44be?auto=format&fit=crop&w=800&q=80',
-          desc: 'Aunque afuera haga frío, siempre habrá un refugio cálido en los buenos recuerdos y en las personas que te aprecian de verdad.',
-        },
-        {
-          title: 'Brindis por el 2027',
-          img: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=800&q=80',
-          desc: '¡Salud por lo vivido en 2026 y por las 365 nuevas páginas en blanco que están a punto de comenzar en el 2027!',
-        },
-      ];
-
-      const state = {
-        recipient: 'Alguien Muy Especial',
-        sender: 'Quien siempre te desea lo mejor ✨',
-        voucherTitle: 'VALE POR UNA CENA O SALIDA ESPECIAL',
-        voucherDesc: 'Canjeable en cualquier momento del 2027 por risas, buena compañía y un momento inolvidable.',
-        polaroids: JSON.parse(JSON.stringify(defaultPolaroids)),
-        albumItems: [
-          {
-            title: 'Recuerdo Especial 2026',
-            note: 'Un momento bonito para guardar en esta carpeta y llevar con alegría hacia el 2027.',
-            img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
-            date: 'Dic 2026',
-          },
-        ],
-        waPhone: '',
-        waMessage: '🎁 Te preparé este regalo interactivo de Navidad 2026 y Año Nuevo 2027. Ábrelo aquí:',
-        currentLetter: 0,
-        discoveredOrnaments: new Set(),
-        lanternsLaunched: 0,
-        musicPlaying: false,
-        clientViewMode: false,
-      };
-
-      function encodeSharePayload() {
-        const compact = {
-          r: state.recipient,
-          s: state.sender,
-          vt: state.voucherTitle,
-          vd: state.voucherDesc,
-          wp: state.waPhone,
-          wm: state.waMessage,
-        };
-        return btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
+      /* AUDIO WEB SINTETIZADO (SONIDOS MINION + VILLANCICO) */
+      function initAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       }
 
-      function decodeSharePayload(encoded) {
+      function playTone(freq, duration = 0.25, type = 'sine', vol = 0.08, slideTo = null) {
+        if (!soundEnabled || !audioCtx) return;
         try {
-          const data = JSON.parse(decodeURIComponent(escape(atob(encoded))));
-          if (data.r) state.recipient = data.r;
-          if (data.s) state.sender = data.s;
-          if (data.vt) state.voucherTitle = data.vt;
-          if (data.vd) state.voucherDesc = data.vd;
-          if (typeof data.wp === 'string') state.waPhone = data.wp;
-          if (typeof data.wm === 'string' && data.wm) state.waMessage = data.wm;
-          return true;
-        } catch (_) {
-          return false;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.03);
+        } catch (_) {}
+      }
+
+      function playMinionBelloSound() {
+        initAudio();
+        if (!soundEnabled) return;
+        playTone(580, 0.14, 'triangle', 0.11, 760);
+        setTimeout(() => playTone(820, 0.22, 'triangle', 0.11, 660), 130);
+        setTimeout(() => playTone(980, 0.18, 'sine', 0.09, 1180), 320);
+      }
+
+      function playBananaPopSound() {
+        if (!soundEnabled) return;
+        playTone(660, 0.12, 'sine', 0.1, 1050);
+      }
+
+      const jingleNotes = [
+        659.25, 659.25, 659.25,
+        659.25, 659.25, 659.25,
+        659.25, 783.99, 523.25, 587.33, 659.25,
+        698.46, 698.46, 698.46, 698.46,
+        698.46, 659.25, 659.25, 659.25,
+        659.25, 587.33, 587.33, 659.25, 587.33, 783.99
+      ];
+      let noteStep = 0;
+
+      function toggleSound(forceOn = false) {
+        initAudio();
+        soundEnabled = forceOn ? true : !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-label').textContent = soundEnabled ? 'Sonando' : 'Sonido';
+
+        if (soundEnabled) {
+          if (musicInterval) clearInterval(musicInterval);
+          musicInterval = setInterval(() => {
+            if (!soundEnabled) return;
+            playTone(jingleNotes[noteStep % jingleNotes.length], 0.28, 'sine', 0.05);
+            noteStep++;
+          }, 460);
+        } else if (musicInterval) {
+          clearInterval(musicInterval);
+          musicInterval = null;
         }
       }
 
-      function loadPageStorage() {
-        const savedAlbum = localStorage.getItem(ALBUM_STORAGE_KEY);
-        if (savedAlbum) {
-          try {
-            const parsedAlbum = JSON.parse(savedAlbum);
-            if (Array.isArray(parsedAlbum) && parsedAlbum.length > 0) {
-              state.albumItems = parsedAlbum;
-            }
-          } catch (_) {}
+      document.getElementById('btn-sound-toggle').addEventListener('click', () => toggleSound());
+      document.getElementById('btn-bello').addEventListener('click', () => {
+        if (!soundEnabled) toggleSound(true);
+        playMinionBelloSound();
+        spawnConfetti(window.innerWidth * 0.85, 80, 32);
+      });
+
+      /* CANVAS DE NIEVE Y CONFETI MINION */
+      const canvas = document.getElementById('magic-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = (canvas.width = window.innerWidth);
+      let H = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 75 }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 2.8 + 1.2,
+        vy: Math.random() * 0.9 + 0.35,
+        vx: Math.random() * 0.5 - 0.25,
+      }));
+
+      const particles = [];
+
+      function spawnConfetti(x, y, count = 40) {
+        const colors = ['#FFD928', '#38bdf8', '#ef4444', '#ffffff', '#4ade80'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+          const speed = Math.random() * 5 + 2;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            r: Math.random() * 3.2 + 1.8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            life: 1,
+          });
+        }
+      }
+
+      function renderCanvas() {
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.y * 0.015) * 0.3;
+          if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        const hash = window.location.hash || '';
-        if (hash.startsWith('#regalo=')) {
-          if (decodeSharePayload(hash.slice('#regalo='.length))) {
-            state.clientViewMode = true;
-            return;
-          }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08;
+          p.life -= 0.018;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
         }
-
-        const rawPage = localStorage.getItem(PAGE_STORAGE_KEY);
-        if (rawPage) {
-          try {
-            const saved = JSON.parse(rawPage);
-            if (saved.recipient) state.recipient = saved.recipient;
-            if (saved.sender) state.sender = saved.sender;
-            if (saved.voucherTitle) state.voucherTitle = saved.voucherTitle;
-            if (saved.voucherDesc) state.voucherDesc = saved.voucherDesc;
-            if (typeof saved.waPhone === 'string') state.waPhone = saved.waPhone;
-            if (typeof saved.waMessage === 'string' && saved.waMessage) state.waMessage = saved.waMessage;
-          } catch (_) {}
-        }
+        requestAnimationFrame(renderCanvas);
       }
 
-      function savePageStorage() {
-        localStorage.setItem(PAGE_STORAGE_KEY, JSON.stringify({
-          recipient: state.recipient,
-          sender: state.sender,
-          voucherTitle: state.voucherTitle,
-          voucherDesc: state.voucherDesc,
-          waPhone: state.waPhone,
-          waMessage: state.waMessage,
-        }));
+      /* APERTURA DEL REGALO */
+      let opened = false;
+      function openGift() {
+        if (opened) return;
+        opened = true;
+        toggleSound(true);
+        playMinionBelloSound();
+        const box = document.getElementById('gift-box');
+        box.classList.add('gift-opened');
+        const rect = box.getBoundingClientRect();
+        spawnConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2, 70);
+
+        setTimeout(() => {
+          document.getElementById('stage-intro').classList.add('hidden');
+          document.getElementById('main-experience').classList.remove('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 900);
       }
 
-      function saveAlbumStorage() {
-        localStorage.setItem(ALBUM_STORAGE_KEY, JSON.stringify(state.albumItems));
-      }
-
-      function buildShareUrl() {
-        const base = window.location.href.split('#')[0];
-        return `${base}#regalo=${encodeSharePayload()}`;
-      }
+      document.getElementById('gift-box').addEventListener('click', openGift);
+      document.getElementById('btn-open-gift').addEventListener('click', openGift);
 
       /* CONTADOR 2027 */
       function updateCountdown() {
@@ -1162,593 +956,204 @@
         document.getElementById('cd-secs').textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
       }
 
-      const ornamentsData = [
-        { title: 'La Magia de Compartir', emoji: '🎄', text: 'Que esta Navidad 2026 ilumine cada rincón de tu hogar con risas sinceras, abrazos que reconfortan el alma y esa paz bonita que solo llega cuando estamos rodeados de cariño.' },
-        { title: 'Estrella de Nuevos Sueños', emoji: '⭐', text: 'Cada año que termina deja aprendizajes valiosos. Que la estrella de esta Navidad te guíe hacia proyectos emocionantes y metas cumplidas en el 2027.' },
-        { title: 'Salud y Bienestar', emoji: '🕊️', text: 'El mejor regalo de todos no cabe debajo del árbol: es tener salud, tranquilidad mental y energía para disfrutar cada amanecer del nuevo año.' },
-        { title: 'Aventuras por Descubrir', emoji: '🧭', text: 'Que el 2027 te traiga caminos nuevos, lugares hermosos por conocer y motivos de sobra para celebrar la vida en grande.' },
-        { title: 'Amor y Gratitud', emoji: '❤️', text: 'Gracias por ser parte de este 2026. Tu presencia, tu apoyo y tu forma de ser hacen que el mundo sea un lugar mucho más luminoso.' },
-        { title: 'Prosperidad y Abundancia', emoji: '✨', text: 'Que nunca falten las oportunidades, los éxitos merecidos y la alegría de ver florecer todo aquello por lo que tanto trabajas.' },
+      /* INTERACCIÓN MINIONS */
+      const minionMessages = [
+        {
+          title: '🎅 Kevin dice: "¡Bello, Anyibel! ¡Feliz Navidad!"',
+          text: 'Que esta Navidad 2026 esté llena de alegría, salud y momentos súper bonitos junto a quienes más quieres.',
+        },
+        {
+          title: '🦌 Stuart dice: "¡Para ti un 2027 lleno de risas!"',
+          text: 'El equipo entero te desea un año nuevo lleno de metas cumplidas, buena vibra y muchas razones para sonreír.',
+        },
+        {
+          title: '🧸 Bob dice: "¡Hermanita favorita!"',
+          text: 'Aunque no seamos hermanos de sangre, elegimos serlo de corazón, y este detalle es para recordarte lo especial que eres.',
+        },
       ];
 
-      function getLettersData() {
-        return [
-          {
-            date: '24 - 25 Diciembre 2026 • Carta 1 de 4',
-            stamp: 'FELIZ NAVIDAD',
-            heading: `¡Feliz Navidad 2026, ${state.recipient}!`,
-            paragraphs: [
-              'Hoy quiero detener el reloj un instante para desearte una Navidad verdaderamente mágica. Que la calidez de estas fechas abrace tu corazón y llene tus días de serenidad y alegría.',
-              'Más allá de las luces y los adornos, lo más hermoso de diciembre es recordar a las personas que hacen especial nuestro camino, y tú eres una de ellas.',
-              'Disfruta cada momento, cada canción y cada sonrisa en esta Nochebuena.',
-            ],
-            hasVoucher: false,
-          },
-          {
-            date: 'Balance del Año • Carta 2 de 4',
-            stamp: 'GRACIAS 2026',
-            heading: 'Lo Mejor de Este 2026',
-            paragraphs: [
-              'Este 2026 tuvo días intensos, retos inesperados y también instantes maravillosos que merecen ser celebrados.',
-              'Quiero agradecerte por tu autenticidad, por cada conversación, por tu fuerza y por seguir adelante incluso cuando los días parecían cuesta arriba.',
-              'Cierras este capítulo dejando huella positiva, y eso es motivo suficiente para sentir orgullo.',
-            ],
-            hasVoucher: false,
-          },
-          {
-            date: '31 Diciembre 2026 → 1 Enero 2027 • Carta 3 de 4',
-            stamp: 'AÑO NUEVO 2027',
-            heading: 'Mis Deseos para Ti en el 2027',
-            paragraphs: [
-              'Cuando el reloj marque la medianoche y demos la bienvenida al 2027, deseo que se abran para ti puertas llenas de bienestar, claridad y entusiasmo.',
-              'Que el 2027 te regale salud inquebrantable, sueños cumplidos, viajes inolvidables y la certeza de que lo mejor siempre está por venir.',
-              '¡Que sea un año extraordinario en cada aspecto de tu vida!',
-            ],
-            hasVoucher: false,
-          },
-          {
-            date: 'Regalo Especial • Carta 4 de 4',
-            stamp: 'SORPRESA VIP',
-            heading: 'Un Pequeño Obsequio para el 2027',
-            paragraphs: [
-              'Porque una felicitación tan especial merecía un detalle tangible, aquí tienes tu pase dorado oficial para estrenar este nuevo año:',
-            ],
-            hasVoucher: true,
-          },
-        ];
-      }
+      document.querySelectorAll('.minion-char-card').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          const idx = Number(card.getAttribute('data-minion'));
+          document.getElementById('minion-speech-title').textContent = minionMessages[idx].title;
+          document.getElementById('minion-speech-text').textContent = minionMessages[idx].text;
+          playMinionBelloSound();
+          spawnConfetti(e.clientX || W / 2, e.clientY || H / 2, 28);
+        });
+      });
 
-      /* AUDIO */
-      let audioCtx = null;
-      let melodyTimer = null;
-      const musicBoxNotes = [
-        { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.22 }, { f: 392.00, d: 0.35 }, { f: 329.63, d: 0.75 },
-        { f: 392.00, d: 0.45 }, { f: 440.00, d: 0.22 }, { f: 392.00, d: 0.35 }, { f: 329.63, d: 0.75 },
-        { f: 587.33, d: 0.55 }, { f: 587.33, d: 0.35 }, { f: 493.88, d: 0.75 },
-        { f: 523.25, d: 0.55 }, { f: 523.25, d: 0.35 }, { f: 392.00, d: 0.85 },
+      /* CARTAS */
+      const letters = [
+        {
+          tag: 'Carta 1 de 3 • Lazos que se eligen',
+          title: 'Para Mi Hermanita Anyibel 💛',
+          paragraphs: [
+            'Hay personas que llegan a nuestra vida y se ganan un lugar tan genuino que se vuelven familia por elección propia. Tú eres mi hermanita porque así lo decidimos y porque tu cariño siempre suma.',
+            'Quise hacerte este detalle diferente, con temática Minion y espíritu navideño, para sacarte una sonrisa grande hoy.',
+          ],
+          voucher: false,
+        },
+        {
+          tag: 'Carta 2 de 3 • Navidad 2026 & Año Nuevo 2027',
+          title: 'Mis Mejores Deseos para Ti 🎄',
+          paragraphs: [
+            'Deseo que cierres este 2026 con mucha paz y que el 2027 venga cargado de bendiciones, proyectos bonitos y sueños cumplidos.',
+            'Pase lo que pase, recuerda que siempre cuentas con tu hermano para apoyarte y celebrar tus logros.',
+          ],
+          voucher: false,
+        },
+        {
+          tag: 'Carta 3 de 3 • Sorpresa Especial',
+          title: '¡Tu Pase Dorado de Hermana! 🎟️',
+          paragraphs: [
+            'Porque una hermanita genial merece un detalle a su altura, aquí tienes tu vale oficial para estrenar juntos:',
+          ],
+          voucher: true,
+        },
       ];
-      let noteIdx = 0;
 
-      function initAudio() {
-        if (!audioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) audioCtx = new AudioContextClass();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      function renderLetter(idx) {
+        currentLetter = idx;
+        const data = letters[idx];
+        document.querySelectorAll('.letter-btn').forEach((btn, i) => {
+          if (i === idx) {
+            btn.className = 'letter-btn active px-3 py-2.5 rounded-xl bg-minionYellow text-nightBlue font-bold text-xs sm:text-sm shadow transition';
+          } else {
+            btn.className = 'letter-btn px-3 py-2.5 rounded-xl bg-nightBlue/80 border border-minionYellow/35 text-yellow-100 font-semibold text-xs sm:text-sm transition';
+          }
+        });
+        document.getElementById('letter-tag').textContent = data.tag;
+        document.getElementById('letter-title').textContent = data.title;
+        document.getElementById('letter-paragraphs').innerHTML = data.paragraphs.map((p) => `<p>${p}</p>`).join('');
+        document.getElementById('minion-voucher').classList.toggle('hidden', !data.voucher);
+        playBananaPopSound();
       }
 
-      function playChimeTone(freq, duration = 0.5, volume = 0.08) {
-        if (!audioCtx || !state.musicPlaying) return;
+      document.querySelectorAll('.letter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => renderLetter(Number(btn.getAttribute('data-letter'))));
+      });
+      document.getElementById('btn-next-letter').addEventListener('click', () => {
+        renderLetter((currentLetter + 1) % letters.length);
+      });
+
+      /* MINI-JUEGO BANANAS */
+      const arena = document.getElementById('banana-arena');
+      const scoreEl = document.getElementById('banana-score');
+
+      function spawnBanana() {
+        const b = document.createElement('div');
+        b.className = 'falling-banana';
+        b.textContent = Math.random() > 0.25 ? '🍌' : '🎄';
+        b.style.left = `${Math.floor(Math.random() * 82) + 6}%`;
+        b.addEventListener('click', (e) => {
+          e.stopPropagation();
+          bananaScore += 10;
+          scoreEl.textContent = bananaScore;
+          playBananaPopSound();
+          spawnConfetti(e.clientX, e.clientY, 18);
+          b.remove();
+        });
+        arena.appendChild(b);
+        setTimeout(() => b.remove(), 3450);
+      }
+
+      document.getElementById('btn-start-game').addEventListener('click', () => {
+        document.getElementById('arena-hint').classList.add('hidden');
+        if (gameTimer) clearInterval(gameTimer);
+        let rounds = 0;
+        spawnBanana();
+        gameTimer = setInterval(() => {
+          spawnBanana();
+          rounds++;
+          if (rounds >= 14) {
+            clearInterval(gameTimer);
+            gameTimer = null;
+          }
+        }, 650);
+      });
+
+      /* ÁLBUM DE RECUERDOS */
+      let memories = [
+        {
+          title: 'Hermanos por Elección 💛',
+          note: 'Un recuerdo especial de Navidad 2026 para Anyibel.',
+          img: 'https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80',
+        },
+      ];
+
+      function loadMemories() {
         try {
-          const now = audioCtx.currentTime;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.0001, now);
-          gain.gain.exponentialRampToValueAtTime(volume, now + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + duration + 0.65);
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (Array.isArray(saved) && saved.length > 0) memories = saved;
         } catch (_) {}
       }
 
-      function playSparkleSfx() {
-        if (!audioCtx || !state.musicPlaying) return;
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-          setTimeout(() => playChimeTone(freq, 0.35, 0.06), idx * 65);
-        });
+      function saveMemories() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(memories));
       }
 
-      function startMusicLoop() {
-        initAudio();
-        state.musicPlaying = true;
-        updateMusicUI();
-        if (melodyTimer) clearInterval(melodyTimer);
-        const playStep = () => {
-          if (!state.musicPlaying) return;
-          const n = musicBoxNotes[noteIdx % musicBoxNotes.length];
-          playChimeTone(n.f, n.d, 0.065);
-          noteIdx++;
-        };
-        playStep();
-        melodyTimer = setInterval(playStep, 680);
-      }
-
-      function stopMusicLoop() {
-        state.musicPlaying = false;
-        updateMusicUI();
-        if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; }
-      }
-
-      function updateMusicUI() {
-        document.getElementById('music-icon').textContent = state.musicPlaying ? '🎵' : '🔇';
-        document.getElementById('music-label').textContent = state.musicPlaying ? 'Sonando' : 'Música';
-      }
-
-      document.getElementById('btn-music').addEventListener('click', () => {
-        if (state.musicPlaying) stopMusicLoop(); else startMusicLoop();
-      });
-
-      /* CANVAS */
-      const canvas = document.getElementById('magic-canvas');
-      const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener('resize', () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      });
-
-      const snowflakes = Array.from({ length: 85 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.8 + 1.1,
-        speedY: Math.random() * 0.95 + 0.35,
-        drift: Math.random() * 0.6 - 0.3,
-        alpha: Math.random() * 0.65 + 0.25,
-      }));
-
-      const bursts = [];
-
-      function spawnBurst(x, y, count = 36, palette = ['#f5c451', '#fde047', '#ffffff', '#ef4444', '#34d399']) {
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-          const speed = Math.random() * 5.2 + 1.8;
-          bursts.push({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            r: Math.random() * 2.8 + 1.4,
-            color: palette[Math.floor(Math.random() * palette.length)],
-            life: 1,
-            decay: Math.random() * 0.018 + 0.014,
-          });
-        }
-      }
-
-      function animateCanvas() {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < snowflakes.length; i++) {
-          const s = snowflakes[i];
-          s.y += s.speedY;
-          s.x += s.drift + Math.sin(s.y * 0.012) * 0.35;
-          if (s.y > height + 8) { s.y = -8; s.x = Math.random() * width; }
-          if (s.x > width + 8) s.x = -8;
-          if (s.x < -8) s.x = width + 8;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
-          ctx.fill();
-        }
-        for (let i = bursts.length - 1; i >= 0; i--) {
-          const p = bursts[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.06;
-          p.vx *= 0.985;
-          p.life -= p.decay;
-          if (p.life <= 0) { bursts.splice(i, 1); continue; }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = Math.max(0, p.life);
-          ctx.fill();
-          ctx.globalAlpha = 1;
-        }
-        requestAnimationFrame(animateCanvas);
-      }
-
-      /* ETAPA 1 */
-      const giftBox = document.getElementById('gift-box');
-      const btnOpenGift = document.getElementById('btn-open-gift');
-      const stageIntro = document.getElementById('stage-intro');
-      const mainExperience = document.getElementById('main-experience');
-      let giftOpened = false;
-
-      function openGiftExperience() {
-        if (giftOpened) return;
-        giftOpened = true;
-        if (!state.musicPlaying) startMusicLoop();
-        playSparkleSfx();
-        giftBox.classList.add('gift-opened');
-        const rect = giftBox.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        spawnBurst(cx, cy, 65);
-        setTimeout(() => spawnBurst(cx - 80, cy - 40, 40), 220);
-        setTimeout(() => spawnBurst(cx + 80, cy - 40, 40), 360);
-        setTimeout(() => {
-          stageIntro.style.opacity = '0';
-          stageIntro.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            stageIntro.classList.add('hidden');
-            mainExperience.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            renderLetter(0, true);
-          }, 550);
-        }, 950);
-      }
-
-      giftBox.addEventListener('click', openGiftExperience);
-      giftBox.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') openGiftExperience(); });
-      btnOpenGift.addEventListener('click', openGiftExperience);
-
-      /* ÁRBOL */
-      let activeOrnamentIndex = 0;
-      const ornamentBtns = document.querySelectorAll('.ornament-btn');
-
-      function selectOrnament(idx) {
-        activeOrnamentIndex = idx;
-        const data = ornamentsData[idx];
-        state.discoveredOrnaments.add(idx);
-        ornamentBtns.forEach((btn, i) => btn.classList.toggle('active', i === idx));
-        document.getElementById('ornament-counter').textContent = state.discoveredOrnaments.size;
-        document.getElementById('ornament-badge').textContent = `✨ Esfera #${idx + 1} de 6`;
-        document.getElementById('ornament-emoji').textContent = data.emoji;
-        document.getElementById('ornament-title').textContent = data.title;
-        document.getElementById('ornament-text').textContent = data.text;
-        playSparkleSfx();
-      }
-
-      ornamentBtns.forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          selectOrnament(Number(btn.getAttribute('data-ornament')));
-          spawnBurst(e.clientX || width / 2, e.clientY || height / 2, 24);
-        });
-      });
-
-      document.getElementById('btn-next-ornament').addEventListener('click', () => {
-        selectOrnament((activeOrnamentIndex + 1) % ornamentsData.length);
-      });
-
-      /* POSTALES */
-      const polaroidsGrid = document.getElementById('polaroids-grid');
-      const polaroidModal = document.getElementById('polaroid-modal');
-      const modalImgWrap = document.getElementById('modal-polaroid-img-wrap');
-      const modalTitle = document.getElementById('modal-polaroid-title');
-      const modalDesc = document.getElementById('modal-polaroid-desc');
-      const rotations = ['-rotate-2', 'rotate-2', '-rotate-1', 'rotate-2'];
-
-      function renderPolaroids() {
-        polaroidsGrid.innerHTML = '';
-        state.polaroids.forEach((item, idx) => {
-          const card = document.createElement('article');
-          card.className = `polaroid-card ${rotations[idx % rotations.length]}`;
-          card.setAttribute('role', 'button');
-          card.setAttribute('tabindex', '0');
-          card.innerHTML = `
-            <div class="relative aspect-[4/3] rounded-md overflow-hidden bg-slate-900">
-              <img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />
-            </div>
-            <p class="font-script text-2xl text-slate-800 text-center mt-3">${item.title}</p>
-            <p class="text-[11px] text-center text-slate-500 uppercase tracking-wider mt-0.5">Toca para leer postal ✨</p>
-          `;
-          card.addEventListener('click', () => {
-            modalTitle.textContent = item.title;
-            modalDesc.textContent = item.desc;
-            modalImgWrap.innerHTML = `<img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" />`;
-            polaroidModal.classList.remove('hidden');
-            polaroidModal.classList.add('flex');
-            playSparkleSfx();
-          });
-          polaroidsGrid.appendChild(card);
-        });
-      }
-
-      function closePolaroidModal() {
-        polaroidModal.classList.add('hidden');
-        polaroidModal.classList.remove('flex');
-      }
-
-      document.getElementById('close-polaroid-modal').addEventListener('click', closePolaroidModal);
-      polaroidModal.addEventListener('click', (e) => { if (e.target === polaroidModal) closePolaroidModal(); });
-
-      /* CARTAS */
-      const envelopeBox = document.getElementById('envelope-box');
-      const letterTabs = document.querySelectorAll('.letter-tab');
-
-      function renderLetter(index, startOpen = false) {
-        state.currentLetter = index;
-        const item = getLettersData()[index];
-
-        letterTabs.forEach((tab, i) => {
-          if (i === index) {
-            tab.classList.add('bg-gold', 'text-midnight', 'border-gold');
-            tab.classList.remove('bg-midnight/70', 'text-amber-100', 'border-gold/30');
-          } else {
-            tab.classList.remove('bg-gold', 'text-midnight', 'border-gold');
-            tab.classList.add('bg-midnight/70', 'text-amber-100', 'border-gold/30');
-          }
-        });
-
-        document.getElementById('letter-date').textContent = item.date;
-        document.getElementById('letter-stamp').textContent = item.stamp;
-        document.getElementById('letter-heading').textContent = item.heading;
-        document.getElementById('letter-signature').textContent = state.sender;
-        document.getElementById('letter-body').innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join('');
-
-        const voucherBox = document.getElementById('golden-voucher-box');
-        if (item.hasVoucher) {
-          voucherBox.classList.remove('hidden');
-          document.getElementById('voucher-title-display').textContent = state.voucherTitle;
-          document.getElementById('voucher-desc-display').textContent = state.voucherDesc;
-        } else {
-          voucherBox.classList.add('hidden');
-        }
-
-        if (startOpen) {
-          envelopeBox.classList.add('envelope-open');
-        } else {
-          envelopeBox.classList.remove('envelope-open');
-          setTimeout(() => { envelopeBox.classList.add('envelope-open'); playSparkleSfx(); }, 520);
-        }
-      }
-
-      letterTabs.forEach((tab) => tab.addEventListener('click', () => renderLetter(Number(tab.getAttribute('data-letter-tab')), false)));
-      document.getElementById('btn-break-seal').addEventListener('click', () => { envelopeBox.classList.add('envelope-open'); playSparkleSfx(); });
-      document.getElementById('btn-prev-letter').addEventListener('click', () => renderLetter((state.currentLetter - 1 + 4) % 4, false));
-      document.getElementById('btn-next-letter').addEventListener('click', () => renderLetter((state.currentLetter + 1) % 4, false));
-
-      /* ÁLBUM DE RECUERDOS GUARDADO EN LA PÁGINA */
-      const albumGrid = document.getElementById('album-grid');
-      let pendingAlbumFileData = '';
-
-      document.getElementById('album-file-input').addEventListener('change', (ev) => {
-        const file = ev.target.files && ev.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { pendingAlbumFileData = reader.result; };
-        reader.readAsDataURL(file);
-      });
-
-      function renderAlbum() {
-        albumGrid.innerHTML = '';
-        state.albumItems.forEach((item, idx) => {
+      function renderMemories() {
+        const grid = document.getElementById('album-grid');
+        grid.innerHTML = '';
+        memories.forEach((m, idx) => {
           const card = document.createElement('div');
-          card.className = 'rounded-2xl bg-midnight/80 border border-gold/25 overflow-hidden flex flex-col justify-between';
+          card.className = 'polaroid-card flex flex-col justify-between';
           card.innerHTML = `
             <div>
-              ${item.img ? `<div class="aspect-[16/10] bg-slate-900 overflow-hidden"><img src="${item.img}" alt="${item.title}" class="w-full h-full object-cover" /></div>` : ''}
-              <div class="p-4">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-gold">🗂️ Carpeta #${idx + 1}</span>
-                  <span class="text-[11px] text-slate-400">${item.date || ''}</span>
-                </div>
-                <h5 class="font-bold text-amber-100 text-base">${item.title}</h5>
-                <p class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">${item.note}</p>
+              <div class="aspect-[4/3] rounded-lg overflow-hidden bg-slate-900 mb-3">
+                <img src="${m.img}" alt="${m.title}" class="w-full h-full object-cover" />
               </div>
+              <h5 class="font-fun text-lg font-bold text-denimDark">${m.title}</h5>
+              <p class="text-xs text-slate-600 mt-1">${m.note}</p>
             </div>
-            <div class="px-4 py-2.5 border-t border-white/10 flex justify-end">
-              <button type="button" class="text-xs text-slate-400 hover:text-red-400 transition">Eliminar</button>
-            </div>
+            <button type="button" class="mt-3 self-end text-[11px] text-slate-400 hover:text-red-500">Quitar</button>
           `;
           card.querySelector('button').addEventListener('click', () => {
-            state.albumItems.splice(idx, 1);
-            saveAlbumStorage();
-            renderAlbum();
+            memories.splice(idx, 1);
+            saveMemories();
+            renderMemories();
           });
-          albumGrid.appendChild(card);
+          grid.appendChild(card);
         });
       }
 
-      document.getElementById('btn-add-album-item').addEventListener('click', () => {
-        const titleVal = document.getElementById('album-title-input').value.trim();
-        const urlVal = document.getElementById('album-img-input').value.trim();
-        const noteVal = document.getElementById('album-note-input').value.trim();
-
-        if (!titleVal && !noteVal && !urlVal && !pendingAlbumFileData) return;
-
-        const chosenImg = pendingAlbumFileData || urlVal || 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80';
-        const dateStr = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
-
-        state.albumItems.unshift({
-          title: titleVal || 'Recuerdo Guardado',
-          note: noteVal || 'Guardado en el álbum de esta página.',
-          img: chosenImg,
-          date: dateStr,
-        });
-
-        saveAlbumStorage();
-        renderAlbum();
-
-        document.getElementById('album-title-input').value = '';
-        document.getElementById('album-img-input').value = '';
-        document.getElementById('album-note-input').value = '';
-        document.getElementById('album-file-input').value = '';
-        pendingAlbumFileData = '';
-        playSparkleSfx();
-      });
-
-      /* FAROLILLOS Y FUEGOS ARTIFICIALES */
-      const skyStage = document.getElementById('sky-stage');
-      const wishInput = document.getElementById('wish-input');
-
-      function launchSkyLantern(wishText) {
-        const cleanText = (wishText || '').trim() || '¡Feliz 2027!';
-        const lantern = document.createElement('div');
-        lantern.className = 'sky-lantern';
-        lantern.textContent = cleanText;
-        const offset = Math.floor(Math.random() * 200) - 100;
-        lantern.style.left = `calc(50% + ${offset}px)`;
-        skyStage.appendChild(lantern);
-        state.lanternsLaunched++;
-        document.getElementById('lantern-count-msg').textContent =
-          `✨ Has elevado ${state.lanternsLaunched} ${state.lanternsLaunched === 1 ? 'deseo' : 'deseos'} al cielo del 2027.`;
-        playSparkleSfx();
-        spawnBurst(width / 2 + offset, height * 0.65, 28);
-        setTimeout(() => lantern.remove(), 6600);
-      }
-
-      document.getElementById('btn-launch-lantern').addEventListener('click', () => { launchSkyLantern(wishInput.value); wishInput.value = ''; });
-      wishInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { launchSkyLantern(wishInput.value); wishInput.value = ''; } });
-      document.querySelectorAll('.quick-wish').forEach((btn) => btn.addEventListener('click', () => launchSkyLantern(btn.textContent)));
-
-      function triggerGrandFireworks() {
-        playSparkleSfx();
-        [
-          [width * 0.25, height * 0.3],
-          [width * 0.5, height * 0.22],
-          [width * 0.75, height * 0.32],
-          [width * 0.38, height * 0.45],
-          [width * 0.65, height * 0.42],
-        ].forEach(([fx, fy], idx) => {
-          setTimeout(() => {
-            spawnBurst(fx, fy, 55);
-            playChimeTone(523.25 + idx * 110, 0.4, 0.05);
-          }, idx * 240);
-        });
-      }
-
-      document.getElementById('btn-fireworks').addEventListener('click', triggerGrandFireworks);
-      skyStage.addEventListener('click', (e) => {
-        if (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT') return;
-        spawnBurst(e.clientX, e.clientY, 32);
-      });
-
-      /* PANEL ORDENADO: PÁGINA VS WHATSAPP */
-      const customizeModal = document.getElementById('customize-modal');
-      const btnCustomize = document.getElementById('btn-customize');
-      let pendingFeaturedImg = '';
-
-      document.getElementById('input-album-featured-file').addEventListener('change', (ev) => {
+      let uploadedDataUrl = '';
+      document.getElementById('album-file').addEventListener('change', (ev) => {
         const file = ev.target.files && ev.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => { pendingFeaturedImg = reader.result; };
+        reader.onload = () => { uploadedDataUrl = reader.result; };
         reader.readAsDataURL(file);
       });
 
-      function applyAllToPage() {
-        document.getElementById('display-recipient-intro').textContent = state.recipient;
-        document.getElementById('display-recipient-hero').textContent = state.recipient;
-        renderPolaroids();
-        renderLetter(state.currentLetter, true);
-        renderAlbum();
-      }
+      document.getElementById('btn-save-memory').addEventListener('click', () => {
+        const t = document.getElementById('album-title').value.trim();
+        const n = document.getElementById('album-note').value.trim();
+        if (!t && !n && !uploadedDataUrl) return;
 
-      function openCustomizeModal() {
-        document.getElementById('input-recipient').value = state.recipient;
-        document.getElementById('input-sender').value = state.sender;
-        document.getElementById('input-voucher').value = state.voucherTitle;
-        document.getElementById('input-voucher-desc').value = state.voucherDesc;
-        document.getElementById('input-wa-phone').value = state.waPhone;
-        document.getElementById('input-wa-message').value = state.waMessage;
-        document.getElementById('saved-page-feedback').classList.add('hidden');
-        document.getElementById('wa-feedback').classList.add('hidden');
-        customizeModal.classList.remove('hidden');
-        customizeModal.classList.add('flex');
-      }
+        memories.unshift({
+          title: t || 'Momento Especial',
+          note: n || 'Guardado en el álbum de Anyibel.',
+          img: uploadedDataUrl || 'https://images.unsplash.com/photo-1512389142860-9c449e58a543?auto=format&fit=crop&w=800&q=80',
+        });
 
-      function closeCustomizeModal() {
-        customizeModal.classList.add('hidden');
-        customizeModal.classList.remove('flex');
-      }
-
-      btnCustomize.addEventListener('click', openCustomizeModal);
-      document.getElementById('close-customize-modal').addEventListener('click', closeCustomizeModal);
-      document.getElementById('page-footer').addEventListener('dblclick', openCustomizeModal);
-      customizeModal.addEventListener('click', (e) => { if (e.target === customizeModal) closeCustomizeModal(); });
-
-      // Guardar en la página
-      document.getElementById('page-config-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const r = document.getElementById('input-recipient').value.trim();
-        const s = document.getElementById('input-sender').value.trim();
-        const v = document.getElementById('input-voucher').value.trim();
-        const vd = document.getElementById('input-voucher-desc').value.trim();
-        const featUrl = document.getElementById('input-album-featured-img').value.trim();
-
-        if (r) state.recipient = r;
-        if (s) state.sender = s;
-        if (v) state.voucherTitle = v;
-        if (vd) state.voucherDesc = vd;
-
-        if (pendingFeaturedImg || featUrl) {
-          state.albumItems.unshift({
-            title: `Foto para ${state.recipient}`,
-            note: 'Guardada en el álbum de esta página.',
-            img: pendingFeaturedImg || featUrl,
-            date: new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }),
-          });
-          saveAlbumStorage();
-          pendingFeaturedImg = '';
-          document.getElementById('input-album-featured-img').value = '';
-          document.getElementById('input-album-featured-file').value = '';
-        }
-
-        savePageStorage();
-        applyAllToPage();
-        document.getElementById('saved-page-feedback').classList.remove('hidden');
-        playSparkleSfx();
+        saveMemories();
+        renderMemories();
+        document.getElementById('album-title').value = '';
+        document.getElementById('album-note').value = '';
+        document.getElementById('album-file').value = '';
+        uploadedDataUrl = '';
+        playMinionBelloSound();
       });
 
-      document.getElementById('btn-reset-defaults').addEventListener('click', () => {
-        localStorage.removeItem(PAGE_STORAGE_KEY);
-        localStorage.removeItem(ALBUM_STORAGE_KEY);
-        window.location.href = window.location.href.split('#')[0];
-      });
-
-      // Enviar directo a WhatsApp
-      function triggerDirectWhatsApp() {
-        state.waPhone = document.getElementById('input-wa-phone').value.trim();
-        const customMsg = document.getElementById('input-wa-message').value.trim();
-        if (customMsg) state.waMessage = customMsg;
-        savePageStorage();
-
-        const shareUrl = buildShareUrl();
-        const fullText = encodeURIComponent(`${state.waMessage}\n${shareUrl}`);
-        const cleanPhone = state.waPhone.replace(/\D/g, '');
-        const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${fullText}` : `https://wa.me/?text=${fullText}`;
-        window.open(waUrl, '_blank', 'noopener');
-      }
-
-      document.getElementById('btn-direct-whatsapp').addEventListener('click', triggerDirectWhatsApp);
-
-      document.getElementById('btn-copy-only-link').addEventListener('click', () => {
-        state.waPhone = document.getElementById('input-wa-phone').value.trim();
-        const customMsg = document.getElementById('input-wa-message').value.trim();
-        if (customMsg) state.waMessage = customMsg;
-        savePageStorage();
-
-        navigator.clipboard?.writeText(buildShareUrl());
-        const fb = document.getElementById('wa-feedback');
-        fb.textContent = '✅ Enlace copiado al portapapeles.';
-        fb.classList.remove('hidden');
-      });
-
+      /* INICIO */
       window.onload = function () {
-        loadPageStorage();
-        if (state.clientViewMode) {
-          btnCustomize.classList.add('hidden');
-        }
-        applyAllToPage();
+        loadMemories();
+        renderMemories();
+        renderLetter(0);
         updateCountdown();
         setInterval(updateCountdown, 1000);
-        animateCanvas();
+        renderCanvas();
       };
     })();
   </script>
